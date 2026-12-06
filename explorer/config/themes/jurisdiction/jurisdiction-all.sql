@@ -1,7 +1,7 @@
 -- Jurisdiction, all EBSAs. Unit = the EBSA's H3 res-6 cells (~36 km²), from the res-8 hex.
 -- One row per (id, zone). A cell inside an EEZ (EEZ v12) counts for that EEZ's primary
 -- sovereign (ISO_SOV1), so overseas territories count for their sovereign. A cell in no EEZ
--- is 'High seas' when it lies within two res-4 rings of the World High Seas v2 mask or north
+-- is 'High seas' when it lies within two res-4 rings of the World High Seas v2 mask (its res-8 cells taken to res 4) or north
 -- of 86°N (the res-4 mask leaves a gap at the pole); otherwise it is 'Outside any EEZ'
 -- (land, estuaries and inland seas such as the Caspian, which EEZ v12 does not cover).
 -- abnj_share = share of the EBSA's area on the high seas, repeated on each row.
@@ -17,7 +17,8 @@ eez AS (
 ),
 hs AS (
   SELECT DISTINCT d AS h4
-  FROM read_parquet('s3://public-high-seas/iho/high-seas/hex/h0=*/data_00.parquet'),
+  FROM (SELECT DISTINCT h3_cell_to_parent(h8, 4) AS h4
+        FROM read_parquet('s3://public-high-seas/iho/high-seas/hex/h0=*/*.parquet')),
        UNNEST(h3_grid_disk(h4, 2)) AS t(d)
 ),
 cells AS (

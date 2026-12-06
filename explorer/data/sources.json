@@ -1,21 +1,40 @@
 {
- "generated": "2026-10-20T18:26:21.284Z",
+ "generated": "2026-12-06T17:36:08.135Z",
  "catalog": "https://s3-west.nrp-nautilus.io/public-data/stac/catalog.json",
  "datasets": [
   {
-   "id": "ebsa-2023",
+   "id": "high-seas/ebsa-2023",
    "prefixes": [
     "s3://public-high-seas/ebsa-2023/hex",
     "https://s3-west.nrp-nautilus.io/public-high-seas/ebsa-2023.pmtiles"
    ],
    "stac": {
-    "id": "ebsa-2023",
+    "id": "high-seas/ebsa-2023",
     "title": "Ecologically or Biologically Significant Marine Areas (EBSAs), 2023 global set",
     "license": "other",
+    "providers": [
+     {
+      "name": "Secretariat of the Convention on Biological Diversity",
+      "roles": [
+       "producer",
+       "licensor"
+      ],
+      "url": "https://www.cbd.int/ebsa/"
+     },
+     {
+      "name": "Boettiger Lab, University of California, Berkeley",
+      "roles": [
+       "processor",
+       "host"
+      ],
+      "url": "https://s3-west.nrp-nautilus.io/public-high-seas/"
+     }
+    ],
+    "sci:citation": "Secretariat of the Convention on Biological Diversity. (2023). Global Ecologically or Biologically Significant Marine Areas (EBSAs), 336 sites (Global_EBSAs_Automated_Final_2023_0222) [Data set]. https://www.cbd.int/ebsa/",
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-high-seas/ebsa-2023/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-high-seas/ebsa-2023/collection.json",
       "type": "application/json"
      },
      {
@@ -27,13 +46,13 @@
    }
   },
   {
-   "id": "iho-maritime-boundaries",
+   "id": "high-seas/iho",
    "prefixes": [
     "s3://public-high-seas/iho/eez/hex",
     "s3://public-high-seas/iho/high-seas/hex"
    ],
    "stac": {
-    "id": "iho-maritime-boundaries",
+    "id": "high-seas/iho",
     "title": "IHO Maritime Boundaries (EEZ v12 + High Seas v2)",
     "license": "CC-BY-4.0",
     "providers": [
@@ -54,10 +73,12 @@
       "url": "https://boettiger-lab.github.io"
      }
     ],
+    "sci:citation": "Flanders Marine Institute (2023). Maritime Boundaries Geodatabase: Maritime Boundaries and Exclusive Economic Zones (200NM), version 12. Available online at https://www.marineregions.org/. https://doi.org/10.14284/632; Flanders Marine Institute (2024). Maritime Boundaries Geodatabase: High Seas, version 2. Available online at https://www.marineregions.org/. https://doi.org/10.14284/696",
+    "sci:doi": "10.14284/632",
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-high-seas/iho/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-high-seas/iho/collection.json",
       "type": "application/json"
      },
      {
@@ -69,12 +90,12 @@
    }
   },
   {
-   "id": "iucn-richness-2025",
+   "id": "iucn",
    "prefixes": [
     "s3://public-iucn/hex/combined_thr_sr"
    ],
    "stac": {
-    "id": "iucn-richness-2025",
+    "id": "iucn",
     "title": "IUCN Species Richness 2025",
     "license": "proprietary",
     "providers": [
@@ -94,10 +115,11 @@
       "url": "https://github.com/boettiger-lab"
      }
     ],
+    "sci:citation": "IUCN. 2025. The IUCN Red List of Threatened Species. Version 2025-1. https://www.iucnredlist.org.",
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-iucn/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-iucn/collection.json",
       "type": "application/json"
      },
      {
@@ -109,12 +131,12 @@
    }
   },
   {
-   "id": "megamove-immegas",
+   "id": "high-seas/megamove/immegas",
    "prefixes": [
     "s3://public-high-seas/megamove/immegas/hex"
    ],
    "stac": {
-    "id": "megamove-immegas",
+    "id": "high-seas/megamove/immegas",
     "title": "MegaMove — Important Marine Megafauna Areas (IMMegAs)",
     "license": "CC0-1.0",
     "providers": [
@@ -128,10 +150,16 @@
      },
      {
       "name": "Dryad",
+      "url": "https://doi.org/10.5061/dryad.x95x69ptv",
+      "description": "Distributor of the source data."
+     },
+     {
+      "name": "Boettiger Lab, University of California, Berkeley",
       "roles": [
+       "processor",
        "host"
       ],
-      "url": "https://doi.org/10.5061/dryad.x95x69ptv"
+      "url": "https://s3-west.nrp-nautilus.io/public-high-seas/"
      }
     ],
     "sci:citation": "Sequeira, A.M.M., Rodriguez, J.P., et al. (2025). Global tracking of marine megafauna space use reveals how to achieve conservation targets. Science 388(6751):1086-1097.",
@@ -139,7 +167,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-high-seas/megamove/immegas/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-high-seas/megamove/immegas/collection.json",
       "type": "application/json"
      },
      {
@@ -154,12 +182,12 @@
    }
   },
   {
-   "id": "seafloor-geomorphology",
+   "id": "high-seas/seafloor-geomorphology",
    "prefixes": [
     "s3://public-high-seas/seafloor-geomorphology/hex"
    ],
    "stac": {
-    "id": "seafloor-geomorphology",
+    "id": "high-seas/seafloor-geomorphology",
     "title": "Global Seafloor Geomorphic Features Map (Harris et al. 2014)",
     "license": "CC-BY-4.0",
     "providers": [
@@ -184,7 +212,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-high-seas/seafloor-geomorphology/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-high-seas/seafloor-geomorphology/collection.json",
       "type": "application/json"
      },
      {
@@ -196,12 +224,12 @@
    }
   },
   {
-   "id": "hydrothermal-vents",
+   "id": "high-seas/hydrothermal-vents",
    "prefixes": [
     "s3://public-high-seas/hydrothermal-vents/hex"
    ],
    "stac": {
-    "id": "hydrothermal-vents",
+    "id": "high-seas/hydrothermal-vents",
     "title": "InterRidge Global Database of Active Submarine Hydrothermal Vent Fields (v3.4)",
     "license": "CC-BY-NC-SA-4.0",
     "providers": [
@@ -226,7 +254,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-high-seas/hydrothermal-vents/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-high-seas/hydrothermal-vents/collection.json",
       "type": "application/json"
      },
      {
@@ -243,14 +271,14 @@
    }
   },
   {
-   "id": "bio-oracle-depthmean-phyc-mean",
+   "id": "bio-oracle/depthmean/phyc-mean",
    "prefixes": [
     "s3://public-bio-oracle/depthmean/phyc-mean/hex"
    ],
    "stac": {
-    "id": "bio-oracle-depthmean-phyc-mean",
+    "id": "bio-oracle/depthmean/phyc-mean",
     "title": "Bio-ORACLE v3.0 — Primary Productivity (Phytoplankton Carbon) (depth-mean)",
-    "license": "other",
+    "license": "GPL-1.0-or-later",
     "providers": [
      {
       "name": "Bio-ORACLE (Ghent University, University of Algarve, VLIZ)",
@@ -274,7 +302,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-bio-oracle/depthmean/phyc-mean/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-bio-oracle/depthmean/phyc-mean/collection.json",
       "type": "application/json"
      },
      {
@@ -293,12 +321,12 @@
    }
   },
   {
-   "id": "seafloor-carbon-flux-avg",
+   "id": "high-seas/seafloor-carbon-flux/avg",
    "prefixes": [
     "s3://public-high-seas/seafloor-carbon-flux/avg/hex"
    ],
    "stac": {
-    "id": "seafloor-carbon-flux-avg",
+    "id": "high-seas/seafloor-carbon-flux/avg",
     "title": "Seafloor Organic Carbon Flux, decadal mean (NEMO-MEDUSA, 2006-2015)",
     "license": "CC-BY-4.0",
     "providers": [
@@ -312,9 +340,6 @@
      },
      {
       "name": "Zenodo",
-      "roles": [
-       "host"
-      ],
       "url": "https://zenodo.org/records/6513616"
      },
      {
@@ -331,7 +356,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-high-seas/seafloor-carbon-flux/avg/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-high-seas/seafloor-carbon-flux/avg/collection.json",
       "type": "application/json"
      },
      {
@@ -356,12 +381,12 @@
    }
   },
   {
-   "id": "gfw-fishing-effort",
+   "id": "gfw",
    "prefixes": [
     "s3://public-gfw/gfw-fishing-effort/hex"
    ],
    "stac": {
-    "id": "gfw-fishing-effort",
+    "id": "gfw",
     "title": "Global Fishing Watch Annual Fishing Effort v3 (2012–2024)",
     "license": "CC-BY-NC-4.0",
     "providers": [
@@ -382,10 +407,12 @@
       "url": "https://boettiger-lab.github.io"
      }
     ],
+    "sci:citation": "Global Fishing Watch. (2025). Global AIS-based Apparent Fishing Effort Dataset (Version 3.0.0) [Data set]. Global Fishing Watch. https://doi.org/10.5281/zenodo.14982712",
+    "sci:doi": "10.5281/zenodo.14982712",
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-gfw/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-gfw/collection.json",
       "type": "application/json"
      },
      {
@@ -397,12 +424,12 @@
    }
   },
   {
-   "id": "ship-density",
+   "id": "high-seas/ship-density",
    "prefixes": [
     "s3://public-high-seas/ship-density/global/hex"
    ],
    "stac": {
-    "id": "ship-density",
+    "id": "high-seas/ship-density",
     "title": "Global Shipping Traffic Density (World Bank / IMF)",
     "license": "CC-BY-4.0",
     "providers": [
@@ -416,15 +443,15 @@
      {
       "name": "World Bank Group",
       "roles": [
-       "licensor",
-       "host"
+       "licensor"
       ],
       "url": "https://datacatalog.worldbank.org/search/dataset/0037580"
      },
      {
       "name": "Boettiger Lab",
       "roles": [
-       "processor"
+       "processor",
+       "host"
       ],
       "url": "https://boettiger-lab.github.io/"
      }
@@ -433,7 +460,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-high-seas/ship-density/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-high-seas/ship-density/collection.json",
       "type": "application/json"
      },
      {
@@ -446,12 +473,12 @@
    }
   },
   {
-   "id": "wdpa",
+   "id": "wdpa/wdpa",
    "prefixes": [
     "s3://public-wdpa/wdpa/hex"
    ],
    "stac": {
-    "id": "wdpa",
+    "id": "wdpa/wdpa",
     "title": "World Database on Protected Areas (WDPA)",
     "license": "proprietary",
     "providers": [
@@ -472,10 +499,11 @@
       "url": "https://github.com/boettiger-lab"
      }
     ],
+    "sci:citation": "UNEP-WCMC and IUCN (2026), Protected Planet: The World Database on Protected and Conserved Areas (WDPCA) [On-line], June 2026, Cambridge, UK: UNEP-WCMC and IUCN. Available at: www.protectedplanet.net.",
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-wdpa/wdpa/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-wdpa/wdpa/collection.json",
       "type": "application/json"
      },
      {
@@ -492,12 +520,12 @@
    }
   },
   {
-   "id": "rfmo-maritime-governance",
+   "id": "high-seas/rfmo",
    "prefixes": [
     "s3://public-high-seas/rfmo/vme/hex"
    ],
    "stac": {
-    "id": "rfmo-maritime-governance",
+    "id": "high-seas/rfmo",
     "title": "RFMO Boundaries and VME Closures (FAO)",
     "license": "CC-BY-SA-3.0-IGO",
     "providers": [
@@ -518,16 +546,23 @@
       "url": "https://boettiger-lab.github.io"
      }
     ],
+    "sci:citation": "FAO. RFB area of competence (fifao:RFB_COMP) [Data set]. Food and Agriculture Organization of the United Nations. https://www.fao.org/fishery/geoserver/fifao/ows; FAO. Vulnerable Marine Ecosystems (VME) Database: VME closures [Data set]. Food and Agriculture Organization of the United Nations. https://www.fao.org/fishery/geoserver/vme/ows",
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-high-seas/rfmo/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-high-seas/rfmo/collection.json",
       "type": "application/json"
      },
      {
       "rel": "license",
       "href": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
       "title": "Creative Commons Attribution-ShareAlike 3.0 IGO"
+     },
+     {
+      "rel": "about",
+      "href": "https://www.fao.org/fishery/geoserver/factsheets/vme.html",
+      "type": "text/html",
+      "title": "FAO Vulnerable Marine Ecosystems Database viewer"
      }
     ]
    }
