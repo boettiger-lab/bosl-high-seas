@@ -1,7 +1,7 @@
 {
-    "label": "Jurisdiction",
+    "label": "High seas part",
     "color": "#4fa3d9",
-    "blurb": "How much of the EBSA lies on the high seas, beyond national jurisdiction, and whose waters hold the rest.",
+    "blurb": "The part of the EBSA beyond every EEZ, which is the area this explorer scores.",
     "queries": {
         "jurisdiction": {
             "file": "jurisdiction.sql",
@@ -11,35 +11,25 @@
     "headlines": [
         {
             "query": "jurisdiction",
-            "field": "abnj_share",
-            "label": "Area on the high seas",
-            "format": "pct",
-            "note": "This is the part of the EBSA beyond every EEZ, where an area-based management tool under the BBNJ Agreement could apply."
+            "field": "area_km2",
+            "label": "High seas area",
+            "format": "km2",
+            "note": "The area of the EBSA's high seas part, measured on the WGS 84 ellipsoid from the clipped polygon. Every pillar is scored on this part only."
         },
         {
             "query": "jurisdiction",
-            "field": "ebsa_km2",
-            "label": "EBSA area",
-            "format": "km2",
-            "note": "The area is the sum of the EBSA's res-6 cells."
-        }
-    ],
-    "charts": [
+            "field": "high_seas_share",
+            "label": "Share of the whole EBSA in the high seas",
+            "format": "pct",
+            "note": "A low share means the scored part is a sliver of a site that lies mostly in national waters."
+        },
         {
             "query": "jurisdiction",
-            "title": "Share of the EBSA by zone",
-            "subtitle": "Each cell in an EEZ counts for that EEZ's sovereign state, so overseas territories count for their sovereign.",
-            "category": "zone",
-            "format": "pct",
-            "domain_max": 1,
-            "series": [
-                {
-                    "field": "share",
-                    "label": "Share of EBSA area",
-                    "color": "#4fa3d9"
-                }
-            ]
+            "field": "site_km2",
+            "label": "Whole EBSA area",
+            "format": "km2",
+            "note": "The area of the whole site, including any part in national waters, from the CBD's equal-area (Mollweide) figure."
         }
     ],
-    "method": "The EBSA's H3 res-6 cells (about 36 km² each, from the res-8 hex) joined to EEZ v12 (Marine Regions). A cell in an EEZ takes the EEZ's primary sovereign (ISO_SOV1); joint regimes and overlapping claims count for the first-listed sovereign only. A cell in no EEZ counts as high seas when it lies within two res-4 rings of the World High Seas v2 mask, or north of 86°N, where the res-4 mask has a gap at the pole. The rest is shown as 'Outside any EEZ': land, estuaries and inland seas such as the Caspian, which EEZ v12 does not cover. A cell on an EEZ boundary counts for the EEZ."
+    "method": "Each EBSA in the 2023 global set (collection ebsa-2023) is clipped to the IHO high seas polygon (Flanders Marine Institute, World High Seas v2), in collection ebsa-2023-high-seas. The 73 sites that reach the high seas are kept; the other 263 lie wholly in national waters and are not in this explorer. The high seas share of the whole site is measured on H3 resolution 8 cells."
 }

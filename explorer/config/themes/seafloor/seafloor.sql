@@ -9,7 +9,7 @@ SELECT * EXCLUDE (id) FROM (
 WITH u AS MATERIALIZED (
   SELECT id, h0, h6, h3_cell_area(h6, 'km^2') AS a FROM (
     SELECT DISTINCT GLOBAL_ID AS id, h0, h6
-    FROM read_parquet('s3://public-high-seas/ebsa-2023/hex/h0=*/data_0.parquet'))
+    FROM read_parquet('s3://public-high-seas/ebsa-2023-high-seas/hex/h0=*/data_0.parquet'))
 ),
 units AS (SELECT id, SUM(a) AS area FROM u GROUP BY id),
 cells AS (SELECT DISTINCT h0, h6 FROM u),
