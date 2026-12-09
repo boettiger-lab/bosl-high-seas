@@ -1,16 +1,17 @@
 {
- "generated": "2026-12-06T17:36:08.135Z",
+ "generated": "2026-12-09T02:49:08.517Z",
  "catalog": "https://s3-west.nrp-nautilus.io/public-data/stac/catalog.json",
  "datasets": [
   {
-   "id": "high-seas/ebsa-2023",
+   "id": "high-seas/ebsa-2023-high-seas",
    "prefixes": [
-    "s3://public-high-seas/ebsa-2023/hex",
-    "https://s3-west.nrp-nautilus.io/public-high-seas/ebsa-2023.pmtiles"
+    "s3://public-high-seas/ebsa-2023-high-seas/hex",
+    "https://s3-west.nrp-nautilus.io/public-high-seas/ebsa-2023-high-seas.pmtiles",
+    "s3://public-high-seas/ebsa-2023-high-seas.parquet"
    ],
    "stac": {
-    "id": "high-seas/ebsa-2023",
-    "title": "Ecologically or Biologically Significant Marine Areas (EBSAs), 2023 global set",
+    "id": "high-seas/ebsa-2023-high-seas",
+    "title": "Ecologically or Biologically Significant Marine Areas (EBSAs) in the high seas, 2023",
     "license": "other",
     "providers": [
      {
@@ -34,57 +35,13 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-high-seas/ebsa-2023/collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-high-seas/ebsa-2023-high-seas/collection.json",
       "type": "application/json"
      },
      {
       "rel": "license",
       "href": "https://www.cbd.int/ebsa",
       "type": "text/html"
-     }
-    ]
-   }
-  },
-  {
-   "id": "high-seas/iho",
-   "prefixes": [
-    "s3://public-high-seas/iho/eez/hex",
-    "s3://public-high-seas/iho/high-seas/hex"
-   ],
-   "stac": {
-    "id": "high-seas/iho",
-    "title": "IHO Maritime Boundaries (EEZ v12 + High Seas v2)",
-    "license": "CC-BY-4.0",
-    "providers": [
-     {
-      "name": "Marine Regions / Flanders Marine Institute (VLIZ)",
-      "roles": [
-       "producer",
-       "licensor"
-      ],
-      "url": "https://www.marineregions.org/"
-     },
-     {
-      "name": "Boettiger Lab / NRP",
-      "roles": [
-       "processor",
-       "host"
-      ],
-      "url": "https://boettiger-lab.github.io"
-     }
-    ],
-    "sci:citation": "Flanders Marine Institute (2023). Maritime Boundaries Geodatabase: Maritime Boundaries and Exclusive Economic Zones (200NM), version 12. Available online at https://www.marineregions.org/. https://doi.org/10.14284/632; Flanders Marine Institute (2024). Maritime Boundaries Geodatabase: High Seas, version 2. Available online at https://www.marineregions.org/. https://doi.org/10.14284/696",
-    "sci:doi": "10.14284/632",
-    "links": [
-     {
-      "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-high-seas/iho/collection.json",
-      "type": "application/json"
-     },
-     {
-      "rel": "license",
-      "href": "https://creativecommons.org/licenses/by/4.0/",
-      "title": "Creative Commons Attribution 4.0 International"
      }
     ]
    }
