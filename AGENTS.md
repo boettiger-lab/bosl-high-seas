@@ -128,6 +128,16 @@ npx github:SchmidtDSE/glen-charts#v0.16.1 precompute --site explorer results
 npx github:SchmidtDSE/glen-charts#v0.16.1 precompute --site explorer sources
 ```
 
+The main app's report scores the same pillars and also takes a drawn or uploaded area (a second
+subject kind, `area`, beside `ebsa`). Each pillar's `*-area.sql` is **generated** from its
+`*-all.sql` by `scripts/build-area-sql.py`: re-run it after any edit to a `*-all.sql` file and
+commit the output with it. The area is clipped to the high seas with the precomputed res-8 mask
+`iho/high-seas/hex` (the kind's `cells` in `layers-input.json`), as the EBSAs are clipped in
+`ebsa-2023-high-seas`. The area's SQL computes only its own rows; each pillar's peers query names it
+as `subject_rows`, and glen (v5.2.0+, glen#599) places those rows among the cached EBSA rows on the
+strips and the Ranking tab. Do not rank the area in SQL: an area query that recomputes the 73 EBSAs is
+unique per drawing, so it misses geo-query's result cache and runs 40-60 s instead of 2-6 s.
+
 The explorer's header carries its own pin of geo-agent (the DSE mark) and the BOSL logo
 (`../bosl-logo.svg`); when bumping geo-agent, bump `explorer/index.html` too.
 
