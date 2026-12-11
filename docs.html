@@ -198,7 +198,7 @@ p.lede { font-size: 1.05rem; color: var(--ink-soft); }
         <h1>High Seas Explorer
             <span class="badge">work in progress</span>
         </h1>
-        <p class="tag">An interactive map and AI assistant for exploring marine protected area candidates, fishing effort, seafloor geomorphology, and ocean governance across the high seas — the ocean beyond national jurisdiction.</p>
+        <p class="tag">An interactive map and AI assistant for exploring marine spatial data in the high seas — the ocean areas beyond national jurisdiction.</p>
         <a href="/" class="cta">← Open the App</a>
     </div>
 </header>
@@ -208,7 +208,9 @@ p.lede { font-size: 1.05rem; color: var(--ink-soft); }
 <section>
     <h2>About this project</h2>
     <p class="lede">A project of the <a href="https://dse.berkeley.edu" target="_blank" rel="noopener">Eric and Wendy Schmidt Center for Data Science &amp; Environment (DSE)</a> at UC Berkeley, in partnership with the <a href="https://bosl.ucsb.edu" target="_blank" rel="noopener">Benioff Ocean Science Laboratory (BOSL)</a> at UC Santa Barbara.</p>
-    <p>Roughly two-thirds of the ocean lies beyond any country's Exclusive Economic Zone — the <strong>high seas</strong>, or Areas Beyond National Jurisdiction (ABNJ). Under the 2023 <a href="https://www.un.org/bbnj/" target="_blank" rel="noopener">BBNJ "High Seas Treaty"</a>, the global community can now establish marine protected areas in these waters for the first time. BOSL provides spatial and scientific analysis to support States developing <a href="https://bosl.ucsb.edu/bbnj/" target="_blank" rel="noopener">high seas MPA proposals</a>; this app lets researchers, negotiators, and the public explore candidate MPA boundaries alongside the data that matters for evaluating them — fishing effort, seafloor habitat, existing protections, biogeographic provinces, and the patchwork of regional fisheries governance.</p>
+    <p>Roughly two-thirds of the world's ocean lies beyond any country's Exclusive Economic Zone — the <strong>high seas</strong>, or Areas Beyond National Jurisdiction (ABNJ).</p>
+    <p>Under the 2023 <a href="https://www.un.org/bbnj/" target="_blank" rel="noopener">BBNJ Agreement</a>, known as the "High Seas Treaty", the global community can now establish marine protected areas in these waters for the first time.</p>
+    <p>BOSL provides spatial and scientific analysis to support the development of proposals for <a href="https://bosl.ucsb.edu/bbnj/" target="_blank" rel="noopener">marine protected areas (MPAs) in the high seas</a>. This app lets researchers, stakeholders, and the public explore candidate MPA areas alongside the information that matters for evaluating them, including oceanographic and biodiversity data, fishing and human activities, seafloor and pelagic habitats, and existing management areas.</p>
     <p>This is a <strong>work in progress</strong> — layers, models, and capabilities are being added and refined.</p>
 </section>
 
@@ -217,7 +219,7 @@ p.lede { font-size: 1.05rem; color: var(--ink-soft); }
     <p>This app is powered by <a href="https://schmidtdse.github.io/glen/" target="_blank" rel="noopener"><strong>GLEN</strong></a>, DSE's open-source framework for AI-assisted geospatial exploration. Open datasets stream straight to your browser from cloud-native formats — no tile server in between — and an AI assistant answers questions by writing live queries against the same data. Full technical details are in the <a href="https://schmidtdse.github.io/glen/" target="_blank" rel="noopener">GLEN documentation</a>.</p>
 
     <div class="callout green">
-        <strong>🌱 Low-carbon, open models.</strong> Be patient. While much faster than most humans, the GLEN makes use of more environmentally-friendly AI models. (Check out the <a href="https://carbon-dashboard.nrp-nautilus.io" target="_blank" rel="noopener">carbon dashboard 🌱</a> to see the CO₂/energy use of this deployment.)
+        <strong>🌱 Low-carbon, open models.</strong> Be patient. While much faster than most humans, GLEN makes use of more environmentally-friendly AI models. (Check out the <a href="https://carbon-api.nrp-nautilus.io/" target="_blank" rel="noopener">carbon dashboard 🌱</a> to see the CO₂/energy use of this deployment.)
     </div>
 </section>
 
@@ -241,7 +243,7 @@ p.lede { font-size: 1.05rem; color: var(--ink-soft); }
 
     <p><strong>Analytical questions</strong> are answered by writing live spatial queries over the underlying data, returning a number or a downloadable table:</p>
     <ul>
-        <li><em>"What is the combined area of all high seas MPA candidates?"</em></li>
+        <li><em>"What is the combined area of all high seas EBSAs?"</em></li>
         <li><em>"How does 2024 fishing effort vary across seafloor geomorphological features?"</em></li>
         <li><em>"If every MPA candidate were implemented, how many hours of 2024 fishing effort would fall within their boundaries?"</em></li>
         <li><em>"Show marine species occurrence density in the high seas"</em>, <em>"Which marine taxa are recorded near the Mid-Atlantic Ridge?"</em></li>
@@ -257,46 +259,31 @@ p.lede { font-size: 1.05rem; color: var(--ink-soft); }
     <p>Every layer draws from a public, primary source. Click "STAC" beside any entry to see the full machine-readable metadata — schemas, column descriptions, license, lineage, and download URLs.</p>
 
     <div class="layer-group">
-        <h3>Protected Areas</h3>
+        <h3>Maritime boundaries</h3>
         <div class="layer">
-            <div class="name">High Seas MPA Candidates</div>
-            <div class="source">Candidate marine protected area boundaries proposed for Areas Beyond National Jurisdiction under the BBNJ Agreement — the primary analytical targets of this app. Each polygon carries the proposal's lead body, status, area category, and supporting parties.</div>
-            <div class="source" style="margin-top:0.5rem;"><strong>About BBNJ proposals:</strong> The 2023 <a href="https://www.un.org/bbnj/" target="_blank" rel="noopener">Agreement on Biodiversity Beyond National Jurisdiction</a> (the "High Seas Treaty"), adopted under UNCLOS, creates the first legal mechanism to establish area-based management tools — including marine protected areas — in the two-thirds of the ocean beyond any country's jurisdiction. Under the treaty, States or groups of States submit proposals delineating candidate areas, the conservation objectives they would serve, and the measures (such as fishing or shipping restrictions) they would carry; proposals are reviewed by a Scientific and Technical Body and decided by the Conference of the Parties. The candidates shown here represent areas that have been advanced or identified through this and allied scientific prioritization efforts.</div>
-            <div class="links"><a href="https://radiantearth.github.io/stac-browser/#/external/s3-west.nrp-nautilus.io/public-high-seas/mpa-candidates/stac-collection.json" target="_blank" rel="noopener">STAC</a><a href="https://www.un.org/bbnj/" target="_blank" rel="noopener">Source: BBNJ Agreement</a></div>
-            <span class="lic">BBNJ proposals — compiled from publicly proposed candidate areas</span>
-        </div>
-        <div class="layer">
-            <div class="name">Marine Protected Areas (WDPA)</div>
-            <div class="source">World Database on Protected Areas — the most comprehensive global record of marine and terrestrial protected areas, a joint project of UN Environment Programme and IUCN managed by UNEP-WCMC. Filtered here to marine and coastal realms, styled by IUCN management category.</div>
-            <div class="links"><a href="https://radiantearth.github.io/stac-browser/#/external/s3-west.nrp-nautilus.io/public-wdpa/wdpa/stac-collection.json" target="_blank" rel="noopener">STAC</a><a href="https://www.protectedplanet.net/en/thematic-areas/wdpa" target="_blank" rel="noopener">Source</a><a href="https://www.protectedplanet.net/en/legal" target="_blank" rel="noopener">License</a></div>
-            <span class="lic">Protected Planet terms — non-commercial, attribution (UNEP-WCMC &amp; IUCN)</span>
-        </div>
-    </div>
-
-    <div class="layer-group">
-        <h3>Fishing Effort</h3>
-        <div class="layer">
-            <div class="name">Global Fishing Watch Apparent Fishing Effort (2012–2024)</div>
-            <div class="source">Annual apparent fishing effort derived from AIS vessel tracking for &gt;190,000 vessels, aggregated to H3 hexagonal cells by gear type (fleet-monthly dataset v3.0, released March 2025). Selectable year-by-year from 2012 through 2024.</div>
-            <div class="links"><a href="https://radiantearth.github.io/stac-browser/#/external/s3-west.nrp-nautilus.io/public-gfw/stac-collection.json" target="_blank" rel="noopener">STAC</a><a href="https://globalfishingwatch.org" target="_blank" rel="noopener">Source</a><a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">License</a></div>
-            <span class="lic">CC BY-NC 4.0</span>
-        </div>
-    </div>
-
-    <div class="layer-group">
-        <h3>Maritime Boundaries</h3>
-        <div class="layer">
-            <div class="name">High Seas (ABNJ) &amp; Exclusive Economic Zones (EEZ)</div>
+            <div class="name">Exclusive Economic Zones &amp; High Seas</div>
             <div class="source">IHO / Marine Regions World EEZ v12 and World High Seas v2. EEZs define 200-nautical-mile zones under national jurisdiction; the High Seas layer is the complementary ocean area beyond any national EEZ — the foundational reference for distinguishing ABNJ from national waters.</div>
             <div class="links"><a href="https://radiantearth.github.io/stac-browser/#/external/s3-west.nrp-nautilus.io/public-high-seas/iho/stac-collection.json" target="_blank" rel="noopener">STAC</a><a href="https://www.marineregions.org/" target="_blank" rel="noopener">Source</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">License</a></div>
+            <span class="lic">CC BY 4.0 — Flanders Marine Institute (VLIZ)</span>
+        </div>
+        <div class="layer">
+            <div class="name">Extended Continental Shelf Claims (ECS)</div>
+            <div class="source">Seabed and subsoil beyond 200 nautical miles claimed by coastal states under UNCLOS Article 76, from the Marine Regions Maritime Boundaries Geodatabase: Extended Continental Shelves, version 2 (147 polygons). Includes submissions to and recommendations of the Commission on the Limits of the Continental Shelf, deposits with DOALOS, claims made outside UNCLOS, and areas of overlapping claims. For research use only: the data has no legal value, and VLIZ expresses no opinion on the legal status of any claim.</div>
+            <div class="links"><a href="https://radiantearth.github.io/stac-browser/#/external/s3-west.nrp-nautilus.io/public-high-seas/ecs/stac-collection.json" target="_blank" rel="noopener">STAC</a><a href="https://doi.org/10.14284/697" target="_blank" rel="noopener">Source</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">License</a></div>
             <span class="lic">CC BY 4.0 — Flanders Marine Institute (VLIZ)</span>
         </div>
     </div>
 
     <div class="layer-group">
-        <h3>Ocean Governance</h3>
+        <h3>Governance &amp; management</h3>
         <div class="layer">
-            <div class="name">RFMO Boundaries &amp; VME Closures</div>
+            <div class="name">Protected Ocean Areas (WDPA)</div>
+            <div class="source">World Database on Protected Areas — the most comprehensive global record of marine and terrestrial protected areas, a joint project of UN Environment Programme and IUCN managed by UNEP-WCMC. Filtered here to marine and coastal realms, styled by IUCN management category.</div>
+            <div class="links"><a href="https://radiantearth.github.io/stac-browser/#/external/s3-west.nrp-nautilus.io/public-wdpa/wdpa/stac-collection.json" target="_blank" rel="noopener">STAC</a><a href="https://www.protectedplanet.net/en/thematic-areas/wdpa" target="_blank" rel="noopener">Source</a><a href="https://www.protectedplanet.net/en/legal" target="_blank" rel="noopener">License</a></div>
+            <span class="lic">Protected Planet terms — non-commercial, attribution (UNEP-WCMC &amp; IUCN)</span>
+        </div>
+        <div class="layer">
+            <div class="name">RFMO Boundaries and VME Closures (FAO)</div>
             <div class="source">Food and Agriculture Organization of the UN — Regional Fisheries Management Organization jurisdictional boundaries and Vulnerable Marine Ecosystem closures, where bottom-contact fishing is restricted to protect cold-water corals, sponge grounds, and seamounts. The primary fisheries-governance framework for the high seas.</div>
             <div class="links"><a href="https://radiantearth.github.io/stac-browser/#/external/s3-west.nrp-nautilus.io/public-high-seas/rfmo/stac-collection.json" target="_blank" rel="noopener">STAC</a><a href="https://www.fao.org/fishery/en/rfb" target="_blank" rel="noopener">Source</a><a href="https://creativecommons.org/licenses/by-sa/3.0/igo/" target="_blank" rel="noopener">License</a></div>
             <span class="lic">CC BY-SA 3.0 IGO — FAO</span>
@@ -304,25 +291,53 @@ p.lede { font-size: 1.05rem; color: var(--ink-soft); }
     </div>
 
     <div class="layer-group">
-        <h3>Ocean Biogeography</h3>
+        <h3>Ecologically or Biologically Significant Marine Areas (EBSAs)</h3>
         <div class="layer">
-            <div class="name">Significant Marine Areas (EBSAs) in the high seas</div>
-            <div class="source">Ecologically or Biologically Significant Marine Areas described through the Convention on Biological Diversity's regional workshop process — areas of special importance for the healthy functioning of marine ecosystems. <strong>An EBSA is a scientific description, not a protected area</strong>: the designation carries no legal protection or management measures on its own; it flags ecological significance to inform conservation decisions. The 2023 global set holds <strong>336 EBSAs covering all 15</strong> CBD regional workshops, so coverage is complete. This layer shows the high seas part of the 73 EBSAs that reach beyond every EEZ, clipped to the IHO high seas boundary; the other 263 lie wholly in national waters. Note it does not carry the seven CBD scientific criteria ratings; those are available for 203 of these sites in the earlier <code>ebsa</code> collection, joinable on <code>GLOBAL_ID</code>.</div>
+            <div class="name">All EBSAs</div>
+            <div class="source">Ecologically or Biologically Significant Marine Areas described through the Convention on Biological Diversity's regional workshop process — areas of special importance for the healthy functioning of marine ecosystems. <strong>An EBSA is a scientific description, not a protected area</strong>: the designation carries no legal protection or management measures on its own; it flags ecological significance to inform conservation decisions. The 2023 global set holds <strong>336 EBSAs covering all 15</strong> CBD regional workshops, so coverage is complete. Each site carries its share in the high seas.</div>
+            <div class="links"><a href="https://radiantearth.github.io/stac-browser/#/external/s3-west.nrp-nautilus.io/public-high-seas/ebsa-2023/collection.json" target="_blank" rel="noopener">STAC</a><a href="https://www.cbd.int/ebsa/" target="_blank" rel="noopener">Source</a></div>
+            <span class="lic">Convention on Biological Diversity (CBD)</span>
+        </div>
+        <div class="layer">
+            <div class="name">High Seas EBSAs</div>
+            <div class="source">This layer shows the high seas part of the 73 EBSAs that reach beyond every EEZ, clipped to the IHO high seas boundary; the other 263 lie wholly in national waters. Note it does not carry the seven CBD scientific criteria ratings; those are available for 203 of these sites in the earlier <code>ebsa</code> collection, joinable on <code>GLOBAL_ID</code>.</div>
             <div class="links"><a href="https://radiantearth.github.io/stac-browser/#/external/s3-west.nrp-nautilus.io/public-high-seas/ebsa-2023-high-seas/collection.json" target="_blank" rel="noopener">STAC</a><a href="https://www.cbd.int/ebsa/" target="_blank" rel="noopener">Source</a></div>
             <span class="lic">Convention on Biological Diversity (CBD)</span>
         </div>
     </div>
 
     <div class="layer-group">
-        <h3>Seafloor</h3>
+        <h3>Fishing &amp; shipping</h3>
         <div class="layer">
-            <div class="name">Seafloor Bathymetry (GEBCO 2025)</div>
+            <div class="name">Annual Fishing Effort (2012–2024)</div>
+            <div class="source">Global Fishing Watch annual apparent fishing effort derived from AIS vessel tracking for &gt;190,000 vessels, aggregated to H3 hexagonal cells by gear type (fleet-monthly dataset v3.0, released March 2025). Selectable year-by-year from 2012 through 2024.</div>
+            <div class="links"><a href="https://radiantearth.github.io/stac-browser/#/external/s3-west.nrp-nautilus.io/public-gfw/stac-collection.json" target="_blank" rel="noopener">STAC</a><a href="https://globalfishingwatch.org" target="_blank" rel="noopener">Source</a><a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">License</a></div>
+            <span class="lic">CC BY-NC 4.0</span>
+        </div>
+        <div class="layer">
+            <div class="name">Global Shipping Traffic Density</div>
+            <div class="source">AIS-derived shipping traffic density from the IMF World Seaborne Trade Monitoring System, published by the World Bank: the total number of AIS positions reported in each cell from January 2015 to February 2021, at about 500 m resolution, for all vessels combined and for five vessel categories (commercial, fishing, oil and gas, passenger and leisure). Counts include transit and time in port, so the fishing category is not fishing effort.</div>
+            <div class="links"><a href="https://radiantearth.github.io/stac-browser/#/external/s3-west.nrp-nautilus.io/public-high-seas/ship-density/stac-collection.json" target="_blank" rel="noopener">STAC</a><a href="https://datacatalog.worldbank.org/search/dataset/0037580/global-shipping-traffic-density" target="_blank" rel="noopener">Source</a><a href="https://datacatalog.worldbank.org/public-licenses?fragment=cc" target="_blank" rel="noopener">License</a></div>
+            <span class="lic">CC BY 4.0 — World Bank; data: IMF (Cerdeiro, Komaromi, Liu and Saeed, 2020)</span>
+        </div>
+    </div>
+
+    <div class="layer-group">
+        <h3>Biogeography &amp; seafloor characteristics</h3>
+        <div class="layer">
+            <div class="name">Longhurst Biogeochemical Provinces</div>
+            <div class="source">A partition of the world ocean into 54 biogeochemical provinces based on regional oceanographic conditions and primary-production regimes, after Alan Longhurst's <em>Ecological Geography of the Sea</em> (Longhurst Provinces v4, 2010). The standard reference framework for ocean biogeochemistry and pelagic biogeography. Distributed by Marine Regions.</div>
+            <div class="links"><a href="https://radiantearth.github.io/stac-browser/#/external/s3-west.nrp-nautilus.io/public-high-seas/longhurst/stac-collection.json" target="_blank" rel="noopener">STAC</a><a href="https://www.marineregions.org/downloads.php" target="_blank" rel="noopener">Source</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">License</a></div>
+            <span class="lic">CC BY 4.0 — Flanders Marine Institute (VLIZ)</span>
+        </div>
+        <div class="layer">
+            <div class="name">GEBCO 2025 Global Seafloor Bathymetry</div>
             <div class="source">General Bathymetric Chart of the Oceans 2025 Grid — a global terrain model at 15 arc-second (~450 m) resolution, sub-ice variant. Negative values are depth below sea level. Produced by GEBCO / British Oceanographic Data Centre.</div>
             <div class="links"><a href="https://radiantearth.github.io/stac-browser/#/external/s3-west.nrp-nautilus.io/public-high-seas/gebco-2025/stac-collection.json" target="_blank" rel="noopener">STAC</a><a href="https://www.gebco.net" target="_blank" rel="noopener">Source</a><a href="https://www.gebco.net/data-products/gridded-bathymetry-data/#licence" target="_blank" rel="noopener">License</a></div>
             <span class="lic">GEBCO Grid terms — freely available, attribution (doi:10.5285/8896b933-5744-4bdf-862b-43a76c3f91a8)</span>
         </div>
         <div class="layer">
-            <div class="name">Seafloor Geomorphology</div>
+            <div class="name">Global Seafloor Geomorphic Features Map</div>
             <div class="source">Global Seafloor Geomorphic Features Map (Harris et al. 2014) — 152,079 polygons classifying seamounts, ridges, abyssal plains, trenches, canyons, shelves, and 20 other feature types. Distributed by Blue Habitats / CSIRO.</div>
             <div class="links"><a href="https://radiantearth.github.io/stac-browser/#/external/s3-west.nrp-nautilus.io/public-high-seas/seafloor-geomorphology/stac-collection.json" target="_blank" rel="noopener">STAC</a><a href="https://bluehabitats.org" target="_blank" rel="noopener">Source</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">License</a></div>
             <span class="lic">CC BY 4.0 — Harris et al. 2014, doi:10.1016/j.margeo.2014.01.011</span>

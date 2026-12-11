@@ -81,22 +81,22 @@
     "carbon": true
   },
   "welcome": {
-    "message": "Hi! I can help you explore marine protected areas, seafloor geomorphology, and fishing effort data. Try asking:",
+    "message": "Hi! I can help you explore high seas data, including marine protected areas, seafloor geomorphology, and fishing effort data. Try asking:",
     "examples": [
       "Fly to the Sargasso Sea",
-      "How much and what type of industrial fishing would be displaced by designating all EBSAs in the high seas as MPAs, closed to fishing?",
-      "How many seamounts are there in the Sargasso Sea \"Ecologically or Biologically Significant Marine Area\" that was designated on the high seas?"
+      "How much and what type of industrial fishing would be displaced by designating all Ecologically and Biologically Significant Areas in the high seas as MPAs, closed to fishing?",
+      "How many IUCN Red List species have been identified within the Emperor Seamount Chain EBSA?"
     ]
   },
   "collections": [
     {
       "collection_id": "gfw-fishing-effort",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-gfw/stac-collection.json",
-      "group": "Fishing Effort",
+      "group": "Fishing & shipping",
       "assets": [
         {
           "id": "fishing-effort-cog-2024",
-          "display_name": "Fishing Effort",
+          "display_name": "Annual Fishing Effort (2012\u20132024)",
           "visible": false,
           "legend_label": "Annual fishing hours",
           "versions": [
@@ -164,9 +164,10 @@
       "assets": [
         {
           "id": "ship-density-global-cog",
-          "display_name": "All Vessels",
+          "display_name": "Global Shipping Traffic Density",
           "visible": false,
-          "legend_label": "AIS positions (2015-2021)"
+          "legend_label": "AIS positions (2015-2021)",
+          "group": "Fishing & shipping"
         },
         {
           "id": "ship-density-commercial-cog",
@@ -206,8 +207,8 @@
       "assets": [
         {
           "id": "eez-pmtiles",
-          "display_name": "Exclusive Economic Zones (EEZ)",
-          "group": "Maritime Boundaries",
+          "display_name": "Exclusive Economic Zones",
+          "group": "Maritime boundaries",
           "visible": false,
           "tooltip_fields": [
             "GEONAME",
@@ -220,8 +221,8 @@
         },
         {
           "id": "high-seas-pmtiles",
-          "display_name": "High Seas (ABNJ)",
-          "group": "Maritime Boundaries",
+          "display_name": "High Seas",
+          "group": "Maritime boundaries",
           "visible": false,
           "tooltip_fields": [
             "name",
@@ -237,8 +238,8 @@
       "assets": [
         {
           "id": "ecs-pmtiles",
-          "display_name": "Extended Continental Shelf (ECS)",
-          "group": "Maritime Boundaries",
+          "display_name": "Extended Continental Shelf Claims (ECS)",
+          "group": "Maritime boundaries",
           "visible": false,
           "tooltip_fields": [
             "GEONAME",
@@ -257,8 +258,8 @@
         {
           "id": "wdpa-pmtiles",
           "alias": "wdpa-marine",
-          "display_name": "Marine Protected Areas",
-          "group": "Designated Areas",
+          "display_name": "Protected Ocean Areas (WDPA)",
+          "group": "Governance & management",
           "visible": false,
           "default_filter": [
             "match",
@@ -285,13 +286,32 @@
       ]
     },
     {
+      "collection_id": "ebsa-2023",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/ebsa-2023/collection.json",
+      "assets": [
+        {
+          "id": "ebsa-2023-pmtiles",
+          "display_name": "All EBSAs",
+          "group": "Ecologically or Biologically Significant Marine Areas (EBSAs)",
+          "visible": false,
+          "tooltip_fields": [
+            "NAME",
+            "Workshop",
+            "GLOBAL_ID",
+            "AREA_MW_KM",
+            "high_seas_share"
+          ]
+        }
+      ]
+    },
+    {
       "collection_id": "ebsa-2023-high-seas",
       "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/ebsa-2023-high-seas/collection.json",
       "assets": [
         {
           "id": "ebsa-2023-high-seas-pmtiles",
-          "display_name": "Significant Marine Areas (EBSAs) in the high seas",
-          "group": "Designated Areas",
+          "display_name": "High Seas EBSAs",
+          "group": "Ecologically or Biologically Significant Marine Areas (EBSAs)",
           "visible": true,
           "tooltip_fields": [
             "NAME",
@@ -309,8 +329,8 @@
       "assets": [
         {
           "id": "provinces-pmtiles",
-          "display_name": "Longhurst Provinces",
-          "group": "Biogeography",
+          "display_name": "Longhurst Biogeochemical Provinces",
+          "group": "Biogeography & seafloor characteristics",
           "visible": false,
           "tooltip_fields": [
             "ProvCode",
@@ -325,8 +345,8 @@
       "assets": [
         {
           "id": "gebco-2025-cog",
-          "display_name": "Seafloor Bathymetry (GEBCO 2025)",
-          "group": "Seafloor",
+          "display_name": "GEBCO 2025 Global Seafloor Bathymetry",
+          "group": "Biogeography & seafloor characteristics",
           "visible": false,
           "legend_label": "Depth (m)"
         }
@@ -338,8 +358,8 @@
       "assets": [
         {
           "id": "seafloor-geomorphology-pmtiles",
-          "display_name": "Seafloor Geomorphology",
-          "group": "Seafloor",
+          "display_name": "Global Seafloor Geomorphic Features Map",
+          "group": "Biogeography & seafloor characteristics",
           "visible": false,
           "tooltip_fields": [
             "feature_type",
@@ -459,25 +479,27 @@
       "assets": [
         {
           "id": "rfb-pmtiles",
-          "display_name": "RFMO Boundaries",
-          "group": "Ocean Governance",
+          "display_name": "RFMO Boundaries (FAO)",
+          "group": "Governance & management",
           "visible": false,
           "tooltip_fields": [
             "RFB",
             "SHAPE_AREA"
-          ]
+          ],
+          "toggle_group": "RFMO Boundaries and VME Closures (FAO)"
         },
         {
           "id": "vme-pmtiles",
-          "display_name": "VME Closures",
-          "group": "Ocean Governance",
+          "display_name": "VME Closures (FAO)",
+          "group": "Governance & management",
           "visible": false,
           "tooltip_fields": [
             "VME_ID",
             "LOCAL_NAME",
             "OWNER",
             "YEAR"
-          ]
+          ],
+          "toggle_group": "RFMO Boundaries and VME Closures (FAO)"
         }
       ]
     },
@@ -680,7 +702,7 @@
           "id": "ssta-cog",
           "display_name": "Daily Sea Surface Temperature Anomaly",
           "visible": false,
-          "legend_label": "°C",
+          "legend_label": "\u00b0C",
           "control": {
             "bind": "frame",
             "frames": "ssta-cog-frames",
@@ -699,7 +721,7 @@
           "id": "ssta-mean-cog",
           "display_name": "Monthly Sea Surface Temperature Anomaly",
           "visible": false,
-          "legend_label": "°C",
+          "legend_label": "\u00b0C",
           "control": {
             "bind": "frame",
             "frames": "ssta-mean-cog-frames",
@@ -718,7 +740,7 @@
           "id": "sst-cog",
           "display_name": "Sea Surface Temperature",
           "visible": false,
-          "legend_label": "°C"
+          "legend_label": "\u00b0C"
         }
       ]
     },
@@ -731,7 +753,7 @@
           "id": "dhw-cog",
           "display_name": "Degree Heating Weeks",
           "visible": false,
-          "legend_label": "°C-weeks"
+          "legend_label": "\u00b0C-weeks"
         }
       ]
     },
@@ -744,7 +766,7 @@
           "id": "ssta-mean-cog-2025",
           "display_name": "Annual Mean Temperature Anomaly",
           "visible": false,
-          "legend_label": "°C",
+          "legend_label": "\u00b0C",
           "versions": [
             {
               "label": "2025",
@@ -923,7 +945,7 @@
           "id": "dhw-max-cog-2025",
           "display_name": "Annual Maximum Degree Heating Weeks",
           "visible": false,
-          "legend_label": "°C-weeks",
+          "legend_label": "\u00b0C-weeks",
           "versions": [
             {
               "label": "2025",
@@ -1745,7 +1767,7 @@
       "cards": [
         {
           "type": "text",
-          "html": "<p>Click an EBSA on the map to see how its high seas part compares with the others. The map shows the 73 Ecologically or Biologically Significant Marine Areas that reach beyond every EEZ, each clipped to the high seas, and every pillar is scored on that part alone. Each pillar shows the EBSA's variables and where it ranks among the 73.</p><p class=\"tile-note\"><strong>Provisional.</strong> The pillars loosely follow the BBNJ Agreement's Annex I indicative criteria. Which variables belong to each pillar, and how they are scored, has not been decided. Scores are mid-rank percentiles (0–100, higher is better for the pillar); a pillar score is the mean of its variables' percentiles.</p><p class=\"tile-note\">EBSAs are scientific descriptions under the Convention on Biological Diversity. They carry no legal protection.</p>",
+          "html": "<p>Click an EBSA on the map to see how its high seas part compares with the others. The map shows the 73 Ecologically or Biologically Significant Marine Areas that reach beyond every EEZ, each clipped to the high seas, and every pillar is scored on that part alone. Each pillar shows the EBSA's variables and where it ranks among the 73.</p><p class=\"tile-note\"><strong>Provisional.</strong> The pillars loosely follow the BBNJ Agreement's Annex I indicative criteria. Which variables belong to each pillar, and how they are scored, has not been decided. Scores are mid-rank percentiles (0\u2013100, higher is better for the pillar); a pillar score is the mean of its variables' percentiles.</p><p class=\"tile-note\">EBSAs are scientific descriptions under the Convention on Biological Diversity. They carry no legal protection.</p>",
           "when": {
             "kind": "ebsa"
           }
@@ -1755,7 +1777,7 @@
           "when": {
             "kind": "area"
           },
-          "html": "<p>Your area is scored the way an EBSA is. Only its high seas part counts: the H3 cells of the area that lie beyond every EEZ (IHO World High Seas v2). Each pillar places that part's values among the 73 high seas EBSAs, and the Ranking tab shows the rank it would take under the current weights. The EBSAs' own ranks do not change. An area wholly within national waters has no high seas part and no scores.</p><p class=\"tile-note\"><strong>Provisional.</strong> The pillars, variables and scoring are the EBSAs' provisional ones. A res-6 cell (about 36 km²) counts if any part of the area's high seas part falls in it, so a small area's shares are upper bounds. A file of points is scored on the cells its points fall in.</p>"
+          "html": "<p>Your area is scored the way an EBSA is. Only its high seas part counts: the H3 cells of the area that lie beyond every EEZ (IHO World High Seas v2). Each pillar places that part's values among the 73 high seas EBSAs, and the Ranking tab shows the rank it would take under the current weights. The EBSAs' own ranks do not change. An area wholly within national waters has no high seas part and no scores.</p><p class=\"tile-note\"><strong>Provisional.</strong> The pillars, variables and scoring are the EBSAs' provisional ones. A res-6 cell (about 36 km\u00b2) counts if any part of the area's high seas part falls in it, so a small area's shares are upper bounds. A file of points is scored on the cells its points fall in.</p>"
         }
       ]
     },
@@ -1848,7 +1870,7 @@
       "label": "Biodiversity",
       "color": "#4caf6a",
       "blurb": "Threatened species and important areas for marine megafauna: the species found in the EBSA and how much of it migrating and resident megafauna depend on.",
-      "method": "Threatened species richness is the area-weighted mean IUCN 2025 count of Vulnerable, Endangered and Critically Endangered species over the EBSA's cells. The mapped groups are amphibians, birds, mammals, reptiles and freshwater fish, so at sea it counts seabirds and marine mammals, not marine fish or invertebrates. Important Marine Megafauna Areas (IMMegAs; MegaMove, Sequeira et al. 2025) are the 1° cells used by tracked megafauna as migratory corridors or residence areas; the share is of the EBSA's area, and the group count is how many of the eight taxon groups (birds, cetaceans, fishes, penguins, polar bears, seals, sirenians, turtles) have an IMMegA in the EBSA. Tracking effort is uneven, so a missing IMMegA is not proof of absence. Scores are mid-rank percentiles (0–100) among the EBSAs with data, with direction applied so higher is better for the pillar; tied values share the midpoint of their rank range. The pillar score is the plain mean of the variable percentiles. All of this is provisional.",
+      "method": "Threatened species richness is the area-weighted mean IUCN 2025 count of Vulnerable, Endangered and Critically Endangered species over the EBSA's cells. The mapped groups are amphibians, birds, mammals, reptiles and freshwater fish, so at sea it counts seabirds and marine mammals, not marine fish or invertebrates. Important Marine Megafauna Areas (IMMegAs; MegaMove, Sequeira et al. 2025) are the 1\u00b0 cells used by tracked megafauna as migratory corridors or residence areas; the share is of the EBSA's area, and the group count is how many of the eight taxon groups (birds, cetaceans, fishes, penguins, polar bears, seals, sirenians, turtles) have an IMMegA in the EBSA. Tracking effort is uneven, so a missing IMMegA is not proof of absence. Scores are mid-rank percentiles (0\u2013100) among the EBSAs with data, with direction applied so higher is better for the pillar; tied values share the midpoint of their rank range. The pillar score is the plain mean of the variable percentiles. All of this is provisional.",
       "queries": {
         "biodiversity": {
           "file": "explorer/config/themes/biodiversity/biodiversity-all.sql",
@@ -1914,7 +1936,7 @@
       "label": "Seafloor habitats",
       "color": "#c79a5a",
       "blurb": "Seafloor features linked to uniqueness and fragility: seamounts and guyots, ridges, trenches and the hadal zone, and active hydrothermal vents.",
-      "method": "Feature shares are the area of the EBSA's res-6 cells that carry the named feature types in the global seafloor geomorphology map (Harris et al. 2014), divided by the EBSA's area. Feature layers overlap, so each cell is counted once. Active vents are InterRidge v3.4 vent fields marked active (confirmed or inferred). Most EBSAs have no vent and no trench; those ties share the midpoint of their rank range. These features stand for uniqueness, rarity and fragility (BBNJ Annex I criteria a, b and g) only loosely. Scores are mid-rank percentiles (0–100) among the EBSAs with data, with direction applied so higher is better for the pillar; tied values share the midpoint of their rank range. The pillar score is the plain mean of the variable percentiles. All of this is provisional.",
+      "method": "Feature shares are the area of the EBSA's res-6 cells that carry the named feature types in the global seafloor geomorphology map (Harris et al. 2014), divided by the EBSA's area. Feature layers overlap, so each cell is counted once. Active vents are InterRidge v3.4 vent fields marked active (confirmed or inferred). Most EBSAs have no vent and no trench; those ties share the midpoint of their rank range. These features stand for uniqueness, rarity and fragility (BBNJ Annex I criteria a, b and g) only loosely. Scores are mid-rank percentiles (0\u2013100) among the EBSAs with data, with direction applied so higher is better for the pillar; tied values share the midpoint of their rank range. The pillar score is the plain mean of the variable percentiles. All of this is provisional.",
       "queries": {
         "seafloor": {
           "file": "explorer/config/themes/seafloor/seafloor-all.sql",
@@ -1980,7 +2002,7 @@
       "label": "Productivity",
       "color": "#2fb5a3",
       "blurb": "Productivity of the water column and the carbon it delivers to the deep seafloor.",
-      "method": "Phytoplankton carbon is the Bio-ORACLE v3 depth-mean for the 2000–2020 baseline, in mmol per m³. Carbon flux to the seafloor is the NEMO-MEDUSA decadal mean for 2006–2015, in mmol C per m² per day. Both are area-weighted means over the EBSA's res-6 cells. Both are strongly skewed, so the strip uses a log scale; the percentile is unaffected. Scores are mid-rank percentiles (0–100) among the EBSAs with data, with direction applied so higher is better for the pillar; tied values share the midpoint of their rank range. The pillar score is the plain mean of the variable percentiles. All of this is provisional.",
+      "method": "Phytoplankton carbon is the Bio-ORACLE v3 depth-mean for the 2000\u20132020 baseline, in mmol per m\u00b3. Carbon flux to the seafloor is the NEMO-MEDUSA decadal mean for 2006\u20132015, in mmol C per m\u00b2 per day. Both are area-weighted means over the EBSA's res-6 cells. Both are strongly skewed, so the strip uses a log scale; the percentile is unaffected. Scores are mid-rank percentiles (0\u2013100) among the EBSAs with data, with direction applied so higher is better for the pillar; tied values share the midpoint of their rank range. The pillar score is the plain mean of the variable percentiles. All of this is provisional.",
       "queries": {
         "productivity": {
           "file": "explorer/config/themes/productivity/productivity-all.sql",
@@ -2046,7 +2068,7 @@
       "label": "Pressures",
       "color": "#e0794a",
       "blurb": "Industrial fishing and vessel traffic in the EBSA's waters. Less pressure scores higher.",
-      "method": "Fishing effort is Global Fishing Watch apparent fishing hours for 2024, all gears, per 1,000 km² of the EBSA. Vessel density is the IMF / World Bank global AIS layer, total positions from January 2015 to February 2021 per km²; it stops near ±85°, so polar cells have no value. Both are AIS-based and miss vessels that do not broadcast. The direction is reversed for scoring: the EBSA with the least pressure scores 100. Use the scoring panel to reverse it if pressure should count towards priority instead. Scores are mid-rank percentiles (0–100) among the EBSAs with data, with direction applied so higher is better for the pillar; tied values share the midpoint of their rank range. The pillar score is the plain mean of the variable percentiles. All of this is provisional.",
+      "method": "Fishing effort is Global Fishing Watch apparent fishing hours for 2024, all gears, per 1,000 km\u00b2 of the EBSA. Vessel density is the IMF / World Bank global AIS layer, total positions from January 2015 to February 2021 per km\u00b2; it stops near \u00b185\u00b0, so polar cells have no value. Both are AIS-based and miss vessels that do not broadcast. The direction is reversed for scoring: the EBSA with the least pressure scores 100. Use the scoring panel to reverse it if pressure should count towards priority instead. Scores are mid-rank percentiles (0\u2013100) among the EBSAs with data, with direction applied so higher is better for the pillar; tied values share the midpoint of their rank range. The pillar score is the plain mean of the variable percentiles. All of this is provisional.",
       "queries": {
         "pressures": {
           "file": "explorer/config/themes/pressures/pressures-all.sql",
@@ -2112,7 +2134,7 @@
       "label": "Protection",
       "color": "#8f7ad6",
       "blurb": "Existing conservation and management measures: marine protected areas, no-take areas and bottom-fishing closures.",
-      "method": "Shares are the area of the EBSA's res-6 cells that touch a marine or coastal protected area in the WDPA (status other than Proposed), a fully no-take protected area (NO_TAKE = All), or an FAO bottom-fishing closure for vulnerable marine ecosystems, divided by the EBSA's area. A cell counts if any part of it is covered, so shares are upper bounds for small sites. More existing protection scores higher (BBNJ Annex I criterion v). For a gap analysis, reverse the pillar's variables in the scoring panel. Scores are mid-rank percentiles (0–100) among the EBSAs with data, with direction applied so higher is better for the pillar; tied values share the midpoint of their rank range. The pillar score is the plain mean of the variable percentiles. All of this is provisional.",
+      "method": "Shares are the area of the EBSA's res-6 cells that touch a marine or coastal protected area in the WDPA (status other than Proposed), a fully no-take protected area (NO_TAKE = All), or an FAO bottom-fishing closure for vulnerable marine ecosystems, divided by the EBSA's area. A cell counts if any part of it is covered, so shares are upper bounds for small sites. More existing protection scores higher (BBNJ Annex I criterion v). For a gap analysis, reverse the pillar's variables in the scoring panel. Scores are mid-rank percentiles (0\u2013100) among the EBSAs with data, with direction applied so higher is better for the pillar; tied values share the midpoint of their rank range. The pillar score is the plain mean of the variable percentiles. All of this is provisional.",
       "queries": {
         "protection": {
           "file": "explorer/config/themes/protection/protection-all.sql",
@@ -2186,7 +2208,7 @@
     ],
     "overall": {
       "label": "Overall",
-      "note": "The overall score is the weighted mean of the pillar scores. A pillar score is the weighted mean of its variables' percentiles (0–100, higher is better for the pillar), computed among the EBSAs in view."
+      "note": "The overall score is the weighted mean of the pillar scores. A pillar score is the weighted mean of its variables' percentiles (0\u2013100, higher is better for the pillar), computed among the EBSAs in view."
     },
     "map": {
       "label": "Overall score",
