@@ -46,12 +46,16 @@ vals AS (
 ),
 -- Score: mid-rank percentile, 0-100, among EBSAs with data. Direction is applied first, so
 -- higher is always better for the pillar. Tied values share the midpoint of their rank range.
+-- Values are rounded to 6 significant digits first: DuckDB's parallel sums differ in the last
+-- digits from run to run (a share of 1 comes back as 0.9999999999999997), which broke ties.
 ranked AS (
   SELECT *, CASE WHEN value IS NULL THEN NULL
                  ELSE ROUND(100 * ((RANK() OVER w - 1) + (COUNT(*) OVER w - 1)) / 2.0
                             / NULLIF(COUNT(*) OVER (PARTITION BY variable, value IS NULL) - 1, 0), 1)
             END AS pct
-  FROM vals
+  FROM (SELECT * REPLACE (CASE WHEN value = 0 OR NOT isfinite(value) THEN value
+                                ELSE ROUND(value, 5 - FLOOR(LOG10(ABS(value)))::INT) END AS value)
+        FROM vals)
   WINDOW w AS (PARTITION BY variable, value IS NULL ORDER BY dir * value)
 )
 SELECT id, variable, label, value, unit, fmt, scale, dir, pct,
