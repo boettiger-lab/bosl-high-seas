@@ -397,7 +397,8 @@
                         "step": 4,
                         "frame_ms": 320
                     },
-                    "group": "Sea surface temperature"
+                    "group": "Sea surface temperature",
+                    "sidebar": false
                 }
             ]
         },
@@ -421,7 +422,8 @@
                     "group": {
                         "name": "Shipping traffic by vessel type",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 },
                 {
                     "id": "ship-density-fishing-cog",
@@ -431,7 +433,8 @@
                     "group": {
                         "name": "Shipping traffic by vessel type",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 },
                 {
                     "id": "ship-density-oil-gas-cog",
@@ -441,7 +444,8 @@
                     "group": {
                         "name": "Shipping traffic by vessel type",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 },
                 {
                     "id": "ship-density-passenger-cog",
@@ -451,7 +455,8 @@
                     "group": {
                         "name": "Shipping traffic by vessel type",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 },
                 {
                     "id": "ship-density-leisure-cog",
@@ -461,7 +466,8 @@
                     "group": {
                         "name": "Shipping traffic by vessel type",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -486,7 +492,8 @@
                         "tectonic_setting",
                         "region",
                         "ocean"
-                    ]
+                    ],
+                    "sidebar": false
                 }
             ]
         },
@@ -511,7 +518,8 @@
                         "Depth",
                         "Geomorphology_Description",
                         "Jurisdiction"
-                    ]
+                    ],
+                    "sidebar": false
                 }
             ]
         },
@@ -569,7 +577,8 @@
                         "Taxon",
                         "area_km2",
                         "time_frac"
-                    ]
+                    ],
+                    "sidebar": false
                 }
             ]
         },
@@ -597,7 +606,8 @@
                         "Taxon",
                         "area_km2",
                         "time_frac"
-                    ]
+                    ],
+                    "sidebar": false
                 }
             ]
         },
@@ -625,7 +635,8 @@
                         "Taxon",
                         "area_km2",
                         "time_frac"
-                    ]
+                    ],
+                    "sidebar": false
                 }
             ]
         },
@@ -763,7 +774,8 @@
                     "group": {
                         "name": "Ocean Heat Stress",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -780,7 +792,8 @@
                     "group": {
                         "name": "Ocean Heat Stress",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -797,7 +810,8 @@
                     "group": {
                         "name": "Ocean Heat Stress",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -980,7 +994,8 @@
                     "group": {
                         "name": "Ocean Heat Stress",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1163,7 +1178,8 @@
                     "group": {
                         "name": "Ocean Heat Stress",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1180,7 +1196,8 @@
                     "group": {
                         "name": "Benthic Environment (Bio-ORACLE 3.0)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1197,7 +1214,8 @@
                     "group": {
                         "name": "Benthic Environment (Bio-ORACLE 3.0)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1214,7 +1232,8 @@
                     "group": {
                         "name": "Benthic Environment (Bio-ORACLE 3.0)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1231,7 +1250,8 @@
                     "group": {
                         "name": "Benthic Environment (Bio-ORACLE 3.0)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1248,7 +1268,8 @@
                     "group": {
                         "name": "Benthic Environment (Bio-ORACLE 3.0)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1265,7 +1286,8 @@
                     "group": {
                         "name": "Benthic Environment (Bio-ORACLE 3.0)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1282,7 +1304,8 @@
                     "group": {
                         "name": "Benthic Environment (Bio-ORACLE 3.0)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1299,7 +1322,8 @@
                     "group": {
                         "name": "Benthic Environment (Bio-ORACLE 3.0)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1316,7 +1340,8 @@
                     "group": {
                         "name": "Benthic Environment (Bio-ORACLE 3.0)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1333,7 +1358,8 @@
                     "group": {
                         "name": "Benthic Environment (Bio-ORACLE 3.0)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1350,7 +1376,8 @@
                     "group": {
                         "name": "Seafloor Terrain (Bio-ORACLE)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1367,7 +1394,8 @@
                     "group": {
                         "name": "Seafloor Terrain (Bio-ORACLE)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1384,7 +1412,8 @@
                     "group": {
                         "name": "Seafloor Terrain (Bio-ORACLE)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1401,7 +1430,8 @@
                     "group": {
                         "name": "Seafloor Terrain (Bio-ORACLE)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1418,7 +1448,8 @@
                     "group": {
                         "name": "Seafloor Carbon Flux (NEMO-MEDUSA)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1435,7 +1466,8 @@
                     "group": {
                         "name": "Seafloor Carbon Flux (NEMO-MEDUSA)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1452,7 +1484,8 @@
                     "group": {
                         "name": "Seafloor Carbon Flux (NEMO-MEDUSA)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1469,7 +1502,8 @@
                     "group": {
                         "name": "Ocean Properties (WOA23, 0 m)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1486,7 +1520,8 @@
                     "group": {
                         "name": "Ocean Properties (WOA23, 0 m)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1503,7 +1538,8 @@
                     "group": {
                         "name": "Ocean Properties (WOA23, 0 m)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1520,7 +1556,8 @@
                     "group": {
                         "name": "Ocean Properties (WOA23, 0 m)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1537,7 +1574,8 @@
                     "group": {
                         "name": "Ocean Properties (WOA23, 0 m)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1554,7 +1592,8 @@
                     "group": {
                         "name": "Ocean Properties (WOA23, 0 m)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1571,7 +1610,8 @@
                     "group": {
                         "name": "Ocean Properties (WOA23, 0 m)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1588,7 +1628,8 @@
                     "group": {
                         "name": "Ocean Properties (WOA23, 0 m)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1605,7 +1646,8 @@
                     "group": {
                         "name": "Ocean Properties (WOA23, 200 m)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1622,7 +1664,8 @@
                     "group": {
                         "name": "Ocean Properties (WOA23, 200 m)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1639,7 +1682,8 @@
                     "group": {
                         "name": "Ocean Properties (WOA23, 200 m)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1656,7 +1700,8 @@
                     "group": {
                         "name": "Ocean Properties (WOA23, 200 m)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1673,7 +1718,8 @@
                     "group": {
                         "name": "Ocean Properties (WOA23, 200 m)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1690,7 +1736,8 @@
                     "group": {
                         "name": "Ocean Properties (WOA23, 200 m)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1707,7 +1754,8 @@
                     "group": {
                         "name": "Ocean Properties (WOA23, 200 m)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1724,7 +1772,8 @@
                     "group": {
                         "name": "Ocean Properties (WOA23, 200 m)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1741,7 +1790,8 @@
                     "group": {
                         "name": "Ocean Properties (WOA23, 1000 m)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1758,7 +1808,8 @@
                     "group": {
                         "name": "Ocean Properties (WOA23, 1000 m)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1775,7 +1826,8 @@
                     "group": {
                         "name": "Ocean Properties (WOA23, 1000 m)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1792,7 +1844,8 @@
                     "group": {
                         "name": "Ocean Properties (WOA23, 1000 m)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1809,7 +1862,8 @@
                     "group": {
                         "name": "Ocean Properties (WOA23, 1000 m)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1826,7 +1880,8 @@
                     "group": {
                         "name": "Ocean Properties (WOA23, 1000 m)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1843,7 +1898,8 @@
                     "group": {
                         "name": "Ocean Properties (WOA23, 1000 m)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
@@ -1860,7 +1916,8 @@
                     "group": {
                         "name": "Ocean Properties (WOA23, 1000 m)",
                         "collapsed": true
-                    }
+                    },
+                    "sidebar": false
                 }
             ]
         },
