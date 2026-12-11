@@ -8,10 +8,6 @@ Report areas in km², never as counts of hexes. H3 cells are not equal-area: at 
 
 GFW fishing effort, seafloor geomorphology and seafloor carbon flux are H3 resolution 6. WDPA protected areas, the IHO EEZ hex, GEBCO bathymetry, EBSAs and ship density are resolution 8.
 
-## Layers not in the layer panel
-
-32 configured layers are left out of the layer panel on purpose, and they can still be shown and queried: Benthic Phosphate, Benthic Silicate and Benthic Dissolved Iron (Bio-ORACLE depth means); the Topographic Position Index and Terrain Ruggedness Index (Bio-ORACLE terrain); every Seafloor Carbon Flux layer (NEMO-MEDUSA decadal mean, minimum and maximum); and every Ocean Properties layer (WOA23) at 0 m, 200 m and 1000 m.
-
 ## Marine ecoregions
 
 This app does not carry Marine Ecoregions of the World (MEOW), even though the STAC catalog may list a `meow-ecoregions` collection. MEOW is a coastal and shelf bioregionalization, and this app is about areas beyond national jurisdiction. When someone asks about marine ecoregions or biogeographic regions, say so and offer the Longhurst Provinces (`provinces-pmtiles`), which cover the open ocean.
@@ -40,12 +36,6 @@ The Deep-Sea Dives layer (`deep-submergence-dives`) holds 43,422 dives and camer
 - 8,176 dives are in the high seas, with no sovereign.
 - Some positions are given only to the whole degree and many dives share one point. A point is the nominal dive site, not a track.
 - Depths are in metres, negative downward.
-
-## Coral reefs and seagrass
-
-The Coastal Habitats group holds two UNEP-WCMC global baselines: warm-water coral reefs (`unep-wcmc-coral-reefs-polygons`, 17,504 polygons between about 34°S and 33°N) and seagrass (`unep-wcmc-seagrass-polygons`, 293,147 polygons, and `unep-wcmc-seagrass-points`, 17,668 points). Both are shallow coastal habitats that lie almost entirely inside national EEZs, so for a high seas question say that rather than report an empty result as a finding. They compile many surveys and mapping effort varies by region; a gap is not evidence of absence. The coral reef area attribute repeats across features, so it cannot be summed directly; each collection's STAC asset descriptions give the correct way to total area.
-
-Licence: UNEP-WCMC General Data License, non-commercial use only. The data may be shown on the map and summarised, but not redistributed: no download links to the files and no export of raw features. Credit UNEP-WCMC by name whenever you report from these layers.
 
 ## IUCN Red List species ranges
 
@@ -127,7 +117,7 @@ The tables hold about 9 million rows per day, so restrict a query to the region'
 - DHW is heat stress accumulated over 12 weeks in °C-weeks. CRW Alert Level 1 is 4 °C-weeks and Alert Level 2 is 8. Bleaching thresholds are defined for reefs, so describe DHW on the open high seas as heat stress, not bleaching.
 - Credit NOAA Coral Reef Watch whenever you report these numbers. The data are in the public domain.
 
-The Ocean Heat Stress group holds the CRW map layers. Daily Sea Surface Temperature Anomaly (last 13 months, every fourth day) and Monthly Sea Surface Temperature Anomaly (January 1985 to the latest month) are time series with a date slider. Sea Surface Temperature and Degree Heating Weeks show the latest day only, and the STAC asset title gives the date. Annual Mean Temperature Anomaly and Annual Maximum Degree Heating Weeks have one version per year from 1985 to 2025; DHW for 1985 covers only 25 March to 31 December. Coral Bleaching Alert Area shows the latest day of CRW's 7-day maximum alert, from No Stress through Alert Level 2.
+The CRW map layers are Daily Sea Surface Temperature Anomaly, in its own Sea surface temperature group, and the folded Ocean Heat Stress group. Daily Sea Surface Temperature Anomaly (last 13 months, every fourth day) and Monthly Sea Surface Temperature Anomaly (January 1985 to the latest month) are time series with a date slider. Sea Surface Temperature and Degree Heating Weeks show the latest day only, and the STAC asset title gives the date. Annual Mean Temperature Anomaly and Annual Maximum Degree Heating Weeks have one version per year from 1985 to 2025; DHW for 1985 covers only 25 March to 31 December.
 
 ## US Pacific marine national monuments
 
