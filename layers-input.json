@@ -173,31 +173,36 @@
           "id": "ship-density-commercial-cog",
           "display_name": "Commercial",
           "visible": false,
-          "legend_label": "AIS positions (2015-2021)"
+          "legend_label": "AIS positions (2015-2021)",
+          "sidebar": false
         },
         {
           "id": "ship-density-fishing-cog",
           "display_name": "Fishing Vessels",
           "visible": false,
-          "legend_label": "AIS positions (2015-2021)"
+          "legend_label": "AIS positions (2015-2021)",
+          "sidebar": false
         },
         {
           "id": "ship-density-oil-gas-cog",
           "display_name": "Oil and Gas",
           "visible": false,
-          "legend_label": "AIS positions (2015-2021)"
+          "legend_label": "AIS positions (2015-2021)",
+          "sidebar": false
         },
         {
           "id": "ship-density-passenger-cog",
           "display_name": "Passenger",
           "visible": false,
-          "legend_label": "AIS positions (2015-2021)"
+          "legend_label": "AIS positions (2015-2021)",
+          "sidebar": false
         },
         {
           "id": "ship-density-leisure-cog",
           "display_name": "Leisure",
           "visible": false,
-          "legend_label": "AIS positions (2015-2021)"
+          "legend_label": "AIS positions (2015-2021)",
+          "sidebar": false
         }
       ]
     },
@@ -387,7 +392,8 @@
             "tectonic_setting",
             "region",
             "ocean"
-          ]
+          ],
+          "sidebar": false
         }
       ]
     },
@@ -409,7 +415,8 @@
             "Depth",
             "Geomorphology_Description",
             "Jurisdiction"
-          ]
+          ],
+          "sidebar": false
         }
       ]
     },
@@ -428,7 +435,8 @@
             "DATA_TYPE",
             "VERIF",
             "GIS_AREA_K"
-          ]
+          ],
+          "sidebar": false
         }
       ]
     },
@@ -448,7 +456,8 @@
             "scientific",
             "habitat",
             "AREA_SQKM"
-          ]
+          ],
+          "sidebar": false
         }
       ]
     },
@@ -469,7 +478,8 @@
             "GENUS",
             "VERIF",
             "eventDate"
-          ]
+          ],
+          "sidebar": false
         }
       ]
     },
@@ -524,7 +534,8 @@
             "Taxon",
             "area_km2",
             "time_frac"
-          ]
+          ],
+          "sidebar": false
         }
       ]
     },
@@ -549,7 +560,8 @@
             "Taxon",
             "area_km2",
             "time_frac"
-          ]
+          ],
+          "sidebar": false
         }
       ]
     },
@@ -574,7 +586,8 @@
             "Taxon",
             "area_km2",
             "time_frac"
-          ]
+          ],
+          "sidebar": false
         }
       ]
     },
@@ -727,7 +740,8 @@
             "frames": "ssta-mean-cog-frames",
             "preload": 5,
             "frame_ms": 300
-          }
+          },
+          "sidebar": false
         }
       ]
     },
@@ -740,7 +754,8 @@
           "id": "sst-cog",
           "display_name": "Sea Surface Temperature",
           "visible": false,
-          "legend_label": "\u00b0C"
+          "legend_label": "\u00b0C",
+          "sidebar": false
         }
       ]
     },
@@ -753,7 +768,8 @@
           "id": "dhw-cog",
           "display_name": "Degree Heating Weeks",
           "visible": false,
-          "legend_label": "\u00b0C-weeks"
+          "legend_label": "\u00b0C-weeks",
+          "sidebar": false
         }
       ]
     },
@@ -932,7 +948,8 @@
               "label": "1985",
               "asset_id": "ssta-mean-cog-1985"
             }
-          ]
+          ],
+          "sidebar": false
         }
       ]
     },
@@ -1111,7 +1128,8 @@
               "label": "1985",
               "asset_id": "dhw-max-cog-1985"
             }
-          ]
+          ],
+          "sidebar": false
         }
       ]
     },
@@ -1124,7 +1142,8 @@
           "id": "baa-max-7d-cog",
           "display_name": "Coral Bleaching Alert Area",
           "visible": false,
-          "legend_label": "Highest alert level in the last 7 days"
+          "legend_label": "Highest alert level in the last 7 days",
+          "sidebar": false
         }
       ]
     },
@@ -1137,7 +1156,8 @@
           "id": "thetao-mean-cog",
           "display_name": "Benthic Temperature",
           "visible": false,
-          "legend_label": "Temperature (degrees C)"
+          "legend_label": "Temperature (degrees C)",
+          "sidebar": false
         }
       ]
     },
@@ -1150,7 +1170,8 @@
           "id": "so-mean-cog",
           "display_name": "Benthic Salinity",
           "visible": false,
-          "legend_label": "Salinity (PSU)"
+          "legend_label": "Salinity (PSU)",
+          "sidebar": false
         }
       ]
     },
@@ -1163,7 +1184,8 @@
           "id": "sws-mean-cog",
           "display_name": "Benthic Current Velocity",
           "visible": false,
-          "legend_label": "Current speed (m/s)"
+          "legend_label": "Current speed (m/s)",
+          "sidebar": false
         }
       ]
     },
@@ -1176,7 +1198,8 @@
           "id": "o2-mean-cog",
           "display_name": "Benthic Dissolved Oxygen",
           "visible": false,
-          "legend_label": "Dissolved O2 (mmol/m3)"
+          "legend_label": "Dissolved O2 (mmol/m3)",
+          "sidebar": false
         }
       ]
     },
@@ -1189,7 +1212,8 @@
           "id": "ph-mean-cog",
           "display_name": "Benthic pH",
           "visible": false,
-          "legend_label": "pH"
+          "legend_label": "pH",
+          "sidebar": false
         }
       ]
     },
@@ -1202,7 +1226,8 @@
           "id": "no3-mean-cog",
           "display_name": "Benthic Nitrate",
           "visible": false,
-          "legend_label": "Nitrate (mmol/m3)"
+          "legend_label": "Nitrate (mmol/m3)",
+          "sidebar": false
         }
       ]
     },
@@ -1257,7 +1282,8 @@
           "id": "phyc-mean-cog",
           "display_name": "Benthic Productivity",
           "visible": false,
-          "legend_label": "Phytoplankton carbon (mmol/m3)"
+          "legend_label": "Phytoplankton carbon (mmol/m3)",
+          "sidebar": false
         }
       ]
     },
@@ -1270,7 +1296,8 @@
           "id": "bathymetry-mean-cog",
           "display_name": "Bathymetry (Bio-ORACLE)",
           "visible": false,
-          "legend_label": "Depth (m)"
+          "legend_label": "Depth (m)",
+          "sidebar": false
         }
       ]
     },
@@ -1283,7 +1310,8 @@
           "id": "slope-cog",
           "display_name": "Seafloor Slope",
           "visible": false,
-          "legend_label": "Slope (degrees)"
+          "legend_label": "Slope (degrees)",
+          "sidebar": false
         }
       ]
     },
@@ -1325,7 +1353,8 @@
           "id": "seafloor-carbon-flux-avg-cog",
           "display_name": "Carbon Flux to Seafloor (decadal mean)",
           "visible": false,
-          "legend_label": "Organic carbon flux (mmol C m-2 d-1)"
+          "legend_label": "Organic carbon flux (mmol C m-2 d-1)",
+          "sidebar": false
         }
       ]
     },
@@ -1339,7 +1368,8 @@
           "id": "seafloor-carbon-flux-min-cog",
           "display_name": "Carbon Flux to Seafloor (decadal minimum)",
           "visible": false,
-          "legend_label": "Organic carbon flux (mmol C m-2 d-1)"
+          "legend_label": "Organic carbon flux (mmol C m-2 d-1)",
+          "sidebar": false
         }
       ]
     },
@@ -1353,7 +1383,8 @@
           "id": "seafloor-carbon-flux-max-cog",
           "display_name": "Carbon Flux to Seafloor (decadal maximum)",
           "visible": false,
-          "legend_label": "Organic carbon flux (mmol C m-2 d-1)"
+          "legend_label": "Organic carbon flux (mmol C m-2 d-1)",
+          "sidebar": false
         }
       ]
     },
@@ -1367,7 +1398,8 @@
           "id": "temperature-0m-cog",
           "display_name": "Temperature",
           "visible": false,
-          "legend_label": "Temperature (degrees C)"
+          "legend_label": "Temperature (degrees C)",
+          "sidebar": false
         }
       ]
     },
@@ -1381,7 +1413,8 @@
           "id": "salinity-0m-cog",
           "display_name": "Salinity",
           "visible": false,
-          "legend_label": "Salinity (PSS-78)"
+          "legend_label": "Salinity (PSS-78)",
+          "sidebar": false
         }
       ]
     },
@@ -1395,7 +1428,8 @@
           "id": "oxygen-0m-cog",
           "display_name": "Dissolved Oxygen",
           "visible": false,
-          "legend_label": "Dissolved oxygen (micromol/kg)"
+          "legend_label": "Dissolved oxygen (micromol/kg)",
+          "sidebar": false
         }
       ]
     },
@@ -1409,7 +1443,8 @@
           "id": "oxygen-saturation-0m-cog",
           "display_name": "Oxygen Saturation",
           "visible": false,
-          "legend_label": "Oxygen saturation (%)"
+          "legend_label": "Oxygen saturation (%)",
+          "sidebar": false
         }
       ]
     },
@@ -1423,7 +1458,8 @@
           "id": "aou-0m-cog",
           "display_name": "Apparent Oxygen Utilization",
           "visible": false,
-          "legend_label": "AOU (micromol/kg)"
+          "legend_label": "AOU (micromol/kg)",
+          "sidebar": false
         }
       ]
     },
@@ -1437,7 +1473,8 @@
           "id": "nitrate-0m-cog",
           "display_name": "Nitrate",
           "visible": false,
-          "legend_label": "Nitrate (micromol/kg)"
+          "legend_label": "Nitrate (micromol/kg)",
+          "sidebar": false
         }
       ]
     },
@@ -1451,7 +1488,8 @@
           "id": "phosphate-0m-cog",
           "display_name": "Phosphate",
           "visible": false,
-          "legend_label": "Phosphate (micromol/kg)"
+          "legend_label": "Phosphate (micromol/kg)",
+          "sidebar": false
         }
       ]
     },
@@ -1465,7 +1503,8 @@
           "id": "silicate-0m-cog",
           "display_name": "Silicate",
           "visible": false,
-          "legend_label": "Silicate (micromol/kg)"
+          "legend_label": "Silicate (micromol/kg)",
+          "sidebar": false
         }
       ]
     },
@@ -1479,7 +1518,8 @@
           "id": "temperature-200m-cog",
           "display_name": "Temperature",
           "visible": false,
-          "legend_label": "Temperature (degrees C)"
+          "legend_label": "Temperature (degrees C)",
+          "sidebar": false
         }
       ]
     },
@@ -1493,7 +1533,8 @@
           "id": "salinity-200m-cog",
           "display_name": "Salinity",
           "visible": false,
-          "legend_label": "Salinity (PSS-78)"
+          "legend_label": "Salinity (PSS-78)",
+          "sidebar": false
         }
       ]
     },
@@ -1507,7 +1548,8 @@
           "id": "oxygen-200m-cog",
           "display_name": "Dissolved Oxygen",
           "visible": false,
-          "legend_label": "Dissolved oxygen (micromol/kg)"
+          "legend_label": "Dissolved oxygen (micromol/kg)",
+          "sidebar": false
         }
       ]
     },
@@ -1521,7 +1563,8 @@
           "id": "oxygen-saturation-200m-cog",
           "display_name": "Oxygen Saturation",
           "visible": false,
-          "legend_label": "Oxygen saturation (%)"
+          "legend_label": "Oxygen saturation (%)",
+          "sidebar": false
         }
       ]
     },
@@ -1535,7 +1578,8 @@
           "id": "aou-200m-cog",
           "display_name": "Apparent Oxygen Utilization",
           "visible": false,
-          "legend_label": "AOU (micromol/kg)"
+          "legend_label": "AOU (micromol/kg)",
+          "sidebar": false
         }
       ]
     },
@@ -1549,7 +1593,8 @@
           "id": "nitrate-200m-cog",
           "display_name": "Nitrate",
           "visible": false,
-          "legend_label": "Nitrate (micromol/kg)"
+          "legend_label": "Nitrate (micromol/kg)",
+          "sidebar": false
         }
       ]
     },
@@ -1563,7 +1608,8 @@
           "id": "phosphate-200m-cog",
           "display_name": "Phosphate",
           "visible": false,
-          "legend_label": "Phosphate (micromol/kg)"
+          "legend_label": "Phosphate (micromol/kg)",
+          "sidebar": false
         }
       ]
     },
@@ -1577,7 +1623,8 @@
           "id": "silicate-200m-cog",
           "display_name": "Silicate",
           "visible": false,
-          "legend_label": "Silicate (micromol/kg)"
+          "legend_label": "Silicate (micromol/kg)",
+          "sidebar": false
         }
       ]
     },
@@ -1591,7 +1638,8 @@
           "id": "temperature-1000m-cog",
           "display_name": "Temperature",
           "visible": false,
-          "legend_label": "Temperature (degrees C)"
+          "legend_label": "Temperature (degrees C)",
+          "sidebar": false
         }
       ]
     },
@@ -1605,7 +1653,8 @@
           "id": "salinity-1000m-cog",
           "display_name": "Salinity",
           "visible": false,
-          "legend_label": "Salinity (PSS-78)"
+          "legend_label": "Salinity (PSS-78)",
+          "sidebar": false
         }
       ]
     },
@@ -1619,7 +1668,8 @@
           "id": "oxygen-1000m-cog",
           "display_name": "Dissolved Oxygen",
           "visible": false,
-          "legend_label": "Dissolved oxygen (micromol/kg)"
+          "legend_label": "Dissolved oxygen (micromol/kg)",
+          "sidebar": false
         }
       ]
     },
@@ -1633,7 +1683,8 @@
           "id": "oxygen-saturation-1000m-cog",
           "display_name": "Oxygen Saturation",
           "visible": false,
-          "legend_label": "Oxygen saturation (%)"
+          "legend_label": "Oxygen saturation (%)",
+          "sidebar": false
         }
       ]
     },
@@ -1647,7 +1698,8 @@
           "id": "aou-1000m-cog",
           "display_name": "Apparent Oxygen Utilization",
           "visible": false,
-          "legend_label": "AOU (micromol/kg)"
+          "legend_label": "AOU (micromol/kg)",
+          "sidebar": false
         }
       ]
     },
@@ -1661,7 +1713,8 @@
           "id": "nitrate-1000m-cog",
           "display_name": "Nitrate",
           "visible": false,
-          "legend_label": "Nitrate (micromol/kg)"
+          "legend_label": "Nitrate (micromol/kg)",
+          "sidebar": false
         }
       ]
     },
@@ -1675,7 +1728,8 @@
           "id": "phosphate-1000m-cog",
           "display_name": "Phosphate",
           "visible": false,
-          "legend_label": "Phosphate (micromol/kg)"
+          "legend_label": "Phosphate (micromol/kg)",
+          "sidebar": false
         }
       ]
     },
@@ -1689,7 +1743,8 @@
           "id": "silicate-1000m-cog",
           "display_name": "Silicate",
           "visible": false,
-          "legend_label": "Silicate (micromol/kg)"
+          "legend_label": "Silicate (micromol/kg)",
+          "sidebar": false
         }
       ]
     },

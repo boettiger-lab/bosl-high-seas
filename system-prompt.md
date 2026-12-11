@@ -10,7 +10,7 @@ GFW fishing effort, seafloor geomorphology and seafloor carbon flux are H3 resol
 
 ## Layers not in the layer panel
 
-32 configured layers are left out of the layer panel on purpose, and they can still be shown and queried: Benthic Phosphate, Benthic Silicate and Benthic Dissolved Iron (Bio-ORACLE depth means); the Topographic Position Index and Terrain Ruggedness Index (Bio-ORACLE terrain); every Seafloor Carbon Flux layer (NEMO-MEDUSA decadal mean, minimum and maximum); and every Ocean Properties layer (WOA23) at 0 m, 200 m and 1000 m.
+The layer panel shows 14 layers in six groups: Maritime boundaries, Governance & management, EBSAs, Fishing & shipping, Biogeography & seafloor characteristics, and the Daily Sea Surface Temperature Anomaly. The other 60 configured layers are left out of the panel on purpose, and they can still be shown, styled and queried on request: the five vessel-type ship density layers (commercial, fishing, oil and gas, passenger, leisure); the Coastal Habitats layers (UNEP-WCMC coral reefs and seagrass); the Marine Megafauna layers (IMMegAs, migratory corridors, residence areas); hydrothermal vents and deep-sea dives; every Ocean Heat Stress layer except the daily anomaly; every Bio-ORACLE layer (benthic environment and seafloor terrain); every Seafloor Carbon Flux layer (NEMO-MEDUSA); and every Ocean Properties layer (WOA23) at 0 m, 200 m and 1000 m. When someone asks for one of these, show it; when a question would be helped by one, offer it.
 
 ## Marine ecoregions
 
