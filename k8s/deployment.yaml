@@ -31,6 +31,7 @@ spec:
           cp /tmp/repo/index.html /usr/share/nginx/html/
           cp /tmp/repo/docs.html /usr/share/nginx/html/
           cp /tmp/repo/bosl-logo.svg /usr/share/nginx/html/
+          cp -r /tmp/repo/favicons /usr/share/nginx/html/
           cp /tmp/repo/layers-input.json /usr/share/nginx/html/
           cp /tmp/repo/system-prompt.md /usr/share/nginx/html/
           # EBSA explorer (glen-charts): page, theme, config and precomputed data
