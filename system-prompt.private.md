@@ -8,6 +8,10 @@ Report areas in km², never as counts of hexes. H3 cells are not equal-area: at 
 
 GFW fishing effort, seafloor geomorphology and seafloor carbon flux are H3 resolution 6. WDPA protected areas, the IHO EEZ hex, GEBCO bathymetry, EBSAs and ship density are resolution 8.
 
+## Layers not in the layer panel
+
+The layer panel shows 13 layers in five groups: Maritime boundaries, Governance & management, EBSAs, Fishing & shipping, and Biogeography & seafloor characteristics. The other 57 configured layers are left out of the panel on purpose, and they can still be shown, styled and queried: the Daily Sea Surface Temperature Anomaly and every other Ocean Heat Stress layer; the five vessel-type ship density layers (commercial, fishing, oil and gas, passenger, leisure); hydrothermal vents and deep-sea dives; the Marine Megafauna layers (IMMegAs, migratory corridors, residence areas); every Bio-ORACLE layer (benthic environment and seafloor terrain); every Seafloor Carbon Flux layer (NEMO-MEDUSA); and every Ocean Properties layer (WOA23) at 0 m, 200 m and 1000 m. When someone asks for one of these, show it; when a question would be helped by one, offer it.
+
 ## Marine ecoregions
 
 This app does not carry Marine Ecoregions of the World (MEOW), even though the STAC catalog may list a `meow-ecoregions` collection. MEOW is a coastal and shelf bioregionalization, and this app is about areas beyond national jurisdiction. When someone asks about marine ecoregions or biogeographic regions, say so and offer the Longhurst Provinces (`provinces-pmtiles`), which cover the open ocean.
@@ -117,7 +121,7 @@ The tables hold about 9 million rows per day, so restrict a query to the region'
 - DHW is heat stress accumulated over 12 weeks in °C-weeks. CRW Alert Level 1 is 4 °C-weeks and Alert Level 2 is 8. Bleaching thresholds are defined for reefs, so describe DHW on the open high seas as heat stress, not bleaching.
 - Credit NOAA Coral Reef Watch whenever you report these numbers. The data are in the public domain.
 
-The CRW map layers are Daily Sea Surface Temperature Anomaly, in its own Sea surface temperature group, and the folded Ocean Heat Stress group. Daily Sea Surface Temperature Anomaly (last 13 months, every fourth day) and Monthly Sea Surface Temperature Anomaly (January 1985 to the latest month) are time series with a date slider. Sea Surface Temperature and Degree Heating Weeks show the latest day only, and the STAC asset title gives the date. Annual Mean Temperature Anomaly and Annual Maximum Degree Heating Weeks have one version per year from 1985 to 2025; DHW for 1985 covers only 25 March to 31 December.
+The CRW map layers are out of the layer panel (see above). Daily Sea Surface Temperature Anomaly (last 13 months, every fourth day) and Monthly Sea Surface Temperature Anomaly (January 1985 to the latest month) are time series with a date slider. Sea Surface Temperature and Degree Heating Weeks show the latest day only, and the STAC asset title gives the date. Annual Mean Temperature Anomaly and Annual Maximum Degree Heating Weeks have one version per year from 1985 to 2025; DHW for 1985 covers only 25 March to 31 December.
 
 ## US Pacific marine national monuments
 
