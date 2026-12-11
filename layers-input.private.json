@@ -160,50 +160,6 @@
             ]
         },
         {
-            "collection_id": "ship-density",
-            "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/ship-density/stac-collection.json",
-            "group": "Vessel Density (2015-2021)",
-            "assets": [
-                {
-                    "id": "ship-density-global-cog",
-                    "display_name": "Global Shipping Traffic Density",
-                    "visible": false,
-                    "legend_label": "AIS positions (2015-2021)",
-                    "group": "Fishing & shipping"
-                },
-                {
-                    "id": "ship-density-commercial-cog",
-                    "display_name": "Commercial",
-                    "visible": false,
-                    "legend_label": "AIS positions (2015-2021)"
-                },
-                {
-                    "id": "ship-density-fishing-cog",
-                    "display_name": "Fishing Vessels",
-                    "visible": false,
-                    "legend_label": "AIS positions (2015-2021)"
-                },
-                {
-                    "id": "ship-density-oil-gas-cog",
-                    "display_name": "Oil and Gas",
-                    "visible": false,
-                    "legend_label": "AIS positions (2015-2021)"
-                },
-                {
-                    "id": "ship-density-passenger-cog",
-                    "display_name": "Passenger",
-                    "visible": false,
-                    "legend_label": "AIS positions (2015-2021)"
-                },
-                {
-                    "id": "ship-density-leisure-cog",
-                    "display_name": "Leisure",
-                    "visible": false,
-                    "legend_label": "AIS positions (2015-2021)"
-                }
-            ]
-        },
-        {
             "collection_id": "iho-maritime-boundaries",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/iho/stac-collection.json",
             "assets": [
@@ -426,13 +382,100 @@
             ]
         },
         {
+            "collection_id": "crw-5km-daily-ssta",
+            "collection_url": "https://s3-west.nrp-nautilus.io/public-coral-reef-watch/crw-5km-daily/ssta/stac-collection.json",
+            "group": "Ocean Heat Stress",
+            "assets": [
+                {
+                    "id": "ssta-cog",
+                    "display_name": "Daily Sea Surface Temperature Anomaly",
+                    "visible": false,
+                    "legend_label": "°C",
+                    "control": {
+                        "bind": "frame",
+                        "frames": "ssta-cog-frames",
+                        "step": 4,
+                        "frame_ms": 320
+                    },
+                    "group": "Sea surface temperature"
+                }
+            ]
+        },
+        {
+            "collection_id": "ship-density",
+            "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/ship-density/stac-collection.json",
+            "group": "Vessel Density (2015-2021)",
+            "assets": [
+                {
+                    "id": "ship-density-global-cog",
+                    "display_name": "Global Shipping Traffic Density",
+                    "visible": false,
+                    "legend_label": "AIS positions (2015-2021)",
+                    "group": "Fishing & shipping"
+                },
+                {
+                    "id": "ship-density-commercial-cog",
+                    "display_name": "Commercial",
+                    "visible": false,
+                    "legend_label": "AIS positions (2015-2021)",
+                    "group": {
+                        "name": "Shipping traffic by vessel type",
+                        "collapsed": true
+                    }
+                },
+                {
+                    "id": "ship-density-fishing-cog",
+                    "display_name": "Fishing Vessels",
+                    "visible": false,
+                    "legend_label": "AIS positions (2015-2021)",
+                    "group": {
+                        "name": "Shipping traffic by vessel type",
+                        "collapsed": true
+                    }
+                },
+                {
+                    "id": "ship-density-oil-gas-cog",
+                    "display_name": "Oil and Gas",
+                    "visible": false,
+                    "legend_label": "AIS positions (2015-2021)",
+                    "group": {
+                        "name": "Shipping traffic by vessel type",
+                        "collapsed": true
+                    }
+                },
+                {
+                    "id": "ship-density-passenger-cog",
+                    "display_name": "Passenger",
+                    "visible": false,
+                    "legend_label": "AIS positions (2015-2021)",
+                    "group": {
+                        "name": "Shipping traffic by vessel type",
+                        "collapsed": true
+                    }
+                },
+                {
+                    "id": "ship-density-leisure-cog",
+                    "display_name": "Leisure",
+                    "visible": false,
+                    "legend_label": "AIS positions (2015-2021)",
+                    "group": {
+                        "name": "Shipping traffic by vessel type",
+                        "collapsed": true
+                    }
+                }
+            ]
+        },
+        {
             "collection_id": "hydrothermal-vents",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/hydrothermal-vents/stac-collection.json",
             "assets": [
                 {
                     "id": "hydrothermal-vents-pmtiles",
                     "display_name": "Hydrothermal Vents (InterRidge)",
-                    "group": "Seafloor",
+                    "group": {
+                        "name": "Seafloor",
+                        "collapsed": true
+                    },
                     "visible": false,
                     "layer_type": "circle",
                     "tooltip_fields": [
@@ -454,7 +497,10 @@
                 {
                     "id": "deep-submergence-dives-pmtiles",
                     "display_name": "Deep-Sea Dives (Bell et al. 2025)",
-                    "group": "Seafloor",
+                    "group": {
+                        "name": "Seafloor",
+                        "collapsed": true
+                    },
                     "visible": false,
                     "layer_type": "circle",
                     "tooltip_fields": [
@@ -465,66 +511,6 @@
                         "Depth",
                         "Geomorphology_Description",
                         "Jurisdiction"
-                    ]
-                }
-            ]
-        },
-        {
-            "collection_id": "unep-wcmc-coral-reefs-polygons",
-            "collection_url": "https://s3-west.nrp-nautilus.io/public-coral-reefs/unep-wcmc-coral-reefs/polygons/stac-collection.json",
-            "assets": [
-                {
-                    "id": "polygons-pmtiles",
-                    "alias": "coral-reefs",
-                    "display_name": "Warm-water Coral Reefs (UNEP-WCMC)",
-                    "group": "Coastal Habitats",
-                    "visible": false,
-                    "tooltip_fields": [
-                        "NAME",
-                        "DATA_TYPE",
-                        "VERIF",
-                        "GIS_AREA_K"
-                    ]
-                }
-            ]
-        },
-        {
-            "collection_id": "unep-wcmc-seagrass-polygons",
-            "collection_url": "https://s3-west.nrp-nautilus.io/public-seagrass/unep-wcmc-seagrass/polygons/stac-collection.json",
-            "assets": [
-                {
-                    "id": "polygons-pmtiles",
-                    "alias": "seagrass-polygons",
-                    "display_name": "Seagrass Beds (UNEP-WCMC)",
-                    "toggle_group": "Seagrass (UNEP-WCMC)",
-                    "group": "Coastal Habitats",
-                    "visible": false,
-                    "tooltip_fields": [
-                        "vernacular",
-                        "scientific",
-                        "habitat",
-                        "AREA_SQKM"
-                    ]
-                }
-            ]
-        },
-        {
-            "collection_id": "unep-wcmc-seagrass-points",
-            "collection_url": "https://s3-west.nrp-nautilus.io/public-seagrass/unep-wcmc-seagrass/points/stac-collection.json",
-            "assets": [
-                {
-                    "id": "points-pmtiles",
-                    "alias": "seagrass-points",
-                    "display_name": "Seagrass Point Records (UNEP-WCMC)",
-                    "toggle_group": "Seagrass (UNEP-WCMC)",
-                    "group": "Coastal Habitats",
-                    "visible": false,
-                    "layer_type": "circle",
-                    "tooltip_fields": [
-                        "scientific",
-                        "GENUS",
-                        "VERIF",
-                        "eventDate"
                     ]
                 }
             ]
@@ -566,7 +552,10 @@
                 {
                     "id": "immegas-pmtiles",
                     "display_name": "Important Marine Megafauna Areas (IMMegAs)",
-                    "group": "Marine Megafauna",
+                    "group": {
+                        "name": "Marine Megafauna",
+                        "collapsed": true
+                    },
                     "visible": false,
                     "default_filter": [
                         "!=",
@@ -591,7 +580,10 @@
                 {
                     "id": "corridors-pmtiles",
                     "display_name": "Migratory Corridors (MegaMove)",
-                    "group": "Marine Megafauna",
+                    "group": {
+                        "name": "Marine Megafauna",
+                        "collapsed": true
+                    },
                     "visible": false,
                     "default_filter": [
                         "!=",
@@ -616,7 +608,10 @@
                 {
                     "id": "residencies-pmtiles",
                     "display_name": "Residence Areas (MegaMove)",
-                    "group": "Marine Megafauna",
+                    "group": {
+                        "name": "Marine Megafauna",
+                        "collapsed": true
+                    },
                     "visible": false,
                     "default_filter": [
                         "!=",
@@ -750,25 +745,6 @@
             "assets": []
         },
         {
-            "collection_id": "crw-5km-daily-ssta",
-            "collection_url": "https://s3-west.nrp-nautilus.io/public-coral-reef-watch/crw-5km-daily/ssta/stac-collection.json",
-            "group": "Ocean Heat Stress",
-            "assets": [
-                {
-                    "id": "ssta-cog",
-                    "display_name": "Daily Sea Surface Temperature Anomaly",
-                    "visible": false,
-                    "legend_label": "°C",
-                    "control": {
-                        "bind": "frame",
-                        "frames": "ssta-cog-frames",
-                        "step": 4,
-                        "frame_ms": 320
-                    }
-                }
-            ]
-        },
-        {
             "collection_id": "crw-5km-monthly-ssta-mean",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-coral-reef-watch/crw-5km-monthly/ssta-mean/stac-collection.json",
             "group": "Ocean Heat Stress",
@@ -783,6 +759,10 @@
                         "frames": "ssta-mean-cog-frames",
                         "preload": 5,
                         "frame_ms": 300
+                    },
+                    "group": {
+                        "name": "Ocean Heat Stress",
+                        "collapsed": true
                     }
                 }
             ]
@@ -796,7 +776,11 @@
                     "id": "sst-cog",
                     "display_name": "Sea Surface Temperature",
                     "visible": false,
-                    "legend_label": "°C"
+                    "legend_label": "°C",
+                    "group": {
+                        "name": "Ocean Heat Stress",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -809,7 +793,11 @@
                     "id": "dhw-cog",
                     "display_name": "Degree Heating Weeks",
                     "visible": false,
-                    "legend_label": "°C-weeks"
+                    "legend_label": "°C-weeks",
+                    "group": {
+                        "name": "Ocean Heat Stress",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -988,7 +976,11 @@
                             "label": "1985",
                             "asset_id": "ssta-mean-cog-1985"
                         }
-                    ]
+                    ],
+                    "group": {
+                        "name": "Ocean Heat Stress",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1167,20 +1159,11 @@
                             "label": "1985",
                             "asset_id": "dhw-max-cog-1985"
                         }
-                    ]
-                }
-            ]
-        },
-        {
-            "collection_id": "crw-5km-daily-baa-max-7d",
-            "collection_url": "https://s3-west.nrp-nautilus.io/public-coral-reef-watch/crw-5km-daily/baa-max-7d/stac-collection.json",
-            "group": "Ocean Heat Stress",
-            "assets": [
-                {
-                    "id": "baa-max-7d-cog",
-                    "display_name": "Coral Bleaching Alert Area",
-                    "visible": false,
-                    "legend_label": "Highest alert level in the last 7 days"
+                    ],
+                    "group": {
+                        "name": "Ocean Heat Stress",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1193,7 +1176,11 @@
                     "id": "thetao-mean-cog",
                     "display_name": "Benthic Temperature",
                     "visible": false,
-                    "legend_label": "Temperature (degrees C)"
+                    "legend_label": "Temperature (degrees C)",
+                    "group": {
+                        "name": "Benthic Environment (Bio-ORACLE 3.0)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1206,7 +1193,11 @@
                     "id": "so-mean-cog",
                     "display_name": "Benthic Salinity",
                     "visible": false,
-                    "legend_label": "Salinity (PSU)"
+                    "legend_label": "Salinity (PSU)",
+                    "group": {
+                        "name": "Benthic Environment (Bio-ORACLE 3.0)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1219,7 +1210,11 @@
                     "id": "sws-mean-cog",
                     "display_name": "Benthic Current Velocity",
                     "visible": false,
-                    "legend_label": "Current speed (m/s)"
+                    "legend_label": "Current speed (m/s)",
+                    "group": {
+                        "name": "Benthic Environment (Bio-ORACLE 3.0)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1232,7 +1227,11 @@
                     "id": "o2-mean-cog",
                     "display_name": "Benthic Dissolved Oxygen",
                     "visible": false,
-                    "legend_label": "Dissolved O2 (mmol/m3)"
+                    "legend_label": "Dissolved O2 (mmol/m3)",
+                    "group": {
+                        "name": "Benthic Environment (Bio-ORACLE 3.0)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1245,7 +1244,11 @@
                     "id": "ph-mean-cog",
                     "display_name": "Benthic pH",
                     "visible": false,
-                    "legend_label": "pH"
+                    "legend_label": "pH",
+                    "group": {
+                        "name": "Benthic Environment (Bio-ORACLE 3.0)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1258,7 +1261,11 @@
                     "id": "no3-mean-cog",
                     "display_name": "Benthic Nitrate",
                     "visible": false,
-                    "legend_label": "Nitrate (mmol/m3)"
+                    "legend_label": "Nitrate (mmol/m3)",
+                    "group": {
+                        "name": "Benthic Environment (Bio-ORACLE 3.0)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1270,9 +1277,12 @@
                 {
                     "id": "po4-mean-cog",
                     "display_name": "Benthic Phosphate",
-                    "sidebar": false,
                     "visible": false,
-                    "legend_label": "Phosphate (mmol/m3)"
+                    "legend_label": "Phosphate (mmol/m3)",
+                    "group": {
+                        "name": "Benthic Environment (Bio-ORACLE 3.0)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1284,9 +1294,12 @@
                 {
                     "id": "si-mean-cog",
                     "display_name": "Benthic Silicate",
-                    "sidebar": false,
                     "visible": false,
-                    "legend_label": "Silicate (mmol/m3)"
+                    "legend_label": "Silicate (mmol/m3)",
+                    "group": {
+                        "name": "Benthic Environment (Bio-ORACLE 3.0)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1298,9 +1311,12 @@
                 {
                     "id": "dfe-mean-cog",
                     "display_name": "Benthic Dissolved Iron",
-                    "sidebar": false,
                     "visible": false,
-                    "legend_label": "Dissolved iron (mmol/m3)"
+                    "legend_label": "Dissolved iron (mmol/m3)",
+                    "group": {
+                        "name": "Benthic Environment (Bio-ORACLE 3.0)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1313,7 +1329,11 @@
                     "id": "phyc-mean-cog",
                     "display_name": "Benthic Productivity",
                     "visible": false,
-                    "legend_label": "Phytoplankton carbon (mmol/m3)"
+                    "legend_label": "Phytoplankton carbon (mmol/m3)",
+                    "group": {
+                        "name": "Benthic Environment (Bio-ORACLE 3.0)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1326,7 +1346,11 @@
                     "id": "bathymetry-mean-cog",
                     "display_name": "Bathymetry (Bio-ORACLE)",
                     "visible": false,
-                    "legend_label": "Depth (m)"
+                    "legend_label": "Depth (m)",
+                    "group": {
+                        "name": "Seafloor Terrain (Bio-ORACLE)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1339,7 +1363,11 @@
                     "id": "slope-cog",
                     "display_name": "Seafloor Slope",
                     "visible": false,
-                    "legend_label": "Slope (degrees)"
+                    "legend_label": "Slope (degrees)",
+                    "group": {
+                        "name": "Seafloor Terrain (Bio-ORACLE)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1351,9 +1379,12 @@
                 {
                     "id": "tpi-cog",
                     "display_name": "Topographic Position Index",
-                    "sidebar": false,
                     "visible": false,
-                    "legend_label": "TPI (m)"
+                    "legend_label": "TPI (m)",
+                    "group": {
+                        "name": "Seafloor Terrain (Bio-ORACLE)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1365,9 +1396,12 @@
                 {
                     "id": "tri-cog",
                     "display_name": "Terrain Ruggedness Index",
-                    "sidebar": false,
                     "visible": false,
-                    "legend_label": "TRI (m)"
+                    "legend_label": "TRI (m)",
+                    "group": {
+                        "name": "Seafloor Terrain (Bio-ORACLE)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1375,13 +1409,16 @@
             "collection_id": "seafloor-carbon-flux-avg",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/seafloor-carbon-flux/avg/stac-collection.json",
             "group": "Seafloor Carbon Flux (NEMO-MEDUSA)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "seafloor-carbon-flux-avg-cog",
                     "display_name": "Carbon Flux to Seafloor (decadal mean)",
                     "visible": false,
-                    "legend_label": "Organic carbon flux (mmol C m-2 d-1)"
+                    "legend_label": "Organic carbon flux (mmol C m-2 d-1)",
+                    "group": {
+                        "name": "Seafloor Carbon Flux (NEMO-MEDUSA)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1389,13 +1426,16 @@
             "collection_id": "seafloor-carbon-flux-min",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/seafloor-carbon-flux/min/stac-collection.json",
             "group": "Seafloor Carbon Flux (NEMO-MEDUSA)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "seafloor-carbon-flux-min-cog",
                     "display_name": "Carbon Flux to Seafloor (decadal minimum)",
                     "visible": false,
-                    "legend_label": "Organic carbon flux (mmol C m-2 d-1)"
+                    "legend_label": "Organic carbon flux (mmol C m-2 d-1)",
+                    "group": {
+                        "name": "Seafloor Carbon Flux (NEMO-MEDUSA)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1403,13 +1443,16 @@
             "collection_id": "seafloor-carbon-flux-max",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/seafloor-carbon-flux/max/stac-collection.json",
             "group": "Seafloor Carbon Flux (NEMO-MEDUSA)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "seafloor-carbon-flux-max-cog",
                     "display_name": "Carbon Flux to Seafloor (decadal maximum)",
                     "visible": false,
-                    "legend_label": "Organic carbon flux (mmol C m-2 d-1)"
+                    "legend_label": "Organic carbon flux (mmol C m-2 d-1)",
+                    "group": {
+                        "name": "Seafloor Carbon Flux (NEMO-MEDUSA)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1417,13 +1460,16 @@
             "collection_id": "woa23-temperature-0m",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/woa23/temperature-0m/stac-collection.json",
             "group": "Ocean Properties (WOA23, 0 m)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "temperature-0m-cog",
                     "display_name": "Temperature",
                     "visible": false,
-                    "legend_label": "Temperature (degrees C)"
+                    "legend_label": "Temperature (degrees C)",
+                    "group": {
+                        "name": "Ocean Properties (WOA23, 0 m)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1431,13 +1477,16 @@
             "collection_id": "woa23-salinity-0m",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/woa23/salinity-0m/stac-collection.json",
             "group": "Ocean Properties (WOA23, 0 m)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "salinity-0m-cog",
                     "display_name": "Salinity",
                     "visible": false,
-                    "legend_label": "Salinity (PSS-78)"
+                    "legend_label": "Salinity (PSS-78)",
+                    "group": {
+                        "name": "Ocean Properties (WOA23, 0 m)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1445,13 +1494,16 @@
             "collection_id": "woa23-oxygen-0m",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/woa23/oxygen-0m/stac-collection.json",
             "group": "Ocean Properties (WOA23, 0 m)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "oxygen-0m-cog",
                     "display_name": "Dissolved Oxygen",
                     "visible": false,
-                    "legend_label": "Dissolved oxygen (micromol/kg)"
+                    "legend_label": "Dissolved oxygen (micromol/kg)",
+                    "group": {
+                        "name": "Ocean Properties (WOA23, 0 m)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1459,13 +1511,16 @@
             "collection_id": "woa23-oxygen-saturation-0m",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/woa23/oxygen-saturation-0m/stac-collection.json",
             "group": "Ocean Properties (WOA23, 0 m)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "oxygen-saturation-0m-cog",
                     "display_name": "Oxygen Saturation",
                     "visible": false,
-                    "legend_label": "Oxygen saturation (%)"
+                    "legend_label": "Oxygen saturation (%)",
+                    "group": {
+                        "name": "Ocean Properties (WOA23, 0 m)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1473,13 +1528,16 @@
             "collection_id": "woa23-aou-0m",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/woa23/aou-0m/stac-collection.json",
             "group": "Ocean Properties (WOA23, 0 m)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "aou-0m-cog",
                     "display_name": "Apparent Oxygen Utilization",
                     "visible": false,
-                    "legend_label": "AOU (micromol/kg)"
+                    "legend_label": "AOU (micromol/kg)",
+                    "group": {
+                        "name": "Ocean Properties (WOA23, 0 m)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1487,13 +1545,16 @@
             "collection_id": "woa23-nitrate-0m",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/woa23/nitrate-0m/stac-collection.json",
             "group": "Ocean Properties (WOA23, 0 m)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "nitrate-0m-cog",
                     "display_name": "Nitrate",
                     "visible": false,
-                    "legend_label": "Nitrate (micromol/kg)"
+                    "legend_label": "Nitrate (micromol/kg)",
+                    "group": {
+                        "name": "Ocean Properties (WOA23, 0 m)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1501,13 +1562,16 @@
             "collection_id": "woa23-phosphate-0m",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/woa23/phosphate-0m/stac-collection.json",
             "group": "Ocean Properties (WOA23, 0 m)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "phosphate-0m-cog",
                     "display_name": "Phosphate",
                     "visible": false,
-                    "legend_label": "Phosphate (micromol/kg)"
+                    "legend_label": "Phosphate (micromol/kg)",
+                    "group": {
+                        "name": "Ocean Properties (WOA23, 0 m)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1515,13 +1579,16 @@
             "collection_id": "woa23-silicate-0m",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/woa23/silicate-0m/stac-collection.json",
             "group": "Ocean Properties (WOA23, 0 m)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "silicate-0m-cog",
                     "display_name": "Silicate",
                     "visible": false,
-                    "legend_label": "Silicate (micromol/kg)"
+                    "legend_label": "Silicate (micromol/kg)",
+                    "group": {
+                        "name": "Ocean Properties (WOA23, 0 m)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1529,13 +1596,16 @@
             "collection_id": "woa23-temperature-200m",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/woa23/temperature-200m/stac-collection.json",
             "group": "Ocean Properties (WOA23, 200 m)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "temperature-200m-cog",
                     "display_name": "Temperature",
                     "visible": false,
-                    "legend_label": "Temperature (degrees C)"
+                    "legend_label": "Temperature (degrees C)",
+                    "group": {
+                        "name": "Ocean Properties (WOA23, 200 m)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1543,13 +1613,16 @@
             "collection_id": "woa23-salinity-200m",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/woa23/salinity-200m/stac-collection.json",
             "group": "Ocean Properties (WOA23, 200 m)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "salinity-200m-cog",
                     "display_name": "Salinity",
                     "visible": false,
-                    "legend_label": "Salinity (PSS-78)"
+                    "legend_label": "Salinity (PSS-78)",
+                    "group": {
+                        "name": "Ocean Properties (WOA23, 200 m)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1557,13 +1630,16 @@
             "collection_id": "woa23-oxygen-200m",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/woa23/oxygen-200m/stac-collection.json",
             "group": "Ocean Properties (WOA23, 200 m)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "oxygen-200m-cog",
                     "display_name": "Dissolved Oxygen",
                     "visible": false,
-                    "legend_label": "Dissolved oxygen (micromol/kg)"
+                    "legend_label": "Dissolved oxygen (micromol/kg)",
+                    "group": {
+                        "name": "Ocean Properties (WOA23, 200 m)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1571,13 +1647,16 @@
             "collection_id": "woa23-oxygen-saturation-200m",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/woa23/oxygen-saturation-200m/stac-collection.json",
             "group": "Ocean Properties (WOA23, 200 m)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "oxygen-saturation-200m-cog",
                     "display_name": "Oxygen Saturation",
                     "visible": false,
-                    "legend_label": "Oxygen saturation (%)"
+                    "legend_label": "Oxygen saturation (%)",
+                    "group": {
+                        "name": "Ocean Properties (WOA23, 200 m)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1585,13 +1664,16 @@
             "collection_id": "woa23-aou-200m",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/woa23/aou-200m/stac-collection.json",
             "group": "Ocean Properties (WOA23, 200 m)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "aou-200m-cog",
                     "display_name": "Apparent Oxygen Utilization",
                     "visible": false,
-                    "legend_label": "AOU (micromol/kg)"
+                    "legend_label": "AOU (micromol/kg)",
+                    "group": {
+                        "name": "Ocean Properties (WOA23, 200 m)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1599,13 +1681,16 @@
             "collection_id": "woa23-nitrate-200m",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/woa23/nitrate-200m/stac-collection.json",
             "group": "Ocean Properties (WOA23, 200 m)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "nitrate-200m-cog",
                     "display_name": "Nitrate",
                     "visible": false,
-                    "legend_label": "Nitrate (micromol/kg)"
+                    "legend_label": "Nitrate (micromol/kg)",
+                    "group": {
+                        "name": "Ocean Properties (WOA23, 200 m)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1613,13 +1698,16 @@
             "collection_id": "woa23-phosphate-200m",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/woa23/phosphate-200m/stac-collection.json",
             "group": "Ocean Properties (WOA23, 200 m)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "phosphate-200m-cog",
                     "display_name": "Phosphate",
                     "visible": false,
-                    "legend_label": "Phosphate (micromol/kg)"
+                    "legend_label": "Phosphate (micromol/kg)",
+                    "group": {
+                        "name": "Ocean Properties (WOA23, 200 m)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1627,13 +1715,16 @@
             "collection_id": "woa23-silicate-200m",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/woa23/silicate-200m/stac-collection.json",
             "group": "Ocean Properties (WOA23, 200 m)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "silicate-200m-cog",
                     "display_name": "Silicate",
                     "visible": false,
-                    "legend_label": "Silicate (micromol/kg)"
+                    "legend_label": "Silicate (micromol/kg)",
+                    "group": {
+                        "name": "Ocean Properties (WOA23, 200 m)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1641,13 +1732,16 @@
             "collection_id": "woa23-temperature-1000m",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/woa23/temperature-1000m/stac-collection.json",
             "group": "Ocean Properties (WOA23, 1000 m)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "temperature-1000m-cog",
                     "display_name": "Temperature",
                     "visible": false,
-                    "legend_label": "Temperature (degrees C)"
+                    "legend_label": "Temperature (degrees C)",
+                    "group": {
+                        "name": "Ocean Properties (WOA23, 1000 m)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1655,13 +1749,16 @@
             "collection_id": "woa23-salinity-1000m",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/woa23/salinity-1000m/stac-collection.json",
             "group": "Ocean Properties (WOA23, 1000 m)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "salinity-1000m-cog",
                     "display_name": "Salinity",
                     "visible": false,
-                    "legend_label": "Salinity (PSS-78)"
+                    "legend_label": "Salinity (PSS-78)",
+                    "group": {
+                        "name": "Ocean Properties (WOA23, 1000 m)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1669,13 +1766,16 @@
             "collection_id": "woa23-oxygen-1000m",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/woa23/oxygen-1000m/stac-collection.json",
             "group": "Ocean Properties (WOA23, 1000 m)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "oxygen-1000m-cog",
                     "display_name": "Dissolved Oxygen",
                     "visible": false,
-                    "legend_label": "Dissolved oxygen (micromol/kg)"
+                    "legend_label": "Dissolved oxygen (micromol/kg)",
+                    "group": {
+                        "name": "Ocean Properties (WOA23, 1000 m)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1683,13 +1783,16 @@
             "collection_id": "woa23-oxygen-saturation-1000m",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/woa23/oxygen-saturation-1000m/stac-collection.json",
             "group": "Ocean Properties (WOA23, 1000 m)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "oxygen-saturation-1000m-cog",
                     "display_name": "Oxygen Saturation",
                     "visible": false,
-                    "legend_label": "Oxygen saturation (%)"
+                    "legend_label": "Oxygen saturation (%)",
+                    "group": {
+                        "name": "Ocean Properties (WOA23, 1000 m)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1697,13 +1800,16 @@
             "collection_id": "woa23-aou-1000m",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/woa23/aou-1000m/stac-collection.json",
             "group": "Ocean Properties (WOA23, 1000 m)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "aou-1000m-cog",
                     "display_name": "Apparent Oxygen Utilization",
                     "visible": false,
-                    "legend_label": "AOU (micromol/kg)"
+                    "legend_label": "AOU (micromol/kg)",
+                    "group": {
+                        "name": "Ocean Properties (WOA23, 1000 m)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1711,13 +1817,16 @@
             "collection_id": "woa23-nitrate-1000m",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/woa23/nitrate-1000m/stac-collection.json",
             "group": "Ocean Properties (WOA23, 1000 m)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "nitrate-1000m-cog",
                     "display_name": "Nitrate",
                     "visible": false,
-                    "legend_label": "Nitrate (micromol/kg)"
+                    "legend_label": "Nitrate (micromol/kg)",
+                    "group": {
+                        "name": "Ocean Properties (WOA23, 1000 m)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1725,13 +1834,16 @@
             "collection_id": "woa23-phosphate-1000m",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/woa23/phosphate-1000m/stac-collection.json",
             "group": "Ocean Properties (WOA23, 1000 m)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "phosphate-1000m-cog",
                     "display_name": "Phosphate",
                     "visible": false,
-                    "legend_label": "Phosphate (micromol/kg)"
+                    "legend_label": "Phosphate (micromol/kg)",
+                    "group": {
+                        "name": "Ocean Properties (WOA23, 1000 m)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
@@ -1739,13 +1851,16 @@
             "collection_id": "woa23-silicate-1000m",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/woa23/silicate-1000m/stac-collection.json",
             "group": "Ocean Properties (WOA23, 1000 m)",
-            "sidebar": false,
             "assets": [
                 {
                     "id": "silicate-1000m-cog",
                     "display_name": "Silicate",
                     "visible": false,
-                    "legend_label": "Silicate (micromol/kg)"
+                    "legend_label": "Silicate (micromol/kg)",
+                    "group": {
+                        "name": "Ocean Properties (WOA23, 1000 m)",
+                        "collapsed": true
+                    }
                 }
             ]
         },
