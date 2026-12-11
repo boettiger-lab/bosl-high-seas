@@ -115,7 +115,7 @@ restarting the private app: nginx will not start if the route's Service is missi
 
 ## EBSA explorer (`explorer/`)
 
-A second, no-LLM app at `https://high-seas.nrp-nautilus.io/explorer/` that ranks the 336 EBSAs
+A second, no-LLM app at `https://high-seas.nrp-nautilus.io/explorer/` that ranks the high seas part of the 73 EBSAs
 on five provisional pillars, built on [glen-charts](https://github.com/SchmidtDSE/glen-charts)
 (pinned in `explorer/index.html`). It is configuration, SQL and precomputed data only; see
 `explorer/README.md` for units, variables and scoring. The `git-clone` initContainer copies the
@@ -123,9 +123,9 @@ whole `explorer/` folder, so a push plus a rollout restart deploys it like the m
 
 ```bash
 # After changing explorer SQL: re-run the precompute (MCP; about a minute in all) and commit data/
-npx github:SchmidtDSE/glen-charts#v0.2.4 precompute --site explorer lists
-npx github:SchmidtDSE/glen-charts#v0.2.4 precompute --site explorer results
-npx github:SchmidtDSE/glen-charts#v0.2.4 precompute --site explorer sources
+npx github:SchmidtDSE/glen-charts#v0.16.1 precompute --site explorer lists
+npx github:SchmidtDSE/glen-charts#v0.16.1 precompute --site explorer results
+npx github:SchmidtDSE/glen-charts#v0.16.1 precompute --site explorer sources
 ```
 
 The explorer's header carries its own pin of geo-agent (the DSE mark) and the BOSL logo

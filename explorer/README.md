@@ -2,8 +2,8 @@
 
 A no-LLM companion to the High Seas map and chat app, built on
 [glen-charts](https://github.com/SchmidtDSE/glen-charts) (pinned in `index.html`, currently
-v0.2.4) in the style of the Blue Boundaries coastal ecoregion explorer. It ranks every
-Ecologically or Biologically Significant Marine Area (EBSA) on five pillars and lets the
+v0.16.1) in the style of the Blue Boundaries coastal ecoregion explorer. It ranks the high seas
+part of every Ecologically or Biologically Significant Marine Area (EBSA) on five pillars and lets the
 reader re-weight them. It is served at <https://high-seas.nrp-nautilus.io/explorer/>.
 
 **Status: provisional.** The pillars loosely follow the BBNJ Agreement's Annex I indicative
@@ -16,14 +16,17 @@ Do not write JavaScript here. Features go into glen-charts.
 
 ## Units
 
-The unit is the EBSA, from the `ebsa-2023` collection (336 sites, all 15 CBD regional
-workshops). The id is `GLOBAL_ID` (a string such as `WC_13`, the Sargasso Sea), and the
-map draws `ebsa-2023.pmtiles`.
+The unit is the high seas part of an EBSA, from the `ebsa-2023-high-seas` collection: the
+73 of the 336 sites in the 2023 global set (`ebsa-2023`) that reach beyond every EEZ, each
+clipped to the IHO high seas polygon. The other 263 lie wholly in national waters and are
+not in the explorer. The id is `GLOBAL_ID` (a string such as `WC_13`, the Sargasso Sea), and
+the map draws `ebsa-2023-high-seas.pmtiles`. Every pillar scores the high seas part only, so
+a site that straddles an EEZ boundary is not credited with its national waters.
 
-- EBSAs total about 80 M km², and the largest is 11 M km². At the catalog's res-8 that is
-  over 100 M cells, so every query works on each EBSA's distinct **res-6 cells** (about
-  36 km², 2.3 M cells in all). The 13 EBSAs smaller than about 40 km² are one or a few
-  cells, so their shares are coarse.
+- Summed site by site the high seas parts cover about 52 M km², and the largest is
+  11 M km². Every query works on each part's distinct **res-6 cells** (about 36 km²), taken
+  from its res-8 hex. A res-6 cell on the high seas boundary counts whole, so a part's
+  cells reach slightly into the neighbouring EEZ.
 - EBSAs overlap one another. Each is scored on its own cells, so a cell can count for
   several EBSAs.
 - Some EBSA names in the source file have broken accents (e.g. "2les des Sept Frbres").
@@ -34,7 +37,7 @@ map draws `ebsa-2023.pmtiles`.
 | Token | Meaning |
 |---|---|
 | `{{ID}}` | EBSA `GLOBAL_ID`, quoted in the SQL as `'{{ID}}'` |
-| `{{AOI}}` | The EBSA's res-8 cells (`aoi` in `app.json`) |
+| `{{AOI}}` | The res-8 cells of the EBSA's high seas part (`aoi` in `app.json`) |
 
 There are no params. The all-units SQL uses no tokens.
 
@@ -74,17 +77,12 @@ Two directions are judgment calls the scoring panel can flip. Pressures score lo
 pressure as better, as in the coastal explorer; an argument for urgency would reverse it.
 Protection scores existing measures as better (criterion v); a gap analysis would reverse it.
 
-## Jurisdiction (overview card)
+## High seas part (overview card)
 
-`config/themes/jurisdiction/` is shown on every profile. It splits each EBSA's cells by
-EEZ v12 sovereign (`ISO_SOV1`), "High seas" or "Outside any EEZ". A cell in no EEZ is high
-seas when it is within two res-4 rings of the World High Seas v2 mask, or north of 86°N,
-where the res-4 mask leaves a gap at the pole. The remainder is land, estuaries and inland
-seas such as the Caspian. `abnj_share` is the high-seas share. Of the 80 M km², about 52 M
-are high seas, 29 M are in EEZs and 1 M is outside both.
-
-The leaderboard's **High seas** view keeps EBSAs with `abnj_share >= 0.5` and recomputes
-the percentiles among them.
+`config/themes/jurisdiction/` is shown on every profile. It reads one row per site from
+`ebsa-2023-high-seas.parquet`: `area_km2`, the ellipsoidal area of the high seas part;
+`high_seas_share`, the share of the whole site in the high seas; and `site_km2`, the whole
+site's area. A low share flags a scored part that is a sliver of a mostly coastal site.
 
 ## Licences
 
@@ -97,9 +95,9 @@ layers (CC-BY-SA-3.0-IGO). The exported report cites each dataset from its STAC 
 
 ```bash
 # after changing any SQL (results take a few minutes per pillar on the MCP server)
-npx github:SchmidtDSE/glen-charts#v0.2.4 precompute --site explorer lists
-npx github:SchmidtDSE/glen-charts#v0.2.4 precompute --site explorer results
-npx github:SchmidtDSE/glen-charts#v0.2.4 precompute --site explorer sources
+npx github:SchmidtDSE/glen-charts#v0.16.1 precompute --site explorer lists
+npx github:SchmidtDSE/glen-charts#v0.16.1 precompute --site explorer results
+npx github:SchmidtDSE/glen-charts#v0.16.1 precompute --site explorer sources
 git add explorer && git commit && git push      # then restart the deployment
 ```
 

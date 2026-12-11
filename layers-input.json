@@ -253,18 +253,20 @@
       ]
     },
     {
-      "collection_id": "ebsa-2023",
-      "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/ebsa-2023/stac-collection.json",
+      "collection_id": "ebsa-2023-high-seas",
+      "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/ebsa-2023-high-seas/collection.json",
       "assets": [
         {
-          "id": "ebsa-2023-pmtiles",
-          "display_name": "Significant Marine Areas (EBSAs)",
+          "id": "ebsa-2023-high-seas-pmtiles",
+          "display_name": "Significant Marine Areas (EBSAs) in the high seas",
           "group": "Designated Areas",
           "visible": false,
           "tooltip_fields": [
             "NAME",
             "Workshop",
-            "GLOBAL_ID"
+            "GLOBAL_ID",
+            "area_km2",
+            "high_seas_share"
           ]
         }
       ]
@@ -1650,16 +1652,16 @@
   ],
   "plugins": [
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.12.1/core/plugins/mcp.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.13.1/core/plugins/mcp.js",
       "options": {
         "url": "https://duckdb-mcp.nrp-nautilus.io/mcp",
         "prompt": "geospatial-analyst"
       }
     },
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.12.1/core/plugins/hex.js",
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.12.1/core/plugins/draw.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.13.1/core/plugins/hex.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.13.1/core/plugins/draw.js",
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.12.1/core/plugins/uploads.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.13.1/core/plugins/uploads.js",
       "options": {}
     }
   ],
