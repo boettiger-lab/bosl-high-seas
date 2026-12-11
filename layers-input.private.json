@@ -1740,7 +1740,7 @@
     ],
     "plugins": [
         {
-            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.3/core/plugins/mcp.js",
+            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.2.0/core/plugins/mcp.js",
             "options": {
                 "servers": [
                     {
@@ -1754,10 +1754,10 @@
                 ]
             }
         },
-        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.3/core/plugins/hex.js",
-        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.3/core/plugins/draw.js",
+        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.2.0/core/plugins/hex.js",
+        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.2.0/core/plugins/draw.js",
         {
-            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.3/core/plugins/uploads.js",
+            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.2.0/core/plugins/uploads.js",
             "options": {}
         }
     ],
@@ -1765,23 +1765,43 @@
     "subject": {
         "label": "EBSA",
         "plural": "EBSAs",
-        "pick": [
-            "map",
-            "search"
-        ],
-        "list": "WITH c AS (SELECT DISTINCT GLOBAL_ID AS id, NAME AS name, h5 FROM read_parquet('s3://public-high-seas/ebsa-2023-high-seas/hex/h0=*/data_0.parquet')), p AS (SELECT id, name, h3_cell_to_lng(h5) AS x, h3_cell_to_lat(h5) AS y FROM c), g AS (SELECT id, ANY_VALUE(name) AS name, MIN(x) AS ax0, MAX(x) AS ax1, MIN((x + 360) % 360) AS sx0, MAX((x + 360) % 360) AS sx1, GREATEST(MIN(y) - 0.3, -85) AS ymin, LEAST(MAX(y) + 0.3, 85) AS ymax FROM p GROUP BY id) SELECT id, name, CASE WHEN sx1 - sx0 < ax1 - ax0 THEN (CASE WHEN sx0 > 180 THEN sx0 - 360 ELSE sx0 END) ELSE ax0 END - 0.3 AS xmin, ymin, CASE WHEN sx1 - sx0 < ax1 - ax0 THEN (CASE WHEN sx1 > 180 THEN sx1 - 360 ELSE sx1 END) ELSE ax1 END + 0.3 AS xmax, ymax FROM g ORDER BY name",
-        "cells": "SELECT DISTINCT h0, h8 FROM read_parquet('s3://public-high-seas/ebsa-2023-high-seas/hex/h0=*/data_0.parquet') WHERE GLOBAL_ID = '{{ID}}'",
-        "boundary": {
-            "url": "https://s3-west.nrp-nautilus.io/public-high-seas/ebsa-2023-high-seas.pmtiles",
-            "source_layer": "ebsa-2023-high-seas",
-            "id_prop": "GLOBAL_ID",
-            "style": {
-                "selected_width": 1.6,
-                "selected": "#ff8a3d",
-                "line": "#7cc4f0",
-                "line_opacity": 0.5
+        "kinds": [
+            {
+                "id": "ebsa",
+                "label": "EBSAs",
+                "singular": "EBSA",
+                "plural": "EBSAs",
+                "pick": [
+                    "map",
+                    "search"
+                ],
+                "list": "WITH c AS (SELECT DISTINCT GLOBAL_ID AS id, NAME AS name, h5 FROM read_parquet('s3://public-high-seas/ebsa-2023-high-seas/hex/h0=*/data_0.parquet')), p AS (SELECT id, name, h3_cell_to_lng(h5) AS x, h3_cell_to_lat(h5) AS y FROM c), g AS (SELECT id, ANY_VALUE(name) AS name, MIN(x) AS ax0, MAX(x) AS ax1, MIN((x + 360) % 360) AS sx0, MAX((x + 360) % 360) AS sx1, GREATEST(MIN(y) - 0.3, -85) AS ymin, LEAST(MAX(y) + 0.3, 85) AS ymax FROM p GROUP BY id) SELECT id, name, CASE WHEN sx1 - sx0 < ax1 - ax0 THEN (CASE WHEN sx0 > 180 THEN sx0 - 360 ELSE sx0 END) ELSE ax0 END - 0.3 AS xmin, ymin, CASE WHEN sx1 - sx0 < ax1 - ax0 THEN (CASE WHEN sx1 > 180 THEN sx1 - 360 ELSE sx1 END) ELSE ax1 END + 0.3 AS xmax, ymax FROM g ORDER BY name",
+                "cells": "SELECT DISTINCT h0, h8 FROM read_parquet('s3://public-high-seas/ebsa-2023-high-seas/hex/h0=*/data_0.parquet') WHERE GLOBAL_ID = '{{ID}}'",
+                "boundary": {
+                    "url": "https://s3-west.nrp-nautilus.io/public-high-seas/ebsa-2023-high-seas.pmtiles",
+                    "source_layer": "ebsa-2023-high-seas",
+                    "id_prop": "GLOBAL_ID",
+                    "style": {
+                        "selected_width": 1.6,
+                        "selected": "#ff8a3d",
+                        "line": "#7cc4f0",
+                        "line_opacity": 0.5
+                    }
+                }
+            },
+            {
+                "id": "area",
+                "label": "Your area",
+                "singular": "Area",
+                "plural": "Areas",
+                "pick": [
+                    "draw",
+                    "upload"
+                ],
+                "cells": "SELECT DISTINCT a.h0, a.h8 FROM (SELECT DISTINCT h0, h8 FROM ({{SHAPE}})) a SEMI JOIN read_parquet('s3://public-high-seas/iho/high-seas/hex/h0=*/data_00.parquet') hs ON hs.h0 = a.h0 AND hs.h8 = a.h8",
+                "hint": "Draw an area on the map, or upload a GeoJSON file of polygons or points or a CSV file of points. Its high seas part is scored against the 73 EBSAs."
             }
-        }
+        ]
     },
     "sections": [
         {
@@ -1789,7 +1809,17 @@
             "cards": [
                 {
                     "type": "text",
-                    "html": "<p>Click an EBSA on the map to see how its high seas part compares with the others. The map shows the 73 Ecologically or Biologically Significant Marine Areas that reach beyond every EEZ, each clipped to the high seas, and every pillar is scored on that part alone. Each pillar shows the EBSA's variables and where it ranks among the 73.</p><p class=\"tile-note\"><strong>Provisional.</strong> The pillars loosely follow the BBNJ Agreement's Annex I indicative criteria. Which variables belong to each pillar, and how they are scored, has not been decided. Scores are mid-rank percentiles (0–100, higher is better for the pillar); a pillar score is the mean of its variables' percentiles.</p><p class=\"tile-note\">EBSAs are scientific descriptions under the Convention on Biological Diversity. They carry no legal protection.</p>"
+                    "html": "<p>Click an EBSA on the map to see how its high seas part compares with the others. The map shows the 73 Ecologically or Biologically Significant Marine Areas that reach beyond every EEZ, each clipped to the high seas, and every pillar is scored on that part alone. Each pillar shows the EBSA's variables and where it ranks among the 73.</p><p class=\"tile-note\"><strong>Provisional.</strong> The pillars loosely follow the BBNJ Agreement's Annex I indicative criteria. Which variables belong to each pillar, and how they are scored, has not been decided. Scores are mid-rank percentiles (0–100, higher is better for the pillar); a pillar score is the mean of its variables' percentiles.</p><p class=\"tile-note\">EBSAs are scientific descriptions under the Convention on Biological Diversity. They carry no legal protection.</p>",
+                    "when": {
+                        "kind": "ebsa"
+                    }
+                },
+                {
+                    "type": "text",
+                    "when": {
+                        "kind": "area"
+                    },
+                    "html": "<p>Your area is scored the way an EBSA is. Only its high seas part counts: the H3 cells of the area that lie beyond every EEZ (IHO World High Seas v2). Each pillar places that part's values among the 73 high seas EBSAs, and the Ranking tab shows the rank it would take under the current weights. The EBSAs' own ranks do not change. An area wholly within national waters has no high seas part and no scores.</p><p class=\"tile-note\"><strong>Provisional.</strong> The pillars, variables and scoring are the EBSAs' provisional ones. A res-6 cell (about 36 km²) counts if any part of the area's high seas part falls in it, so a small area's shares are upper bounds. A file of points is scored on the cells its points fall in.</p>"
                 }
             ]
         },
@@ -1803,6 +1833,9 @@
                 "jurisdiction": {
                     "file": "explorer/config/themes/jurisdiction/jurisdiction-all.sql",
                     "peers": true
+                },
+                "jurisdiction_area": {
+                    "file": "explorer/config/themes/jurisdiction/jurisdiction-area.sql"
                 }
             },
             "cards": [
@@ -1812,7 +1845,10 @@
                     "field": "area_km2",
                     "label": "High seas area",
                     "format": "km2",
-                    "note": "The area of the EBSA's high seas part, measured on the WGS 84 ellipsoid from the clipped polygon. Every pillar is scored on this part only."
+                    "note": "The area of the EBSA's high seas part, measured on the WGS 84 ellipsoid from the clipped polygon. Every pillar is scored on this part only.",
+                    "when": {
+                        "kind": "ebsa"
+                    }
                 },
                 {
                     "type": "number",
@@ -1820,7 +1856,10 @@
                     "field": "high_seas_share",
                     "label": "Share of the whole EBSA in the high seas",
                     "format": "pct",
-                    "note": "A low share means the scored part is a sliver of a site that lies mostly in national waters."
+                    "note": "A low share means the scored part is a sliver of a site that lies mostly in national waters.",
+                    "when": {
+                        "kind": "ebsa"
+                    }
                 },
                 {
                     "type": "number",
@@ -1828,7 +1867,43 @@
                     "field": "site_km2",
                     "label": "Whole EBSA area",
                     "format": "km2",
-                    "note": "The area of the whole site, including any part in national waters, from the CBD's equal-area (Mollweide) figure."
+                    "note": "The area of the whole site, including any part in national waters, from the CBD's equal-area (Mollweide) figure.",
+                    "when": {
+                        "kind": "ebsa"
+                    }
+                },
+                {
+                    "type": "number",
+                    "when": {
+                        "kind": "area"
+                    },
+                    "query": "jurisdiction_area",
+                    "field": "area_km2",
+                    "label": "High seas area",
+                    "format": "km2",
+                    "note": "The area of the high seas part, which every pillar scores, measured on H3 resolution 8 cells."
+                },
+                {
+                    "type": "number",
+                    "when": {
+                        "kind": "area"
+                    },
+                    "query": "jurisdiction_area",
+                    "field": "high_seas_share",
+                    "label": "Share of the area in the high seas",
+                    "format": "pct",
+                    "note": "A low share means the scored part is a sliver of an area that lies mostly in national waters."
+                },
+                {
+                    "type": "number",
+                    "when": {
+                        "kind": "area"
+                    },
+                    "query": "jurisdiction_area",
+                    "field": "site_km2",
+                    "label": "Whole area",
+                    "format": "km2",
+                    "note": "The area of the whole drawing or file, including any part in national waters, measured on H3 resolution 8 cells."
                 }
             ]
         },
@@ -1841,7 +1916,11 @@
             "queries": {
                 "biodiversity": {
                     "file": "explorer/config/themes/biodiversity/biodiversity-all.sql",
-                    "peers": true
+                    "peers": true,
+                    "subject_rows": "biodiversity_area"
+                },
+                "biodiversity_area": {
+                    "file": "explorer/config/themes/biodiversity/biodiversity-area.sql"
                 }
             },
             "cards": [
@@ -1854,6 +1933,9 @@
                     "note": "The score is the mean of this pillar's variable percentiles among EBSAs, from 0 to 100.",
                     "row": {
                         "variable": "threatened_richness"
+                    },
+                    "when": {
+                        "kind": "ebsa"
                     }
                 },
                 {
@@ -1871,7 +1953,10 @@
                             "color": "#4caf6a"
                         }
                     ],
-                    "label_lines": 2
+                    "label_lines": 2,
+                    "when": {
+                        "kind": "ebsa"
+                    }
                 },
                 {
                     "type": "strip",
@@ -1883,7 +1968,7 @@
                     "rank": "pct",
                     "scale_field": "scale",
                     "title": "Distribution across EBSAs",
-                    "subtitle": "The dot marks this EBSA's value on the spread of all EBSAs.",
+                    "subtitle": "The dot marks the chosen EBSA or area on the spread of all EBSAs.",
                     "note": "Provisional scores"
                 }
             ]
@@ -1897,7 +1982,11 @@
             "queries": {
                 "seafloor": {
                     "file": "explorer/config/themes/seafloor/seafloor-all.sql",
-                    "peers": true
+                    "peers": true,
+                    "subject_rows": "seafloor_area"
+                },
+                "seafloor_area": {
+                    "file": "explorer/config/themes/seafloor/seafloor-area.sql"
                 }
             },
             "cards": [
@@ -1910,6 +1999,9 @@
                     "note": "The score is the mean of this pillar's variable percentiles among EBSAs, from 0 to 100.",
                     "row": {
                         "variable": "seamount_share"
+                    },
+                    "when": {
+                        "kind": "ebsa"
                     }
                 },
                 {
@@ -1927,7 +2019,10 @@
                             "color": "#c79a5a"
                         }
                     ],
-                    "label_lines": 2
+                    "label_lines": 2,
+                    "when": {
+                        "kind": "ebsa"
+                    }
                 },
                 {
                     "type": "strip",
@@ -1939,7 +2034,7 @@
                     "rank": "pct",
                     "scale_field": "scale",
                     "title": "Distribution across EBSAs",
-                    "subtitle": "The dot marks this EBSA's value on the spread of all EBSAs.",
+                    "subtitle": "The dot marks the chosen EBSA or area on the spread of all EBSAs.",
                     "note": "Provisional scores"
                 }
             ]
@@ -1953,7 +2048,11 @@
             "queries": {
                 "productivity": {
                     "file": "explorer/config/themes/productivity/productivity-all.sql",
-                    "peers": true
+                    "peers": true,
+                    "subject_rows": "productivity_area"
+                },
+                "productivity_area": {
+                    "file": "explorer/config/themes/productivity/productivity-area.sql"
                 }
             },
             "cards": [
@@ -1966,6 +2065,9 @@
                     "note": "The score is the mean of this pillar's variable percentiles among EBSAs, from 0 to 100.",
                     "row": {
                         "variable": "phyc_mean"
+                    },
+                    "when": {
+                        "kind": "ebsa"
                     }
                 },
                 {
@@ -1983,7 +2085,10 @@
                             "color": "#2fb5a3"
                         }
                     ],
-                    "label_lines": 2
+                    "label_lines": 2,
+                    "when": {
+                        "kind": "ebsa"
+                    }
                 },
                 {
                     "type": "strip",
@@ -1995,7 +2100,7 @@
                     "rank": "pct",
                     "scale_field": "scale",
                     "title": "Distribution across EBSAs",
-                    "subtitle": "The dot marks this EBSA's value on the spread of all EBSAs.",
+                    "subtitle": "The dot marks the chosen EBSA or area on the spread of all EBSAs.",
                     "note": "Provisional scores"
                 }
             ]
@@ -2009,7 +2114,11 @@
             "queries": {
                 "pressures": {
                     "file": "explorer/config/themes/pressures/pressures-all.sql",
-                    "peers": true
+                    "peers": true,
+                    "subject_rows": "pressures_area"
+                },
+                "pressures_area": {
+                    "file": "explorer/config/themes/pressures/pressures-area.sql"
                 }
             },
             "cards": [
@@ -2022,6 +2131,9 @@
                     "note": "The score is the mean of this pillar's variable percentiles among EBSAs, from 0 to 100.",
                     "row": {
                         "variable": "fishing_hours"
+                    },
+                    "when": {
+                        "kind": "ebsa"
                     }
                 },
                 {
@@ -2039,7 +2151,10 @@
                             "color": "#e0794a"
                         }
                     ],
-                    "label_lines": 2
+                    "label_lines": 2,
+                    "when": {
+                        "kind": "ebsa"
+                    }
                 },
                 {
                     "type": "strip",
@@ -2051,7 +2166,7 @@
                     "rank": "pct",
                     "scale_field": "scale",
                     "title": "Distribution across EBSAs",
-                    "subtitle": "The dot marks this EBSA's value on the spread of all EBSAs.",
+                    "subtitle": "The dot marks the chosen EBSA or area on the spread of all EBSAs.",
                     "note": "Provisional scores"
                 }
             ]
@@ -2065,7 +2180,11 @@
             "queries": {
                 "protection": {
                     "file": "explorer/config/themes/protection/protection-all.sql",
-                    "peers": true
+                    "peers": true,
+                    "subject_rows": "protection_area"
+                },
+                "protection_area": {
+                    "file": "explorer/config/themes/protection/protection-area.sql"
                 }
             },
             "cards": [
@@ -2078,6 +2197,9 @@
                     "note": "The score is the mean of this pillar's variable percentiles among EBSAs, from 0 to 100.",
                     "row": {
                         "variable": "mpa_share"
+                    },
+                    "when": {
+                        "kind": "ebsa"
                     }
                 },
                 {
@@ -2095,7 +2217,10 @@
                             "color": "#8f7ad6"
                         }
                     ],
-                    "label_lines": 2
+                    "label_lines": 2,
+                    "when": {
+                        "kind": "ebsa"
+                    }
                 },
                 {
                     "type": "strip",
@@ -2107,7 +2232,7 @@
                     "rank": "pct",
                     "scale_field": "scale",
                     "title": "Distribution across EBSAs",
-                    "subtitle": "The dot marks this EBSA's value on the spread of all EBSAs.",
+                    "subtitle": "The dot marks the chosen EBSA or area on the spread of all EBSAs.",
                     "note": "Provisional scores"
                 }
             ]
