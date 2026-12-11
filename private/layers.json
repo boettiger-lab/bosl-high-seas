@@ -16,7 +16,7 @@
     ],
     "collections": [
         {
-            "insert_after": "ebsa-2023",
+            "insert_after": "ebsa-2023-high-seas",
             "collection": {
                 "collection_id": "imma",
                 "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/imma/stac-collection.json",

@@ -25,6 +25,8 @@ When a user asks about protection, ask which of the two they mean.
 
 `ebsa-2023` holds 336 EBSAs from all 15 CBD regional workshops, so its coverage is complete. Each site has a global id (the Sargasso Sea is `WC_13`); the sequence number within a workshop is not unique.
 
+The map's EBSA layer is `ebsa-2023-high-seas`: the high seas part of each of the 73 EBSAs that reach beyond every EEZ, clipped to the IHO high seas boundary. Its `area_km2` is the area of that part. Use it for any high seas question, such as the area of EBSAs in the high seas or what lies inside them, since an EBSA that straddles an EEZ boundary would otherwise count its national waters too. The other 263 EBSAs lie wholly inside EEZs and are not on the map. For the full sites use `ebsa-2023`, where `high_seas_share` gives each site's share in the high seas (0 for a site wholly in national waters).
+
 Each site's equal-area (Mollweide) area is within 0.2% of its H3 footprint. It repeats on every hex row of a site, so take one value per site before summing. For the 8 EBSAs under about 31 km² it is more accurate than a sum of res-8 cell areas.
 
 `ebsa-2023` has no CBD criteria ratings. The seven ratings (uniqueness, life-history importance, threatened species, fragility, productivity, diversity and naturalness) are in the older `ebsa` collection for 203 of the 336 sites. The 133 sites added in 2023 have no ratings; say so when it matters.

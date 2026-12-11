@@ -11,10 +11,8 @@
     },
     "auto_approve": true,
     "sidebar": {
-        "enabled": true,
         "default_width": 460,
-        "title": "High Seas Explorer (private)",
-        "chat_title": "Data Assistant"
+        "title": "High Seas Explorer (private)"
     },
     "header": {
         "enabled": true,
@@ -24,7 +22,41 @@
             "src": "bosl-logo.svg",
             "alt": "Benioff Ocean Science Laboratory",
             "href": "https://bosl.ucsb.edu/"
-        }
+        },
+        "nav": [
+            {
+                "label": "About",
+                "href": "/docs.html",
+                "icon": "info"
+            },
+            {
+                "label": "Methods",
+                "href": "https://github.com/boettiger-lab/bosl-high-seas/blob/main/explorer/README.md",
+                "icon": "info"
+            },
+            {
+                "label": "Data",
+                "href": "#data",
+                "icon": "database",
+                "external": false
+            },
+            {
+                "label": "GitHub",
+                "href": "https://github.com/boettiger-lab/bosl-high-seas",
+                "icon": "github"
+            },
+            {
+                "label": "Carbon",
+                "href": "https://carbon-api.nrp-nautilus.io/",
+                "icon": "leaf"
+            },
+            {
+                "label": "Contact us",
+                "href": "mailto:dse@berkeley.edu",
+                "icon": "mail",
+                "external": false
+            }
+        ]
     },
     "theme": {
         "mode": "dark",
@@ -192,7 +224,7 @@
                     "id": "high-seas-pmtiles",
                     "display_name": "High Seas (ABNJ)",
                     "group": "Maritime Boundaries",
-                    "visible": true,
+                    "visible": false,
                     "tooltip_fields": [
                         "name",
                         "mrgid",
@@ -262,7 +294,7 @@
                     "id": "ebsa-2023-high-seas-pmtiles",
                     "display_name": "Significant Marine Areas (EBSAs) in the high seas",
                     "group": "Designated Areas",
-                    "visible": false,
+                    "visible": true,
                     "tooltip_fields": [
                         "NAME",
                         "Workshop",
@@ -1708,7 +1740,7 @@
     ],
     "plugins": [
         {
-            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.13.1/core/plugins/mcp.js",
+            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/plugins/mcp.js",
             "options": {
                 "servers": [
                     {
@@ -1722,12 +1754,392 @@
                 ]
             }
         },
-        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.13.1/core/plugins/hex.js",
-        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.13.1/core/plugins/draw.js",
+        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/plugins/hex.js",
+        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/plugins/draw.js",
         {
-            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.13.1/core/plugins/uploads.js",
+            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.1.1/core/plugins/uploads.js",
             "options": {}
         }
     ],
-    "export": true
+    "export": true,
+    "subject": {
+        "label": "EBSA",
+        "plural": "EBSAs",
+        "pick": [
+            "map",
+            "search"
+        ],
+        "list": "WITH c AS (SELECT DISTINCT GLOBAL_ID AS id, NAME AS name, h5 FROM read_parquet('s3://public-high-seas/ebsa-2023-high-seas/hex/h0=*/data_0.parquet')), p AS (SELECT id, name, h3_cell_to_lng(h5) AS x, h3_cell_to_lat(h5) AS y FROM c), g AS (SELECT id, ANY_VALUE(name) AS name, MIN(x) AS ax0, MAX(x) AS ax1, MIN((x + 360) % 360) AS sx0, MAX((x + 360) % 360) AS sx1, GREATEST(MIN(y) - 0.3, -85) AS ymin, LEAST(MAX(y) + 0.3, 85) AS ymax FROM p GROUP BY id) SELECT id, name, CASE WHEN sx1 - sx0 < ax1 - ax0 THEN (CASE WHEN sx0 > 180 THEN sx0 - 360 ELSE sx0 END) ELSE ax0 END - 0.3 AS xmin, ymin, CASE WHEN sx1 - sx0 < ax1 - ax0 THEN (CASE WHEN sx1 > 180 THEN sx1 - 360 ELSE sx1 END) ELSE ax1 END + 0.3 AS xmax, ymax FROM g ORDER BY name",
+        "cells": "SELECT DISTINCT h0, h8 FROM read_parquet('s3://public-high-seas/ebsa-2023-high-seas/hex/h0=*/data_0.parquet') WHERE GLOBAL_ID = '{{ID}}'",
+        "boundary": {
+            "url": "https://s3-west.nrp-nautilus.io/public-high-seas/ebsa-2023-high-seas.pmtiles",
+            "source_layer": "ebsa-2023-high-seas",
+            "id_prop": "GLOBAL_ID",
+            "style": {
+                "selected_width": 1.6,
+                "selected": "#ff8a3d",
+                "line": "#7cc4f0",
+                "line_opacity": 0.5
+            }
+        }
+    },
+    "sections": [
+        {
+            "id": "about",
+            "cards": [
+                {
+                    "type": "text",
+                    "html": "<p>Click an EBSA on the map to see how its high seas part compares with the others. The map shows the 73 Ecologically or Biologically Significant Marine Areas that reach beyond every EEZ, each clipped to the high seas, and every pillar is scored on that part alone. Each pillar shows the EBSA's variables and where it ranks among the 73.</p><p class=\"tile-note\"><strong>Provisional.</strong> The pillars loosely follow the BBNJ Agreement's Annex I indicative criteria. Which variables belong to each pillar, and how they are scored, has not been decided. Scores are mid-rank percentiles (0–100, higher is better for the pillar); a pillar score is the mean of its variables' percentiles.</p><p class=\"tile-note\">EBSAs are scientific descriptions under the Convention on Biological Diversity. They carry no legal protection.</p>"
+                }
+            ]
+        },
+        {
+            "id": "jurisdiction",
+            "label": "High seas part",
+            "color": "#4fa3d9",
+            "blurb": "The part of the EBSA beyond every EEZ, which is the area this explorer scores.",
+            "method": "Each EBSA in the 2023 global set (collection ebsa-2023) is clipped to the IHO high seas polygon (Flanders Marine Institute, World High Seas v2), in collection ebsa-2023-high-seas. The 73 sites that reach the high seas are kept; the other 263 lie wholly in national waters and are not in this explorer. The high seas share of the whole site is measured on H3 resolution 8 cells.",
+            "queries": {
+                "jurisdiction": {
+                    "file": "explorer/config/themes/jurisdiction/jurisdiction-all.sql",
+                    "peers": true
+                }
+            },
+            "cards": [
+                {
+                    "type": "number",
+                    "query": "jurisdiction",
+                    "field": "area_km2",
+                    "label": "High seas area",
+                    "format": "km2",
+                    "note": "The area of the EBSA's high seas part, measured on the WGS 84 ellipsoid from the clipped polygon. Every pillar is scored on this part only."
+                },
+                {
+                    "type": "number",
+                    "query": "jurisdiction",
+                    "field": "high_seas_share",
+                    "label": "Share of the whole EBSA in the high seas",
+                    "format": "pct",
+                    "note": "A low share means the scored part is a sliver of a site that lies mostly in national waters."
+                },
+                {
+                    "type": "number",
+                    "query": "jurisdiction",
+                    "field": "site_km2",
+                    "label": "Whole EBSA area",
+                    "format": "km2",
+                    "note": "The area of the whole site, including any part in national waters, from the CBD's equal-area (Mollweide) figure."
+                }
+            ]
+        },
+        {
+            "id": "biodiversity",
+            "label": "Biodiversity",
+            "color": "#4caf6a",
+            "blurb": "Threatened species and important areas for marine megafauna: the species found in the EBSA and how much of it migrating and resident megafauna depend on.",
+            "method": "Threatened species richness is the area-weighted mean IUCN 2025 count of Vulnerable, Endangered and Critically Endangered species over the EBSA's cells. The mapped groups are amphibians, birds, mammals, reptiles and freshwater fish, so at sea it counts seabirds and marine mammals, not marine fish or invertebrates. Important Marine Megafauna Areas (IMMegAs; MegaMove, Sequeira et al. 2025) are the 1° cells used by tracked megafauna as migratory corridors or residence areas; the share is of the EBSA's area, and the group count is how many of the eight taxon groups (birds, cetaceans, fishes, penguins, polar bears, seals, sirenians, turtles) have an IMMegA in the EBSA. Tracking effort is uneven, so a missing IMMegA is not proof of absence. Scores are mid-rank percentiles (0–100) among the EBSAs with data, with direction applied so higher is better for the pillar; tied values share the midpoint of their rank range. The pillar score is the plain mean of the variable percentiles. All of this is provisional.",
+            "queries": {
+                "biodiversity": {
+                    "file": "explorer/config/themes/biodiversity/biodiversity-all.sql",
+                    "peers": true
+                }
+            },
+            "cards": [
+                {
+                    "type": "number",
+                    "query": "biodiversity",
+                    "field": "pillar_score",
+                    "label": "Provisional biodiversity score",
+                    "format": "num1",
+                    "note": "The score is the mean of this pillar's variable percentiles among EBSAs, from 0 to 100.",
+                    "row": {
+                        "variable": "threatened_richness"
+                    }
+                },
+                {
+                    "type": "bar",
+                    "query": "biodiversity",
+                    "title": "Percentile by variable",
+                    "subtitle": "Percentiles run from 0 to 100 among all EBSAs, and higher is better for the pillar.",
+                    "category": "label",
+                    "format": "num1",
+                    "domain_max": 100,
+                    "series": [
+                        {
+                            "field": "pct",
+                            "label": "Percentile",
+                            "color": "#4caf6a"
+                        }
+                    ],
+                    "label_lines": 2
+                },
+                {
+                    "type": "strip",
+                    "query": "biodiversity",
+                    "key": "variable",
+                    "label": "label",
+                    "value": "value",
+                    "format_field": "fmt",
+                    "rank": "pct",
+                    "scale_field": "scale",
+                    "title": "Distribution across EBSAs",
+                    "subtitle": "The dot marks this EBSA's value on the spread of all EBSAs.",
+                    "note": "Provisional scores"
+                }
+            ]
+        },
+        {
+            "id": "seafloor",
+            "label": "Seafloor habitats",
+            "color": "#c79a5a",
+            "blurb": "Seafloor features linked to uniqueness and fragility: seamounts and guyots, ridges, trenches and the hadal zone, and active hydrothermal vents.",
+            "method": "Feature shares are the area of the EBSA's res-6 cells that carry the named feature types in the global seafloor geomorphology map (Harris et al. 2014), divided by the EBSA's area. Feature layers overlap, so each cell is counted once. Active vents are InterRidge v3.4 vent fields marked active (confirmed or inferred). Most EBSAs have no vent and no trench; those ties share the midpoint of their rank range. These features stand for uniqueness, rarity and fragility (BBNJ Annex I criteria a, b and g) only loosely. Scores are mid-rank percentiles (0–100) among the EBSAs with data, with direction applied so higher is better for the pillar; tied values share the midpoint of their rank range. The pillar score is the plain mean of the variable percentiles. All of this is provisional.",
+            "queries": {
+                "seafloor": {
+                    "file": "explorer/config/themes/seafloor/seafloor-all.sql",
+                    "peers": true
+                }
+            },
+            "cards": [
+                {
+                    "type": "number",
+                    "query": "seafloor",
+                    "field": "pillar_score",
+                    "label": "Provisional seafloor habitats score",
+                    "format": "num1",
+                    "note": "The score is the mean of this pillar's variable percentiles among EBSAs, from 0 to 100.",
+                    "row": {
+                        "variable": "seamount_share"
+                    }
+                },
+                {
+                    "type": "bar",
+                    "query": "seafloor",
+                    "title": "Percentile by variable",
+                    "subtitle": "Percentiles run from 0 to 100 among all EBSAs, and higher is better for the pillar.",
+                    "category": "label",
+                    "format": "num1",
+                    "domain_max": 100,
+                    "series": [
+                        {
+                            "field": "pct",
+                            "label": "Percentile",
+                            "color": "#c79a5a"
+                        }
+                    ],
+                    "label_lines": 2
+                },
+                {
+                    "type": "strip",
+                    "query": "seafloor",
+                    "key": "variable",
+                    "label": "label",
+                    "value": "value",
+                    "format_field": "fmt",
+                    "rank": "pct",
+                    "scale_field": "scale",
+                    "title": "Distribution across EBSAs",
+                    "subtitle": "The dot marks this EBSA's value on the spread of all EBSAs.",
+                    "note": "Provisional scores"
+                }
+            ]
+        },
+        {
+            "id": "productivity",
+            "label": "Productivity",
+            "color": "#2fb5a3",
+            "blurb": "Productivity of the water column and the carbon it delivers to the deep seafloor.",
+            "method": "Phytoplankton carbon is the Bio-ORACLE v3 depth-mean for the 2000–2020 baseline, in mmol per m³. Carbon flux to the seafloor is the NEMO-MEDUSA decadal mean for 2006–2015, in mmol C per m² per day. Both are area-weighted means over the EBSA's res-6 cells. Both are strongly skewed, so the strip uses a log scale; the percentile is unaffected. Scores are mid-rank percentiles (0–100) among the EBSAs with data, with direction applied so higher is better for the pillar; tied values share the midpoint of their rank range. The pillar score is the plain mean of the variable percentiles. All of this is provisional.",
+            "queries": {
+                "productivity": {
+                    "file": "explorer/config/themes/productivity/productivity-all.sql",
+                    "peers": true
+                }
+            },
+            "cards": [
+                {
+                    "type": "number",
+                    "query": "productivity",
+                    "field": "pillar_score",
+                    "label": "Provisional productivity score",
+                    "format": "num1",
+                    "note": "The score is the mean of this pillar's variable percentiles among EBSAs, from 0 to 100.",
+                    "row": {
+                        "variable": "phyc_mean"
+                    }
+                },
+                {
+                    "type": "bar",
+                    "query": "productivity",
+                    "title": "Percentile by variable",
+                    "subtitle": "Percentiles run from 0 to 100 among all EBSAs, and higher is better for the pillar.",
+                    "category": "label",
+                    "format": "num1",
+                    "domain_max": 100,
+                    "series": [
+                        {
+                            "field": "pct",
+                            "label": "Percentile",
+                            "color": "#2fb5a3"
+                        }
+                    ],
+                    "label_lines": 2
+                },
+                {
+                    "type": "strip",
+                    "query": "productivity",
+                    "key": "variable",
+                    "label": "label",
+                    "value": "value",
+                    "format_field": "fmt",
+                    "rank": "pct",
+                    "scale_field": "scale",
+                    "title": "Distribution across EBSAs",
+                    "subtitle": "The dot marks this EBSA's value on the spread of all EBSAs.",
+                    "note": "Provisional scores"
+                }
+            ]
+        },
+        {
+            "id": "pressures",
+            "label": "Pressures",
+            "color": "#e0794a",
+            "blurb": "Industrial fishing and vessel traffic in the EBSA's waters. Less pressure scores higher.",
+            "method": "Fishing effort is Global Fishing Watch apparent fishing hours for 2024, all gears, per 1,000 km² of the EBSA. Vessel density is the IMF / World Bank global AIS layer, total positions from January 2015 to February 2021 per km²; it stops near ±85°, so polar cells have no value. Both are AIS-based and miss vessels that do not broadcast. The direction is reversed for scoring: the EBSA with the least pressure scores 100. Use the scoring panel to reverse it if pressure should count towards priority instead. Scores are mid-rank percentiles (0–100) among the EBSAs with data, with direction applied so higher is better for the pillar; tied values share the midpoint of their rank range. The pillar score is the plain mean of the variable percentiles. All of this is provisional.",
+            "queries": {
+                "pressures": {
+                    "file": "explorer/config/themes/pressures/pressures-all.sql",
+                    "peers": true
+                }
+            },
+            "cards": [
+                {
+                    "type": "number",
+                    "query": "pressures",
+                    "field": "pillar_score",
+                    "label": "Provisional pressures score",
+                    "format": "num1",
+                    "note": "The score is the mean of this pillar's variable percentiles among EBSAs, from 0 to 100.",
+                    "row": {
+                        "variable": "fishing_hours"
+                    }
+                },
+                {
+                    "type": "bar",
+                    "query": "pressures",
+                    "title": "Percentile by variable",
+                    "subtitle": "Percentiles run from 0 to 100 among all EBSAs, and higher is better for the pillar.",
+                    "category": "label",
+                    "format": "num1",
+                    "domain_max": 100,
+                    "series": [
+                        {
+                            "field": "pct",
+                            "label": "Percentile",
+                            "color": "#e0794a"
+                        }
+                    ],
+                    "label_lines": 2
+                },
+                {
+                    "type": "strip",
+                    "query": "pressures",
+                    "key": "variable",
+                    "label": "label",
+                    "value": "value",
+                    "format_field": "fmt",
+                    "rank": "pct",
+                    "scale_field": "scale",
+                    "title": "Distribution across EBSAs",
+                    "subtitle": "The dot marks this EBSA's value on the spread of all EBSAs.",
+                    "note": "Provisional scores"
+                }
+            ]
+        },
+        {
+            "id": "protection",
+            "label": "Protection",
+            "color": "#8f7ad6",
+            "blurb": "Existing conservation and management measures: marine protected areas, no-take areas and bottom-fishing closures.",
+            "method": "Shares are the area of the EBSA's res-6 cells that touch a marine or coastal protected area in the WDPA (status other than Proposed), a fully no-take protected area (NO_TAKE = All), or an FAO bottom-fishing closure for vulnerable marine ecosystems, divided by the EBSA's area. A cell counts if any part of it is covered, so shares are upper bounds for small sites. More existing protection scores higher (BBNJ Annex I criterion v). For a gap analysis, reverse the pillar's variables in the scoring panel. Scores are mid-rank percentiles (0–100) among the EBSAs with data, with direction applied so higher is better for the pillar; tied values share the midpoint of their rank range. The pillar score is the plain mean of the variable percentiles. All of this is provisional.",
+            "queries": {
+                "protection": {
+                    "file": "explorer/config/themes/protection/protection-all.sql",
+                    "peers": true
+                }
+            },
+            "cards": [
+                {
+                    "type": "number",
+                    "query": "protection",
+                    "field": "pillar_score",
+                    "label": "Provisional protection score",
+                    "format": "num1",
+                    "note": "The score is the mean of this pillar's variable percentiles among EBSAs, from 0 to 100.",
+                    "row": {
+                        "variable": "mpa_share"
+                    }
+                },
+                {
+                    "type": "bar",
+                    "query": "protection",
+                    "title": "Percentile by variable",
+                    "subtitle": "Percentiles run from 0 to 100 among all EBSAs, and higher is better for the pillar.",
+                    "category": "label",
+                    "format": "num1",
+                    "domain_max": 100,
+                    "series": [
+                        {
+                            "field": "pct",
+                            "label": "Percentile",
+                            "color": "#8f7ad6"
+                        }
+                    ],
+                    "label_lines": 2
+                },
+                {
+                    "type": "strip",
+                    "query": "protection",
+                    "key": "variable",
+                    "label": "label",
+                    "value": "value",
+                    "format_field": "fmt",
+                    "rank": "pct",
+                    "scale_field": "scale",
+                    "title": "Distribution across EBSAs",
+                    "subtitle": "The dot marks this EBSA's value on the spread of all EBSAs.",
+                    "note": "Provisional scores"
+                }
+            ]
+        }
+    ],
+    "table": {
+        "title": "Ranks by EBSA",
+        "intro": "<p>The high seas part of every EBSA ranked by its overall score. Click a name to see it on the map, or an EBSA on the map to find its row. Adjust the scoring below to see how the ranking changes. Methods are in the <a href=\"https://github.com/boettiger-lab/bosl-high-seas/tree/main/explorer\" target=\"_blank\" rel=\"noopener\">explorer README</a>.</p>",
+        "sections": [
+            "biodiversity",
+            "seafloor",
+            "productivity",
+            "pressures",
+            "protection"
+        ],
+        "overall": {
+            "label": "Overall",
+            "note": "The overall score is the weighted mean of the pillar scores. A pillar score is the weighted mean of its variables' percentiles (0–100, higher is better for the pillar), computed among the EBSAs in view."
+        },
+        "map": {
+            "label": "Overall score",
+            "ramp": [
+                "#f0f921",
+                "#fca636",
+                "#e16462",
+                "#b12a90",
+                "#6a00a8"
+            ]
+        },
+        "open": true
+    },
+    "tabs": {
+        "table": "Ranking"
+    }
 }
