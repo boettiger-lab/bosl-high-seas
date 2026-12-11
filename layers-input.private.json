@@ -81,11 +81,11 @@
         "carbon": true
     },
     "welcome": {
-        "message": "Hi! I can help you explore marine protected areas, seafloor geomorphology, and fishing effort data. Try asking:",
+        "message": "Hi! I can help you explore high seas data, including marine protected areas, seafloor geomorphology, and fishing effort data. Try asking:",
         "examples": [
             "Fly to the Sargasso Sea",
-            "How much and what type of industrial fishing would be displaced by designating all EBSAs in the high seas as MPAs, closed to fishing?",
-            "How many seamounts are there in the Sargasso Sea \"Ecologically or Biologically Significant Marine Area\" that was designated on the high seas?",
+            "How much and what type of industrial fishing would be displaced by designating all Ecologically and Biologically Significant Areas in the high seas as MPAs, closed to fishing?",
+            "How many IUCN Red List species have been identified within the Emperor Seamount Chain EBSA?",
             "Is there evidence that coral communities on the Emperor seamounts recover after bottom trawling stops? Quote the strongest passages with paper and page.",
             "Which BBNJ Annex I criteria have the most evidence from the Emperor Seamount Chain, and which papers support the top three?"
         ]
@@ -94,11 +94,11 @@
         {
             "collection_id": "gfw-fishing-effort",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-gfw/stac-collection.json",
-            "group": "Fishing Effort",
+            "group": "Fishing & shipping",
             "assets": [
                 {
                     "id": "fishing-effort-cog-2024",
-                    "display_name": "Fishing Effort",
+                    "display_name": "Annual Fishing Effort (2012–2024)",
                     "visible": false,
                     "legend_label": "Annual fishing hours",
                     "versions": [
@@ -166,9 +166,10 @@
             "assets": [
                 {
                     "id": "ship-density-global-cog",
-                    "display_name": "All Vessels",
+                    "display_name": "Global Shipping Traffic Density",
                     "visible": false,
-                    "legend_label": "AIS positions (2015-2021)"
+                    "legend_label": "AIS positions (2015-2021)",
+                    "group": "Fishing & shipping"
                 },
                 {
                     "id": "ship-density-commercial-cog",
@@ -208,8 +209,8 @@
             "assets": [
                 {
                     "id": "eez-pmtiles",
-                    "display_name": "Exclusive Economic Zones (EEZ)",
-                    "group": "Maritime Boundaries",
+                    "display_name": "Exclusive Economic Zones",
+                    "group": "Maritime boundaries",
                     "visible": false,
                     "tooltip_fields": [
                         "GEONAME",
@@ -222,8 +223,8 @@
                 },
                 {
                     "id": "high-seas-pmtiles",
-                    "display_name": "High Seas (ABNJ)",
-                    "group": "Maritime Boundaries",
+                    "display_name": "High Seas",
+                    "group": "Maritime boundaries",
                     "visible": false,
                     "tooltip_fields": [
                         "name",
@@ -239,8 +240,8 @@
             "assets": [
                 {
                     "id": "ecs-pmtiles",
-                    "display_name": "Extended Continental Shelf (ECS)",
-                    "group": "Maritime Boundaries",
+                    "display_name": "Extended Continental Shelf Claims (ECS)",
+                    "group": "Maritime boundaries",
                     "visible": false,
                     "tooltip_fields": [
                         "GEONAME",
@@ -259,8 +260,8 @@
                 {
                     "id": "wdpa-pmtiles",
                     "alias": "wdpa-marine",
-                    "display_name": "Marine Protected Areas",
-                    "group": "Designated Areas",
+                    "display_name": "Protected Ocean Areas (WDPA)",
+                    "group": "Governance & management",
                     "visible": false,
                     "default_filter": [
                         "match",
@@ -287,13 +288,32 @@
             ]
         },
         {
+            "collection_id": "ebsa-2023",
+            "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/ebsa-2023/collection.json",
+            "assets": [
+                {
+                    "id": "ebsa-2023-pmtiles",
+                    "display_name": "All EBSAs",
+                    "group": "Ecologically or Biologically Significant Marine Areas (EBSAs)",
+                    "visible": false,
+                    "tooltip_fields": [
+                        "NAME",
+                        "Workshop",
+                        "GLOBAL_ID",
+                        "AREA_MW_KM",
+                        "high_seas_share"
+                    ]
+                }
+            ]
+        },
+        {
             "collection_id": "ebsa-2023-high-seas",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/ebsa-2023-high-seas/collection.json",
             "assets": [
                 {
                     "id": "ebsa-2023-high-seas-pmtiles",
-                    "display_name": "Significant Marine Areas (EBSAs) in the high seas",
-                    "group": "Designated Areas",
+                    "display_name": "High Seas EBSAs",
+                    "group": "Ecologically or Biologically Significant Marine Areas (EBSAs)",
                     "visible": true,
                     "tooltip_fields": [
                         "NAME",
@@ -365,8 +385,8 @@
             "assets": [
                 {
                     "id": "provinces-pmtiles",
-                    "display_name": "Longhurst Provinces",
-                    "group": "Biogeography",
+                    "display_name": "Longhurst Biogeochemical Provinces",
+                    "group": "Biogeography & seafloor characteristics",
                     "visible": false,
                     "tooltip_fields": [
                         "ProvCode",
@@ -381,8 +401,8 @@
             "assets": [
                 {
                     "id": "gebco-2025-cog",
-                    "display_name": "Seafloor Bathymetry (GEBCO 2025)",
-                    "group": "Seafloor",
+                    "display_name": "GEBCO 2025 Global Seafloor Bathymetry",
+                    "group": "Biogeography & seafloor characteristics",
                     "visible": false,
                     "legend_label": "Depth (m)"
                 }
@@ -394,8 +414,8 @@
             "assets": [
                 {
                     "id": "seafloor-geomorphology-pmtiles",
-                    "display_name": "Seafloor Geomorphology",
-                    "group": "Seafloor",
+                    "display_name": "Global Seafloor Geomorphic Features Map",
+                    "group": "Biogeography & seafloor characteristics",
                     "visible": false,
                     "tooltip_fields": [
                         "feature_type",
@@ -515,25 +535,27 @@
             "assets": [
                 {
                     "id": "rfb-pmtiles",
-                    "display_name": "RFMO Boundaries",
-                    "group": "Ocean Governance",
+                    "display_name": "RFMO Boundaries (FAO)",
+                    "group": "Governance & management",
                     "visible": false,
                     "tooltip_fields": [
                         "RFB",
                         "SHAPE_AREA"
-                    ]
+                    ],
+                    "toggle_group": "RFMO Boundaries and VME Closures (FAO)"
                 },
                 {
                     "id": "vme-pmtiles",
-                    "display_name": "VME Closures",
-                    "group": "Ocean Governance",
+                    "display_name": "VME Closures (FAO)",
+                    "group": "Governance & management",
                     "visible": false,
                     "tooltip_fields": [
                         "VME_ID",
                         "LOCAL_NAME",
                         "OWNER",
                         "YEAR"
-                    ]
+                    ],
+                    "toggle_group": "RFMO Boundaries and VME Closures (FAO)"
                 }
             ]
         },
