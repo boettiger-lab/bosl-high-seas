@@ -88,11 +88,12 @@ spec:
             secretKeyRef:
               name: high-seas-text-query-auth
               key: token
+        # The bosl-private tier: the private list, with Ergo as the default model.
         - name: PROXY_KEY
           valueFrom:
             secretKeyRef:
               name: open-llm-proxy-namespace-keys
-              key: private
+              key: bosl-private
               optional: true
         # Renders the shared snippets and this app's server block, writes
         # config.json, and starts nginx.
