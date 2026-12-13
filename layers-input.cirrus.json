@@ -11,10 +11,8 @@
   },
   "auto_approve": true,
   "sidebar": {
-    "enabled": true,
     "default_width": 460,
-    "title": "High Seas Explorer",
-    "chat_title": "Data Assistant"
+    "title": "High Seas Explorer"
   },
   "header": {
     "enabled": true,
@@ -1474,16 +1472,16 @@
   ],
   "plugins": [
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.13.1/core/plugins/mcp.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.5.2/core/plugins/mcp.js",
       "options": {
         "url": "https://duckdb-mcp.carlboettiger.info/mcp",
         "prompt": "geospatial-analyst"
       }
     },
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.13.1/core/plugins/hex.js",
-    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.13.1/core/plugins/draw.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.5.2/core/plugins/hex.js",
+    "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.5.2/core/plugins/draw.js",
     {
-      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.13.1/core/plugins/uploads.js",
+      "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.5.2/core/plugins/uploads.js",
       "options": {}
     }
   ],
