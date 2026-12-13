@@ -30,6 +30,9 @@ data:
   nginx.conf.template: |
     include /etc/nginx/glen/limits.conf;
 
+    # Uploads: 10 a minute per visitor, with a burst of 5 (owner, 2026-12-13).
+    limit_req_zone $client_addr zone=uploads:1m rate=10r/m;
+
     server {
         listen 80;
         server_name _;
@@ -38,4 +41,24 @@ data:
         include /etc/nginx/glen/llm.conf;
         include /etc/nginx/glen/mcp.conf;
         include /etc/nginx/glen/spa.conf;
+
+        # A visitor's uploaded file, stored by the MCP server in its private
+        # bucket (PUT /uploads, geo-query#586) for SchmidtDSE/glen#621. nginx
+        # adds the token, so the browser holds none. 25 MB cap (owner,
+        # 2026-12-13); glen refuses files over 20 MB in the browser.
+        location = /api/uploads {
+            limit_except PUT { deny all; }
+            limit_req zone=uploads burst=5 nodelay;
+            client_max_body_size 25m;
+            proxy_request_buffering off;
+            proxy_pass ${MCP_UPSTREAM}/uploads;
+            proxy_http_version 1.1;
+            proxy_set_header Host ${MCP_HOST};
+            proxy_set_header Connection "";
+            proxy_set_header Authorization "Bearer ${MCP_AUTH_TOKEN}";
+            proxy_set_header X-Glen-App "${GLEN_APP}";
+            proxy_set_header X-Real-IP $client_addr;
+            proxy_read_timeout 600s;
+            proxy_send_timeout 600s;
+        }
     }
