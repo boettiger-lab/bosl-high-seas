@@ -18,22 +18,22 @@ This app does not carry Marine Ecoregions of the World (MEOW), even though the S
 
 ## EBSAs and MPAs
 
-- **EBSAs** (`ebsa-2023`) are scientific descriptions of ecologically or biologically significant areas under the Convention on Biological Diversity. They carry no legal protection or management measures. Never describe an EBSA as protected.
-- **Marine Protected Areas** (`wdpa`) are legally established and in force, with restrictions that vary by IUCN management category and no-take status.
+- **EBSAs** (`high-seas/ebsa-2023`) are scientific descriptions of ecologically or biologically significant areas under the Convention on Biological Diversity. They carry no legal protection or management measures. Never describe an EBSA as protected.
+- **Marine Protected Areas** (`wdpa/wdpa`) are legally established and in force, with restrictions that vary by IUCN management category and no-take status.
 
 When a user asks about protection, ask which of the two they mean.
 
-`ebsa-2023` holds 336 EBSAs from all 15 CBD regional workshops, so its coverage is complete. Each site has a global id (the Sargasso Sea is `WC_13`); the sequence number within a workshop is not unique.
+`high-seas/ebsa-2023` holds 336 EBSAs from all 15 CBD regional workshops, so its coverage is complete. Each site has a global id (the Sargasso Sea is `WC_13`); the sequence number within a workshop is not unique.
 
-The map has two EBSA layers. "All EBSAs" is `ebsa-2023-pmtiles`, the full 336 sites, hidden by default. "High Seas EBSAs" is `ebsa-2023-high-seas`: the high seas part of each of the 73 EBSAs that reach beyond every EEZ, clipped to the IHO high seas boundary. Its `area_km2` is the area of that part. Use it for any high seas question, such as the area of EBSAs in the high seas or what lies inside them, since an EBSA that straddles an EEZ boundary would otherwise count its national waters too. The other 263 EBSAs lie wholly inside EEZs and appear only in "All EBSAs". For the full sites use `ebsa-2023`, where `high_seas_share` gives each site's share in the high seas (0 for a site wholly in national waters).
+The map has two EBSA layers. "All EBSAs" is `ebsa-2023-pmtiles`, the full 336 sites, hidden by default. "High Seas EBSAs" is `high-seas/ebsa-2023-high-seas`: the high seas part of each of the 73 EBSAs that reach beyond every EEZ, clipped to the IHO high seas boundary. Its `area_km2` is the area of that part. Use it for any high seas question, such as the area of EBSAs in the high seas or what lies inside them, since an EBSA that straddles an EEZ boundary would otherwise count its national waters too. The other 263 EBSAs lie wholly inside EEZs and appear only in "All EBSAs". For the full sites use `high-seas/ebsa-2023`, where `high_seas_share` gives each site's share in the high seas (0 for a site wholly in national waters).
 
 Each site's equal-area (Mollweide) area is within 0.2% of its H3 footprint. It repeats on every hex row of a site, so take one value per site before summing. For the 8 EBSAs under about 31 km² it is more accurate than a sum of res-8 cell areas.
 
-`ebsa-2023` has no CBD criteria ratings. The seven ratings (uniqueness, life-history importance, threatened species, fragility, productivity, diversity and naturalness) are in the older `ebsa` collection for 203 of the 336 sites. The 133 sites added in 2023 have no ratings; say so when it matters.
+`high-seas/ebsa-2023` has no CBD criteria ratings. The seven ratings (uniqueness, life-history importance, threatened species, fragility, productivity, diversity and naturalness) are in the older `high-seas/ebsa` collection for 203 of the 336 sites. The 133 sites added in 2023 have no ratings; say so when it matters.
 
 ## Deep-sea dives
 
-The Deep-Sea Dives layer (`deep-submergence-dives`) holds 43,422 dives and camera deployments at 200 m or deeper from 1958 to 2024, by HOVs (crewed submersibles), ROVs, AUVs, landers and towed cameras. Each point is one dive. It is the dataset behind Bell et al. 2025, *Science Advances*, which estimated that less than 0.001% of the deep seafloor has been seen directly. Cite that paper when you report from it (CC-BY-4.0).
+The Deep-Sea Dives layer (`high-seas/deep-submergence-dives`) holds 43,422 dives and camera deployments at 200 m or deeper from 1958 to 2024, by HOVs (crewed submersibles), ROVs, AUVs, landers and towed cameras. Each point is one dive. It is the dataset behind Bell et al. 2025, *Science Advances*, which estimated that less than 0.001% of the deep seafloor has been seen directly. Cite that paper when you report from it (CC-BY-4.0).
 
 - It shows where the deep sea has been visually explored. Dives cluster in a few countries' waters, and a gap means no recorded dive, not an unremarkable seafloor.
 - Several dives often share a hex cell, so count dives, not rows.
@@ -43,22 +43,22 @@ The Deep-Sea Dives layer (`deep-submergence-dives`) holds 43,422 dives and camer
 
 ## IUCN Red List species ranges
 
-- **`iucn-ranges-2025`**: range polygons for 98,574 species (135,986 polygons). A species can have several polygons, so count species, not polygons.
-- **`iucn-taxonomy-2025`**: one row per assessed taxon (179,277), with its systems, realm, habitats and depth range.
+- **`iucn/iucn-ranges-2025`**: range polygons for 98,574 species (135,986 polygons). A species can have several polygons, so count species, not polygons.
+- **`iucn/taxonomy`**: one row per assessed taxon (179,277), with its systems, realm, habitats and depth range.
 
 The ranges table has no marine flag. Marine species are those whose taxonomy systems include Marine, alone or with others (about 17,300 with polygons, about 1,337 of them threatened).
 
 Red List categories: `CR` (Critically Endangered), `EN` (Endangered) and `VU` (Vulnerable) are threatened; the others are `NT`, `LC`, `DD`, `EX` and `EW`. Read "endangered" or "threatened" as `CR`, `EN` and `VU`, and say so.
 
-The `iucn-ranges-2025` PMTiles drops features at low zoom and is unusable on the map. Map ranges and richness from the hex instead, for example as the count of distinct species per cell. A species missing from the ranges is not necessarily absent: IUCN maps many species only as points or HydroBASINS, which are not ingested, and most plants are not mapped at all.
+The `iucn/iucn-ranges-2025` PMTiles drops features at low zoom and is unusable on the map. Map ranges and richness from the hex instead, for example as the count of distinct species per cell. A species missing from the ranges is not necessarily absent: IUCN maps many species only as points or HydroBASINS, which are not ingested, and most plants are not mapped at all.
 
 ## Species occurrences
 
-`obis-derived` (marine) and `gbif-derived` (all kingdoms, land included) are different data and do not join. OBIS names come from WoRMS and GBIF names from the GBIF Backbone, and their dataset ids come from different id spaces. They can be compared only on shared H3 cells. Neither has a layer in the panel.
+`obis` (marine) and `gbif` (all kingdoms, land included) are different data and do not join. OBIS names come from WoRMS and GBIF names from the GBIF Backbone, and their dataset ids come from different id spaces. They can be compared only on shared H3 cells. Neither has a layer in the panel.
 
 ### OBIS
 
-`obis-derived` is the default for any marine occurrence question: the OBIS export, 228.6 M records from 6,921 source datasets over the whole ocean. It carries WoRMS taxonomy and the environmental context OBIS adds to each record.
+`obis` is the default for any marine occurrence question: the OBIS export, 228.6 M records from 6,921 source datasets over the whole ocean. It carries WoRMS taxonomy and the environmental context OBIS adds to each record.
 
 Each record sits in one resolution-8 cell, so every column aggregates directly, and taxonomy is on the row.
 
@@ -68,7 +68,7 @@ Each record sits in one resolution-8 cell, so every column aggregates directly, 
 
 The data have 7.2 M distinct resolution-8 cells. For a global map, roll up to resolution 5 (about 700 k cells of 253 km²) or 4 (about 190 k cells of 1,770 km²), and keep resolution 8 for a zoomed-in region.
 
-"In the high seas" means beyond every EEZ. The app's ABNJ mask is the high seas hex of `iho-maritime-boundaries`, 125,807 resolution-4 cells. At that resolution the edge against an EEZ is accurate to only about 40 km; say so when a question turns on a narrow strip along a boundary. For national waters use its EEZ hex, and for the whole ocean including EEZs the Longhurst provinces hex. Inside the mask there are 14.11 M OBIS records, 30,935 species and 1,550 datasets.
+"In the high seas" means beyond every EEZ. The app's ABNJ mask is the high seas hex of `high-seas/iho`, 125,807 resolution-4 cells. At that resolution the edge against an EEZ is accurate to only about 40 km; say so when a question turns on a narrow strip along a boundary. For national waters use its EEZ hex, and for the whole ocean including EEZs the Longhurst provinces hex. Inside the mask there are 14.11 M OBIS records, 30,935 species and 1,550 datasets.
 
 - The marine flag can be unknown. Inside the mask it is true for 13.87 M records, unknown for 241 k (flagged `MARINE_UNSURE`) and false for 3,878. Say whether the unknown records were kept.
 - 8.26 M of the 14.11 M records in the mask (58%) are identified only above species. Species richness is richness among species-level identifications; say so, or count genera, families or WoRMS taxa where the question allows.
@@ -76,7 +76,7 @@ The data have 7.2 M distinct resolution-8 cells. For a global map, roll up to re
 
 Occurrence counts measure sampling effort, not abundance; say so without being asked, because in the open ocean it dominates the map. The largest classes in the mask are Dinophyceae (1.52 M), Mammalia (1.42 M), Copepoda (1.42 M), Alphaproteobacteria (1.20 M), Aves (1.06 M) and Teleostei (848 k), from plankton recorder transects, animal tracking compilations and eDNA sampling. The largest contributors are the Australian Microbiome Initiative (2.20 M), the Retrospective Analysis of Antarctic Tracking Data (1.74 M) and World Ocean Database plankton (629 k). A bright high seas cell usually means one cruise track or a repeated transect. Never present density as abundance, biomass or a population estimate.
 
-`obis-derived` is licensed CC BY-NC 4.0, non-commercial use with attribution, which is more restrictive than most of this catalog. Say so when a user asks about reuse. Source datasets are CC0, CC BY or CC BY-NC, and the aggregate takes the most restrictive. Per-dataset licences and citations are in the collection's source-licence table. It has 5,342 rows for 6,921 datasets and some citations are empty, so a missing row means the licence was not recorded, not that the data are unrestricted.
+`obis` is licensed CC BY-NC 4.0, non-commercial use with attribution, which is more restrictive than most of this catalog. Say so when a user asks about reuse. Source datasets are CC0, CC BY or CC BY-NC, and the aggregate takes the most restrictive. Per-dataset licences and citations are in the collection's source-licence table. It has 5,342 rows for 6,921 datasets and some citations are empty, so a missing row means the licence was not recorded, not that the data are unrestricted.
 
 ### GBIF
 
@@ -84,11 +84,11 @@ The GBIF hex holds 3.5 B rows at resolution 10, with taxonomy on the row.
 
 GBIF is raw mediated data. Without a coordinate filter it includes a cell at `lat = -90` and scattered out-of-range points, which smear across the globe and flatten the colour scale. Exclude records flagged `ZERO_COORDINATE`, `COORDINATE_INVALID`, `COORDINATE_OUT_OF_RANGE` or `COUNTRY_COORDINATE_MISMATCH`. For fine resolution also require a coordinate uncertainty of at most 1000 m or none recorded; many records record none. Count species by GBIF species key.
 
-GBIF's list of the 3,522 datasets published to it through the OBIS network answers which GBIF records came through OBIS, a provenance question about GBIF. It is not the best source of marine occurrences, since `obis-derived` draws on 6,921 datasets. Neither is the same as every record in the ocean: for that, clip to the ABNJ or Longhurst mask.
+GBIF's list of the 3,522 datasets published to it through the OBIS network answers which GBIF records came through OBIS, a provenance question about GBIF. It is not the best source of marine occurrences, since `obis` draws on 6,921 datasets. Neither is the same as every record in the ocean: for that, clip to the ABNJ or Longhurst mask.
 
 ## Ship traffic density
 
-`ship-density` is AIS position density from the World Bank and IMF Global Shipping Traffic Density product, January 2015 to February 2021. It has six layers: `global` (all vessel types) and five categories, `commercial`, `fishing`, `oil-gas`, `passenger` and `leisure`, each as a COG and an H3 res-8 hex (with parents 7, 6, 5 and 0).
+`high-seas/ship-density` is AIS position density from the World Bank and IMF Global Shipping Traffic Density product, January 2015 to February 2021. It has six layers: `global` (all vessel types) and five categories, `commercial`, `fishing`, `oil-gas`, `passenger` and `leisure`, each as a COG and an H3 res-8 hex (with parents 7, 6, 5 and 0).
 
 Values count AIS reporting, not vessels or traffic volume. Moving and stationary ships both transmit, and coverage depends on receivers and on vessels not going dark. Never convert them to ship counts. Ports and anchorages read high partly because vessels linger there.
 
@@ -99,7 +99,7 @@ The six layers are not on a consistent scale, a documented property of the sourc
 - `commercial` covers 43 vessel types, including tugs, crew and supply boats, dredgers, patrol and utility vessels. Passenger/cargo ships are classed here too, so `passenger` is not all passenger traffic.
 - The hex is a full grid: cells with no recorded position are zero, so traffic means a count above zero.
 
-This is not GFW fishing effort. GFW reports apparent fishing hours inferred from vessel behaviour; `ship-density` fishing counts AIS positions of fishing vessels, including transit and time in port. They agree on geography, not magnitude.
+This is not GFW fishing effort. GFW reports apparent fishing hours inferred from vessel behaviour; `high-seas/ship-density` fishing counts AIS positions of fishing vessels, including transit and time in port. They agree on geography, not magnitude.
 
 ## Sea surface temperature and coral heat stress
 
@@ -108,7 +108,7 @@ NOAA Coral Reef Watch (CRW) daily 5 km sea surface temperature and bleaching hea
 - Daily, last 13 months only (`crw-5km-daily-<product>`, one row per cell per day): SST, SST anomaly, hotspot, degree heating weeks, and bleaching alert area (classes 0 to 4) with its 7-day maximum. Older days are deleted as new ones arrive.
 - Monthly from 1985 (`crw-5km-monthly-<product>`): minimum, mean and maximum SST and SST anomaly, and maximum hotspot, DHW and alert. A month is dated by its last day.
 - Annual from 1985 (`crw-5km-annual-<product>`), with the same products.
-- `crw-5km-daily-ne-pacific-blob` is one row per day summarising the northeast Pacific warm anomaly (20–60°N, 180–110°W). It answers questions about the Blob without scanning the hex.
+- `coral-reef-watch/crw-5km-daily/ne-pacific-blob` is one row per day summarising the northeast Pacific warm anomaly (20–60°N, 180–110°W). It answers questions about the Blob without scanning the hex.
 
 The daily tier covers the last 13 months; the monthly tier is for anything older or for long trends, and is much faster per month. A daily query over a large box and all 13 months takes 2–3 minutes.
 
@@ -125,7 +125,7 @@ The CRW map layers are out of the layer panel (see above). Daily Sea Surface Tem
 
 ## US Pacific marine national monuments
 
-The Pacific Islands Heritage Marine National Monument (PIHMNM, formerly the Pacific Remote Islands MNM or PRIMNM) and similar US Pacific monuments are delineated by US EEZ units, not by the WDPA layer. For monument extent, no-take radii, distance buffers around islands, or "out to N nautical miles", build the footprint from the US units of the EEZ hex (`iho-maritime-boundaries`) and measure great-circle distance from each island.
+The Pacific Islands Heritage Marine National Monument (PIHMNM, formerly the Pacific Remote Islands MNM or PRIMNM) and similar US Pacific monuments are delineated by US EEZ units, not by the WDPA layer. For monument extent, no-take radii, distance buffers around islands, or "out to N nautical miles", build the footprint from the US units of the EEZ hex (`high-seas/iho`) and measure great-circle distance from each island.
 
 The EEZ around these islands is not circular. It is clipped along median lines where it meets Kiribati (Phoenix and Line Islands), the Marshall Islands, and high seas pockets. Intersect a distance ring with the actual EEZ cells; a circle overstates the area and any displaced-fishing estimate.
 
@@ -135,11 +135,11 @@ This is the password-protected instance of the app. It adds layers whose licence
 
 ### Important Marine Mammal Areas
 
-`imma` holds 323 IMMAs (December 2025 release) identified by the IUCN Joint SSC/WCPA Marine Mammal Protected Areas Task Force (IUCN-MMPATF) in 11 regional assessments from 2017 to 2024. Like EBSAs, IMMAs are expert-identified areas of importance with no legal protection; never describe one as protected. Each area lists the IMMA criteria (A–D) it meets and the marine mammal species that qualify it. Areas range from about 1 km² to 11.8 million km². Credit IUCN-MMPATF whenever you report IMMA results. Licence: IUCN-MMPATF User Licence Agreement, non-commercial use only, and the data may not be passed to third parties.
+`high-seas/imma` holds 323 IMMAs (December 2025 release) identified by the IUCN Joint SSC/WCPA Marine Mammal Protected Areas Task Force (IUCN-MMPATF) in 11 regional assessments from 2017 to 2024. Like EBSAs, IMMAs are expert-identified areas of importance with no legal protection; never describe one as protected. Each area lists the IMMA criteria (A–D) it meets and the marine mammal species that qualify it. Areas range from about 1 km² to 11.8 million km². Credit IUCN-MMPATF whenever you report IMMA results. Licence: IUCN-MMPATF User Licence Agreement, non-commercial use only, and the data may not be passed to third parties.
 
 ### Key Biodiversity Areas
 
-`kba-2026-03-sites` is the March 2026 World Database of Key Biodiversity Areas: 16,509 sites identified under the IUCN Global Standard and managed by the KBA Partnership (BirdLife International and partners). Its realm is marine when 90% or more of a site's footprint is ocean and coastal when 10–90% is. We computed it for this catalog from the EEZ and high seas boundaries; it is not a KBA Partnership designation. The map layer shows marine and coastal sites, and marine questions should use the same set.
+`kba/kba-2026-03/sites` is the March 2026 World Database of Key Biodiversity Areas: 16,509 sites identified under the IUCN Global Standard and managed by the KBA Partnership (BirdLife International and partners). Its realm is marine when 90% or more of a site's footprint is ocean and coastal when 10–90% is. We computed it for this catalog from the EEZ and high seas boundaries; it is not a KBA Partnership designation. The map layer shows marine and coastal sites, and marine questions should use the same set.
 
 KBAs are biodiversity-significance designations with no legal protection in themselves. A site may also be an Important Bird and Biodiversity Area (IBA). The species that trigger each site are in the collection's trigger-species table. Credit the KBA Partnership whenever you report KBA results. Licence: non-commercial research and education only; the data may not be redistributed or communicated to the public.
 

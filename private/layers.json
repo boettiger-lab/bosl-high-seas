@@ -16,10 +16,10 @@
     ],
     "collections": [
         {
-            "insert_after": "ebsa-2023-high-seas",
+            "insert_after": "high-seas/ebsa-2023-high-seas",
             "collection": {
-                "collection_id": "imma",
-                "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/imma/stac-collection.json",
+                "collection_id": "high-seas/imma",
+                "collection_url": "https://s3-west.nrp-nautilus.io/public-high-seas/imma/collection.json",
                 "assets": [
                     {
                         "id": "imma-pmtiles",
@@ -39,10 +39,10 @@
             }
         },
         {
-            "insert_after": "imma",
+            "insert_after": "high-seas/imma",
             "collection": {
-                "collection_id": "kba-2026-03-sites",
-                "collection_url": "https://s3-west.nrp-nautilus.io/public-kba/kba-2026-03/sites/stac-collection.json",
+                "collection_id": "kba/kba-2026-03/sites",
+                "collection_url": "https://s3-west.nrp-nautilus.io/public-kba/kba-2026-03/sites/collection.json",
                 "assets": [
                     {
                         "id": "sites-pmtiles",
