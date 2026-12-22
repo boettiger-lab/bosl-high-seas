@@ -37,10 +37,10 @@ spec:
           cp /tmp/repo/system-prompt.private.md /usr/share/nginx/html/system-prompt.md
           # EBSA explorer (glen-charts): page, theme, config and precomputed data
           cp -r /tmp/repo/explorer /usr/share/nginx/html/
-          # The shared nginx snippets (glen-ops#340): glen-template's nginx-v5, fetched
+          # The shared nginx snippets (glen-ops#340): glen-template's nginx-v6, fetched
           # by commit, since anyone who can push to glen-template can move a tag (glen-ops#365).
           git init -q /tmp/glen
-          git -C /tmp/glen fetch -q --depth 1 https://github.com/SchmidtDSE/glen-template.git 3996bd55159e0bdd2aab15a5d650230ae4fd2f38  # nginx-v5
+          git -C /tmp/glen fetch -q --depth 1 https://github.com/SchmidtDSE/glen-template.git c88b64885cd6175257ae08e48f2072b7cba6c6fd  # nginx-v6
           git -C /tmp/glen checkout -q FETCH_HEAD
           cp /tmp/glen/nginx/* /glen-nginx/
         volumeMounts:
