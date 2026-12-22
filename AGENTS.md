@@ -113,20 +113,14 @@ because the glen-ops weekly age reset deletes and re-applies it. Apply the Servi
 restarting the private app: nginx will not start if the route's Service is missing.
 `docs/text-query-walkthrough.md` follows one question through the tools and the data.
 
-## EBSA explorer (`explorer/`)
+## EBSA report (`explorer/`)
 
-A second, no-LLM app at `https://high-seas.nrp-nautilus.io/explorer/` that ranks the high seas part of the 73 EBSAs
-on five provisional pillars, built on [glen-charts](https://github.com/SchmidtDSE/glen-charts)
-(pinned in `explorer/index.html`). It is configuration, SQL and precomputed data only; see
-`explorer/README.md` for units, variables and scoring. The `git-clone` initContainer copies the
-whole `explorer/` folder, so a push plus a rollout restart deploys it like the main app.
-
-```bash
-# After changing explorer SQL: re-run the precompute (MCP; about a minute in all) and commit data/
-npx github:SchmidtDSE/glen-charts#v0.16.1 precompute --site explorer lists
-npx github:SchmidtDSE/glen-charts#v0.16.1 precompute --site explorer results
-npx github:SchmidtDSE/glen-charts#v0.16.1 precompute --site explorer sources
-```
+`/explorer/` forwards to the main app. The no-LLM EBSA explorer that used to be served there was built
+on glen-charts, which is deprecated; the main app's report replaced it. `explorer/` still holds the
+pillar SQL that report loads; see `explorer/README.md` for units, variables and
+scoring. The `git-clone` initContainer copies the whole `explorer/` folder, so a push plus a rollout
+restart deploys it like the main app. The redirect is in `k8s/configmap.yaml` and
+`k8s/private-configmap.yaml`.
 
 The main app's report scores the same pillars and also takes a drawn or uploaded area (a second
 subject kind, `area`, beside `ebsa`). Each pillar's `*-area.sql` is **generated** from its
@@ -137,9 +131,6 @@ commit the output with it. The area is clipped to the high seas with the precomp
 as `subject_rows`, and glen (v5.2.0+, glen#599) places those rows among the cached EBSA rows on the
 strips and the Ranking tab. Do not rank the area in SQL: an area query that recomputes the 73 EBSAs is
 unique per drawing, so it misses geo-query's result cache and runs 40-60 s instead of 2-6 s.
-
-The explorer's header carries its own pin of geo-agent (the DSE mark) and the BOSL logo
-(`../bosl-logo.svg`); when bumping geo-agent, bump `explorer/index.html` too.
 
 ## Repo relationship
 
