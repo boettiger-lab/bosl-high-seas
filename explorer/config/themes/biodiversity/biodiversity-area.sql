@@ -39,6 +39,18 @@ imm_taxa AS (
   WHERE i.Taxon <> 'All taxa'
   GROUP BY u.id
 ),
+-- MegaMove migratory corridors (1-degree source grid, res-4 hex), all taxa. Corridors are one of
+-- the two behaviours that make up an IMMegA, so this share is part of the IMMegA share above.
+cor AS (
+  SELECT DISTINCT h0, h4
+  FROM read_parquet('s3://public-high-seas/megamove/corridors/hex/h0=*/data_0.parquet')
+  WHERE Taxon = 'All taxa'
+),
+cor_share AS (
+  SELECT u.id, SUM(u.a) FILTER (WHERE c.h4 IS NOT NULL) AS v
+  FROM u LEFT JOIN cor c ON c.h0 = u.h0 AND c.h4 = h3_cell_to_parent(u.h6, 4)
+  GROUP BY u.id
+),
 vals AS (
   SELECT n.id, 'threatened_richness' AS variable, 'Mean threatened species richness' AS label,
          thr.v AS value, 'species' AS unit, 'num1' AS fmt, 'linear' AS scale, 1 AS dir
@@ -51,6 +63,10 @@ vals AS (
   SELECT n.id, 'immega_taxa', 'Megafauna groups with an important area',
          COALESCE(imm_taxa.v, 0), 'groups', 'int', 'linear', 1
   FROM units n LEFT JOIN imm_taxa USING (id)
+  UNION ALL
+  SELECT n.id, 'corridor_share', 'Area in megafauna migratory corridors',
+         COALESCE(cor_share.v, 0) / n.area, 'share', 'pct', 'linear', 1
+  FROM units n LEFT JOIN cor_share USING (id)
 )
 SELECT variable, label, value, unit, fmt, scale, dir
 FROM vals

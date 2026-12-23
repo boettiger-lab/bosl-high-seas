@@ -1365,6 +1365,24 @@
             ]
         },
         {
+            "collection_id": "bio-oracle/depthsurf/phyc-max",
+            "collection_url": "https://s3-west.nrp-nautilus.io/public-bio-oracle/depthsurf/phyc-max/collection.json",
+            "group": "Surface Environment (Bio-ORACLE 3.0)",
+            "assets": [
+                {
+                    "id": "phyc-max-cog",
+                    "display_name": "Surface Productivity (maximum)",
+                    "visible": false,
+                    "legend_label": "Phytoplankton carbon (mmol/m3)",
+                    "group": {
+                        "name": "Surface Environment (Bio-ORACLE 3.0)",
+                        "collapsed": true
+                    },
+                    "sidebar": false
+                }
+            ]
+        },
+        {
             "collection_id": "bio-oracle/terrain/bathymetry-mean",
             "collection_url": "https://s3-west.nrp-nautilus.io/public-bio-oracle/terrain/bathymetry-mean/collection.json",
             "group": "Seafloor Terrain (Bio-ORACLE)",
@@ -2107,7 +2125,7 @@
             "label": "Biodiversity",
             "color": "#4caf6a",
             "blurb": "Threatened species and important areas for marine megafauna: the species found in the EBSA and how much of it migrating and resident megafauna depend on.",
-            "method": "Threatened species richness is the area-weighted mean IUCN 2025 count of Vulnerable, Endangered and Critically Endangered species over the EBSA's cells. The mapped groups are amphibians, birds, mammals, reptiles and freshwater fish, so at sea it counts seabirds and marine mammals, not marine fish or invertebrates. Important Marine Megafauna Areas (IMMegAs; MegaMove, Sequeira et al. 2025) are the 1° cells used by tracked megafauna as migratory corridors or residence areas; the share is of the EBSA's area, and the group count is how many of the eight taxon groups (birds, cetaceans, fishes, penguins, polar bears, seals, sirenians, turtles) have an IMMegA in the EBSA. Tracking effort is uneven, so a missing IMMegA is not proof of absence. Scores are mid-rank percentiles (0–100) among the EBSAs with data, with direction applied so higher is better for the pillar; tied values share the midpoint of their rank range. The pillar score is the plain mean of the variable percentiles. All of this is provisional.",
+            "method": "Threatened species richness is the area-weighted mean IUCN 2025 count of Vulnerable, Endangered and Critically Endangered species over the EBSA's cells. The mapped groups are amphibians, birds, mammals, reptiles and freshwater fish, so at sea it counts seabirds and marine mammals, not marine fish or invertebrates. Important Marine Megafauna Areas (IMMegAs; MegaMove, Sequeira et al. 2025) are the 1° cells used by tracked megafauna as migratory corridors or residence areas; the share is of the EBSA's area, and the group count is how many of the eight taxon groups (birds, cetaceans, fishes, penguins, polar bears, seals, sirenians, turtles) have an IMMegA in the EBSA. Migratory corridors are the MegaMove cells used for directed, migratory movement by any tracked taxon. Corridors are one of the two behaviours that make up an IMMegA (the other is residence), so the corridor share is part of the IMMegA share and the two move together. Tracking effort is uneven, so a missing IMMegA or corridor is not proof of absence. Scores are mid-rank percentiles (0–100) among the EBSAs with data, with direction applied so higher is better for the pillar; tied values share the midpoint of their rank range. The pillar score is the plain mean of the variable percentiles. All of this is provisional.",
             "queries": {
                 "biodiversity": {
                     "file": "explorer/config/themes/biodiversity/biodiversity-all.sql",
@@ -2238,8 +2256,8 @@
             "id": "productivity",
             "label": "Productivity",
             "color": "#2fb5a3",
-            "blurb": "Productivity of the water column and the carbon it delivers to the deep seafloor.",
-            "method": "Phytoplankton carbon is the Bio-ORACLE v3 depth-mean for the 2000–2020 baseline, in mmol per m³. Carbon flux to the seafloor is the NEMO-MEDUSA decadal mean for 2006–2015, in mmol C per m² per day. Both are area-weighted means over the EBSA's res-6 cells. Both are strongly skewed, so the strip uses a log scale; the percentile is unaffected. Scores are mid-rank percentiles (0–100) among the EBSAs with data, with direction applied so higher is better for the pillar; tied values share the midpoint of their rank range. The pillar score is the plain mean of the variable percentiles. All of this is provisional.",
+            "blurb": "Peak productivity at the sea surface and the most carbon the water column delivers to the deep seafloor.",
+            "method": "Surface phytoplankton carbon is Bio-ORACLE v3's maximum statistic at the sea surface for the 2000–2020 baseline (decade 2010), in mmol per m³. It is Bio-ORACLE's maximum, not its long-term maximum, which Bio-ORACLE describes as the average of each year's maximum. Carbon flux to the seafloor is the NEMO-MEDUSA decadal maximum for 2006–2015, the highest value at each model cell over the decade, in mmol C per m² per day. Both are maxima rather than means, so they describe the productive peak rather than the average. Both are area-weighted means over the EBSA's res-6 cells. Both are strongly skewed, so the strip uses a log scale; the percentile is unaffected. Scores are mid-rank percentiles (0–100) among the EBSAs with data, with direction applied so higher is better for the pillar; tied values share the midpoint of their rank range. The pillar score is the plain mean of the variable percentiles. All of this is provisional.",
             "queries": {
                 "productivity": {
                     "file": "explorer/config/themes/productivity/productivity-all.sql",
@@ -2259,7 +2277,7 @@
                     "format": "num1",
                     "note": "The score is the mean of this pillar's variable percentiles among EBSAs, from 0 to 100.",
                     "row": {
-                        "variable": "phyc_mean"
+                        "variable": "phyc_surface_max"
                     },
                     "when": {
                         "kind": "ebsa"
@@ -2304,8 +2322,8 @@
             "id": "pressures",
             "label": "Pressures",
             "color": "#e0794a",
-            "blurb": "Industrial fishing and vessel traffic in the EBSA's waters. Less pressure scores higher.",
-            "method": "Fishing effort is Global Fishing Watch apparent fishing hours for 2024, all gears, per 1,000 km² of the EBSA. Vessel density is the IMF / World Bank global AIS layer, total positions from January 2015 to February 2021 per km²; it stops near ±85°, so polar cells have no value. Both are AIS-based and miss vessels that do not broadcast. The direction is reversed for scoring: the EBSA with the least pressure scores 100. Use the scoring panel to reverse it if pressure should count towards priority instead. Scores are mid-rank percentiles (0–100) among the EBSAs with data, with direction applied so higher is better for the pillar; tied values share the midpoint of their rank range. The pillar score is the plain mean of the variable percentiles. All of this is provisional.",
+            "blurb": "Industrial fishing, vessel traffic and ocean heat stress in the EBSA's waters. Less pressure scores higher.",
+            "method": "Fishing effort is Global Fishing Watch apparent fishing hours for 2024, all gears, per 1,000 km² of the EBSA. Vessel density is the IMF / World Bank global AIS layer, total positions from January 2015 to February 2021 per km²; it stops near ±85°, so polar cells have no value. Both are AIS-based and miss vessels that do not broadcast. Heat stress is two NOAA Coral Reef Watch 5 km annual composites, each averaged over 2021–2025: the annual mean sea surface temperature anomaly, in °C against a fixed 1985–1990 plus 1993 climatology, and the annual maximum Degree Heating Weeks, the 12-week sum of temperature excesses of at least 1 °C over the warmest month's climatological mean, in °C-weeks. Bleaching thresholds are defined for reefs, so on the high seas Degree Heating Weeks measure heat stress only. Coral Reef Watch has no values under the central Arctic sea ice, so the two central Arctic EBSAs have no heat stress values and are ranked on the other variables only. The direction is reversed for scoring: the EBSA with the least pressure scores 100 on each variable. Use the scoring panel to reverse it if pressure should count towards priority instead. Scores are mid-rank percentiles (0–100) among the EBSAs with data, with direction applied so higher is better for the pillar; tied values share the midpoint of their rank range. The pillar score is the plain mean of the variable percentiles. All of this is provisional.",
             "queries": {
                 "pressures": {
                     "file": "explorer/config/themes/pressures/pressures-all.sql",
