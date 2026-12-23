@@ -8,28 +8,30 @@ WITH u AS MATERIALIZED (
 ),
 units AS (SELECT id, SUM(a) AS area FROM u GROUP BY id),
 cells AS (SELECT DISTINCT h0, h6 FROM u),
--- Phytoplankton carbon, depth mean, 2000-2020 baseline (Bio-ORACLE v3, res-6), area-weighted.
+-- Phytoplankton carbon at the sea surface, Bio-ORACLE's maximum statistic, 2000-2020 baseline,
+-- decade 2010 (Bio-ORACLE v3, res-6), area-weighted.
 phyc AS (
-  SELECT u.id, SUM(u.a * p.phyc_mean) / SUM(u.a) AS v
-  FROM read_parquet('s3://public-bio-oracle/depthmean/phyc-mean/hex/h0=*/data_0.parquet') p
+  SELECT u.id, SUM(u.a * p.phyc_max) / SUM(u.a) AS v
+  FROM read_parquet('s3://public-bio-oracle/depthsurf/phyc-max/hex/h0=*/data_0.parquet') p
   JOIN u ON p.h0 = u.h0 AND p.h6 = u.h6
-  WHERE NOT isnan(p.phyc_mean)
+  WHERE NOT isnan(p.phyc_max)
   GROUP BY u.id
 ),
--- Particulate organic carbon flux to the seafloor (NEMO-MEDUSA, 2006-2015 mean, res-6), area-weighted.
+-- Particulate organic carbon flux to the seafloor (NEMO-MEDUSA, 2006-2015 decadal maximum, res-6),
+-- area-weighted.
 flux AS (
-  SELECT u.id, SUM(u.a * f.flux_avg) / SUM(u.a) AS v
-  FROM read_parquet('s3://public-high-seas/seafloor-carbon-flux/avg/hex/h0=*/data_0.parquet') f
+  SELECT u.id, SUM(u.a * f.flux_max) / SUM(u.a) AS v
+  FROM read_parquet('s3://public-high-seas/seafloor-carbon-flux/max/hex/h0=*/data_0.parquet') f
   JOIN u ON f.h0 = u.h0 AND f.h6 = u.h6
-  WHERE NOT isnan(f.flux_avg)
+  WHERE NOT isnan(f.flux_max)
   GROUP BY u.id
 ),
 vals AS (
-  SELECT n.id, 'phyc_mean' AS variable, 'Mean phytoplankton carbon' AS label,
+  SELECT n.id, 'phyc_surface_max' AS variable, 'Maximum surface phytoplankton carbon' AS label,
          phyc.v AS value, 'mmol/m³' AS unit, 'num2' AS fmt, 'log' AS scale, 1 AS dir
   FROM units n LEFT JOIN phyc USING (id)
   UNION ALL
-  SELECT n.id, 'carbon_flux', 'Mean carbon flux to the seafloor',
+  SELECT n.id, 'carbon_flux_max', 'Maximum carbon flux to the seafloor',
          flux.v, 'mmol C/m²/day', 'num2', 'log', 1
   FROM units n LEFT JOIN flux USING (id)
 ),
