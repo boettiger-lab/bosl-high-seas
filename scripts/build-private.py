@@ -33,6 +33,12 @@ def build_layers():
                if isinstance(p, dict) and p["url"].endswith("/core/plugins/mcp.js")]
         assert len(mcp) == 1, "expected exactly one mcp plugin in layers-input.json"
         mcp[0]["options"] = {"servers": extra["mcp_servers"]}
+    if "uploads" in extra:
+        # The uploads plugin's options, so the private app never uses the public bucket (#167).
+        uploads = [p for p in public["plugins"]
+                   if isinstance(p, dict) and p["url"].endswith("/core/plugins/uploads.js")]
+        assert len(uploads) == 1, "expected exactly one uploads plugin in layers-input.json"
+        uploads[0]["options"] = extra["uploads"]
     public["welcome"]["examples"] += extra.get("welcome_examples", [])
     public["sidebar"]["title"] = public["sidebar"]["title"] + " (private)"
     (ROOT / "layers-input.private.json").write_text(json.dumps(public, indent=4, ensure_ascii=False) + "\n")
