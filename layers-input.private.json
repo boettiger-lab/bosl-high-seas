@@ -1953,7 +1953,9 @@
         "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.12.0/core/plugins/draw.js",
         {
             "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.12.0/core/plugins/uploads.js",
-            "options": {}
+            "options": {
+                "storage": "server"
+            }
         }
     ],
     "export": true,
