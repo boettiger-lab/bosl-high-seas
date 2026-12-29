@@ -53,22 +53,25 @@ all-units rows.
   tied values share the midpoint of their rank range. Ties matter here: most EBSAs have no
   vent, no trench and no no-take area.
 - **`pillar_score`** is the plain mean of the EBSA's `pct` values.
-- **`value`** is NULL only where the source has no data (e.g. vessel density north of
-  85°). Absence of a mapped feature is a measured 0.
+- **`value`** is NULL only where the source has no data (e.g. heat stress under the
+  central Arctic sea ice, in ARC_1 and ARC_2). Absence of a mapped feature is a measured 0.
 
 | Pillar | Variable | Higher pct when | Annex I criteria |
 |---|---|---|---|
 | Biodiversity | Mean threatened species richness (IUCN 2025; seabirds and marine mammals at sea) | more species | (d), (e) |
 | | Area in Important Marine Megafauna Areas (MegaMove, all taxa) | more area | (c), (m) |
 | | Megafauna groups with an important area (0–8) | more groups | (c), (i) |
+| | Area in megafauna migratory corridors (MegaMove, all taxa; part of the IMMegA area) | more area | (c), (m) |
 | Seafloor habitats | Area on seamounts or guyots (Harris et al. 2014) | more | (a), (b), (g) |
 | | Area on ridges or rift valleys | more | (a), (n) |
 | | Area in trenches or hadal zone | more | (a), (b) |
 | | Active hydrothermal vents (InterRidge v3.4) | more | (a), (b), (g) |
-| Productivity | Mean phytoplankton carbon (Bio-ORACLE v3, depth mean) | more | (i) |
-| | Mean carbon flux to the seafloor (NEMO-MEDUSA 2006–2015) | more | (i), (n) |
+| Productivity | Maximum surface phytoplankton carbon (Bio-ORACLE v3, surface, maximum) | more | (i) |
+| | Maximum carbon flux to the seafloor (NEMO-MEDUSA 2006–2015 decadal maximum) | more | (i), (n) |
 | Pressures | Fishing effort in 2024 per 1,000 km² (GFW) | less | (q) |
 | | Vessel density, AIS positions per km² (IMF / World Bank, 2015–2021) | less | (q) |
+| | Sea surface temperature anomaly, 2021–2025 mean (NOAA Coral Reef Watch) | less | (q) |
+| | Annual maximum heat stress, Degree Heating Weeks, 2021–2025 mean (NOAA Coral Reef Watch) | less | (q) |
 | Protection | Area in marine protected areas (WDPA, not Proposed) | more | (v) |
 | | Area in fully no-take protected areas | more | (v) |
 | | Area in bottom-fishing closures (FAO VME) | more | (v) |

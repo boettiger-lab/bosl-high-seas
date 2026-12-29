@@ -2,7 +2,7 @@
 -- The drawn or uploaded area's high seas part, on the same variables as the EBSAs: its
 -- res-6 cells are one unit, '__area'. Not ranked here; see the script's docstring.
 -- Pressures pillar, all EBSAs. Unit = the EBSA's distinct H3 res-6 cells (~36 km²).
--- One row per (id, variable). dir = -1: less pressure scores higher.
+-- One row per (id, variable). dir = -1: less pressure (fishing, traffic, heat stress) scores higher.
 -- pct = mid-rank percentile (0-100) among EBSAs with data. pillar_score = mean pct (PROVISIONAL).
 WITH u AS MATERIALIZED (
   SELECT id, h0, h6, h3_cell_area(h6, 'km^2') AS a FROM (
@@ -33,6 +33,35 @@ ship AS (
   FROM u JOIN ship_c s ON s.h0 = u.h0 AND s.h6 = u.h6
   GROUP BY u.id
 ),
+-- Heat stress (NOAA Coral Reef Watch 5 km annual composites, res-6), 2021-2025. Each cell's value is
+-- the mean of its five annual values, and the EBSA's is the area-weighted mean over its cells.
+-- `time` is the last day of the year the row describes.
+ssta_c AS (
+  SELECT s.h0, s.h6, AVG(s.sea_surface_temperature_anomaly) AS v
+  FROM read_parquet('s3://public-coral-reef-watch/crw-5km-annual/ssta-mean/hex/h0=*/*.parquet') s
+  SEMI JOIN cells c ON s.h0 = c.h0 AND s.h6 = c.h6
+  WHERE s.time BETWEEN DATE '2021-12-31' AND DATE '2025-12-31'
+    AND isfinite(s.sea_surface_temperature_anomaly)
+  GROUP BY s.h0, s.h6
+),
+ssta AS (
+  SELECT u.id, SUM(u.a * s.v) / SUM(u.a) AS v
+  FROM u JOIN ssta_c s ON s.h0 = u.h0 AND s.h6 = u.h6
+  GROUP BY u.id
+),
+dhw_c AS (
+  SELECT d.h0, d.h6, AVG(d.degree_heating_week) AS v
+  FROM read_parquet('s3://public-coral-reef-watch/crw-5km-annual/dhw-max/hex/h0=*/*.parquet') d
+  SEMI JOIN cells c ON d.h0 = c.h0 AND d.h6 = c.h6
+  WHERE d.time BETWEEN DATE '2021-12-31' AND DATE '2025-12-31'
+    AND isfinite(d.degree_heating_week)
+  GROUP BY d.h0, d.h6
+),
+dhw AS (
+  SELECT u.id, SUM(u.a * d.v) / SUM(u.a) AS v
+  FROM u JOIN dhw_c d ON d.h0 = u.h0 AND d.h6 = u.h6
+  GROUP BY u.id
+),
 vals AS (
   SELECT n.id, 'fishing_hours' AS variable, 'Fishing effort in 2024' AS label,
          1000 * COALESCE(fish.v, 0) / n.area AS value, 'hours per 1,000 km²' AS unit,
@@ -42,6 +71,14 @@ vals AS (
   SELECT n.id, 'ship_density', 'Vessel density',
          ship.v, 'AIS positions per km²', 'compact', 'log', -1
   FROM units n LEFT JOIN ship USING (id)
+  UNION ALL
+  SELECT n.id, 'ssta_mean', 'Sea surface temperature anomaly, 2021–2025',
+         ssta.v, '°C', 'num2', 'linear', -1
+  FROM units n LEFT JOIN ssta USING (id)
+  UNION ALL
+  SELECT n.id, 'dhw_max', 'Annual maximum heat stress, 2021–2025',
+         dhw.v, '°C-weeks', 'num1', 'linear', -1
+  FROM units n LEFT JOIN dhw USING (id)
 )
 SELECT variable, label, value, unit, fmt, scale, dir
 FROM vals
