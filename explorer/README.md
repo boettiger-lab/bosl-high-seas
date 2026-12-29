@@ -1,25 +1,23 @@
-# High Seas EBSA Explorer
+# EBSA report
 
-A no-LLM companion to the High Seas map and chat app, built on
-[glen-charts](https://github.com/SchmidtDSE/glen-charts) (pinned in `index.html`, currently
-v0.16.1) in the style of the Blue Boundaries coastal ecoregion explorer. It ranks the high seas
-part of every Ecologically or Biologically Significant Marine Area (EBSA) on five pillars and lets the
-reader re-weight them. It is served at <https://high-seas.nrp-nautilus.io/explorer/>.
+The pillar SQL and methods for the EBSA report in the High Seas Explorer
+(<https://high-seas.nrp-nautilus.io>). The report scores the high seas part of every Ecologically or
+Biologically Significant Marine Area (EBSA) on five pillars, and the Ranking tab lets the reader
+re-weight them. A drawn or uploaded area is scored on the same variables.
 
 **Status: provisional.** The pillars loosely follow the BBNJ Agreement's Annex I indicative
 criteria, but which variables belong to each pillar, their direction and the weights are a
 first cut for discussion. Nobody has yet agreed on them.
 
-This directory holds only configuration: `index.html`, `app.css`, `config/app.json`, one
-theme folder per pillar plus the jurisdiction overview, the SQL, and precomputed `data/`.
-Do not write JavaScript here. Features go into glen-charts.
+`config/themes/` has one folder per pillar, plus `jurisdiction/` for the overview card. The report's
+sections, cards and method text are in `layers-input.json`.
 
 ## Units
 
 The unit is the high seas part of an EBSA, from the `ebsa-2023-high-seas` collection: the
 73 of the 336 sites in the 2023 global set (`ebsa-2023`) that reach beyond every EEZ, each
 clipped to the IHO high seas polygon. The other 263 lie wholly in national waters and are
-not in the explorer. The id is `GLOBAL_ID` (a string such as `WC_13`, the Sargasso Sea), and
+not in the report. The id is `GLOBAL_ID` (a string such as `WC_13`, the Sargasso Sea), and
 the map draws `ebsa-2023-high-seas.pmtiles`. Every pillar scores the high seas part only, so
 a site that straddles an EEZ boundary is not credited with its national waters.
 
@@ -32,21 +30,16 @@ a site that straddles an EEZ boundary is not credited with its national waters.
 - Some EBSA names in the source file have broken accents (e.g. "2les des Sept Frbres").
   This is upstream in the 2023 compilation.
 
-## Tokens
+## Queries and scores
 
-| Token | Meaning |
-|---|---|
-| `{{ID}}` | EBSA `GLOBAL_ID`, quoted in the SQL as `'{{ID}}'` |
-| `{{AOI}}` | The res-8 cells of the EBSA's high seas part (`aoi` in `app.json`) |
+Each folder has two queries that the report runs on the MCP server:
 
-There are no params. The all-units SQL uses no tokens.
+- `<t>-all.sql` covers every EBSA and uses no tokens. For a pillar it returns one row per
+  (id, variable), with columns `id, variable, label, value, unit, fmt, scale, dir, pct, pillar_score`.
+- `<t>-area.sql` covers a drawn or uploaded area, whose cells come from the `{{CELLS}}` (high seas part)
+  and, in the overview card, `{{SHAPE}}` (whole area) tokens. A pillar's area query returns values without scores, and glen places them among the EBSAs' rows.
 
-## Themes and scores
-
-Each theme has two queries: `<t>-all.sql` returns one row per (id, variable) for every
-EBSA, with columns `id, variable, label, value, unit, fmt, scale, dir, pct, pillar_score`,
-and `<t>.sql` is the same SQL filtered to `{{ID}}`. The app reads the precomputed
-all-units rows.
+The scores:
 
 - **`pct`** is the mid-rank percentile, 0–100, among the EBSAs with data for that
   variable. Direction is applied first, so higher is always better for the pillar, and
@@ -77,32 +70,31 @@ all-units rows.
 | | Area in bottom-fishing closures (FAO VME) | more | (v) |
 
 Two directions are judgment calls the scoring panel can flip. Pressures score low
-pressure as better, as in the coastal explorer; an argument for urgency would reverse it.
+pressure as better; an argument for urgency would reverse it.
 Protection scores existing measures as better (criterion v); a gap analysis would reverse it.
 
 ## High seas part (overview card)
 
-`config/themes/jurisdiction/` is shown on every profile. It reads one row per site from
+`config/themes/jurisdiction/` is the overview card. For an EBSA it reads one row per site from
 `ebsa-2023-high-seas.parquet`: `area_km2`, the ellipsoidal area of the high seas part;
 `high_seas_share`, the share of the whole site in the high seas; and `site_km2`, the whole
 site's area. A low share flags a scored part that is a sliver of a mostly coastal site.
 
 ## Licences
 
-The precomputed files are per-EBSA summaries, not the source data. Several sources carry
+The report shows per-EBSA summaries, not the source data. Several sources carry
 terms beyond attribution: WDPA (no redistribution of the data), IUCN range maps
 (non-commercial), InterRidge vents (CC-BY-NC-SA), GFW (CC-BY-NC) and the FAO VME and RFMO
 layers (CC-BY-SA-3.0-IGO). The exported report cites each dataset from its STAC record.
 
 ## Updating
 
+After changing a pillar's `<t>-all.sql`, regenerate the area queries and commit them with it. If
+`layers-input.json` changed too, rebuild the private app's files.
+
 ```bash
-# after changing any SQL (results take a few minutes per pillar on the MCP server)
-npx github:SchmidtDSE/glen-charts#v0.16.1 precompute --site explorer lists
-npx github:SchmidtDSE/glen-charts#v0.16.1 precompute --site explorer results
-npx github:SchmidtDSE/glen-charts#v0.16.1 precompute --site explorer sources
-git add explorer && git commit && git push      # then restart the deployment
+python3 scripts/build-area-sql.py
+python3 scripts/build-private.py     # only after a change to layers-input.json
 ```
 
-The `<t>.sql` files are `<t>-all.sql` wrapped in `SELECT * EXCLUDE (id) FROM (…) WHERE id = '{{ID}}'`.
-Regenerate them whenever an all-units file changes, so the two never disagree.
+A change is live once it is on `main` and the deployments have been restarted (see `AGENTS.md`).
