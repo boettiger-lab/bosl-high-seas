@@ -1954,7 +1954,7 @@
     ],
     "plugins": [
         {
-            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.18.0/core/plugins/mcp.js",
+            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.20.0/core/plugins/mcp.js",
             "options": {
                 "servers": [
                     {
@@ -1968,10 +1968,10 @@
                 ]
             }
         },
-        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.18.0/core/plugins/hex.js",
-        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.18.0/core/plugins/draw.js",
+        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.20.0/core/plugins/hex.js",
+        "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.20.0/core/plugins/draw.js",
         {
-            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.18.0/core/plugins/uploads.js",
+            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.20.0/core/plugins/uploads.js",
             "options": {
                 "storage": "server"
             }
